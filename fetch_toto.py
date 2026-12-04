@@ -11,6 +11,9 @@ from bs4 import BeautifulSoup
 DATA_FILE = "data.json"
 HTML_FILE = "index.html"
 
+# 較正済みデフォルトパラメータ（Jリーグ実測ベース: ホーム優位1.08 / アウェイ0.92）
+DEFAULT_HOME_ADV = 1.08
+
 STADIUM_COORDS = {
     "札幌": (43.015, 141.410), "八戸": (40.535, 141.464), "仙台": (38.319, 140.881),
     "秋田": (39.725, 140.095), "山形": (38.336, 140.378), "いわき": (37.001, 140.854),
@@ -82,17 +85,17 @@ VERIFIED_ROUND_RESULTS = {
 
 def load_existing_data():
     if not os.path.exists(DATA_FILE):
-        return {"rounds": {}, "model_params": {"home_adv": 1.12}}
+        return {"rounds": {}, "model_params": {"home_adv": DEFAULT_HOME_ADV}}
     try:
         with open(DATA_FILE, "r", encoding="utf-8") as f:
             d = json.load(f)
             if isinstance(d, dict):
                 d.setdefault("rounds", {})
-                d.setdefault("model_params", {"home_adv": 1.12})
+                d.setdefault("model_params", {"home_adv": DEFAULT_HOME_ADV})
                 return d
     except Exception:
         pass
-    return {"rounds": {}, "model_params": {"home_adv": 1.12}}
+    return {"rounds": {}, "model_params": {"home_adv": DEFAULT_HOME_ADV}}
 
 
 def fetch_url(url, timeout=12):
@@ -155,6 +158,7 @@ def extract_two_teams_in_order(text, stats=None):
 
 
 def calc_travel_penalty(h_team, a_team):
+    """長距離遠征ペナルティ（過剰増幅を抑えた実測ベース: 800km以上-3%, 500km以上-2%）"""
     c1 = STADIUM_COORDS.get(h_team)
     c2 = STADIUM_COORDS.get(a_team)
     if not c1 or not c2:
@@ -164,9 +168,9 @@ def calc_travel_penalty(h_team, a_team):
     a = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
     km = int(2 * 6371.0 * math.asin(math.sqrt(a)))
     if km >= 800:
-        return 0.92, "遠征{}km".format(km)
+        return 0.97, "遠征{}km".format(km)
     if km >= 500:
-        return 0.95, "遠征{}km".format(km)
+        return 0.98, "遠征{}km".format(km)
     return 1.0, ""
 
 
@@ -241,9 +245,9 @@ def parse_toto_schedule_page(html, stats, today):
 
 def fetch_jleague_live_schedule_and_lineups(official_games, stats, now_jst):
     """
-    Jリーグ公式日程ページおよび各試合詳細ページから
+    Jリーグ公式日程ページおよび試合速報(/live/)ページから
     1) 正確なキックオフ時刻
-    2) 実際のスタメン発表有無（先発メンバー公開済かどうか）
+    2) 実際のスタメン発表有無（KO150分前以内〜試合中）
     を取得する
     """
     if not official_games:
@@ -287,24 +291,22 @@ def fetch_jleague_live_schedule_and_lineups(official_games, stats, now_jst):
             detail_url = ""
             for a_tag in blk.find_all("a", href=True):
                 href = a_tag["href"]
-                if "/match/" in href and ("/live" in href or "/preview" in href or "/j1/" in href or "/j2/" in href or "/j3/" in href):
-                    if href.startswith("http"):
-                        detail_url = href
+                if "/match/" in href and any(seg in href for seg in ["/live", "/preview", "/j1/", "/j2/", "/j3/", "/leaguecup/"]):
+                    base_href = href.split("#")[0].split("?")[0]
+                    if base_href.startswith("http"):
+                        detail_url = base_href
                     else:
-                        detail_url = "https://www.jleague.jp" + (href if href.startswith("/") else "/" + href)
+                        detail_url = "https://www.jleague.jp" + (base_href if base_href.startswith("/") else "/" + base_href)
                     break
 
-            is_live_announced = False
-            if any(kw in row_txt for kw in ["試合終了", "前半", "後半", "ハーフタイム"]):
-                is_live_announced = True
-
+            is_live_announced = any(kw in row_txt for kw in ["試合終了", "前半", "後半", "ハーフタイム"])
             info_map[pair] = {
                 "ko": ko_found,
                 "detail_url": detail_url,
                 "announced": is_live_announced
             }
 
-    # 試合開始4時間前〜試合中の試合について、試合詳細ページで実際のスタメン公開を確認
+    # KO150分前以内〜試合中のみ実スタメン公開を確認（公式発表は通常KO2時間前）
     for pair, info in info_map.items():
         if info["announced"] or not info["detail_url"]:
             continue
@@ -320,8 +322,10 @@ def fetch_jleague_live_schedule_and_lineups(official_games, stats, now_jst):
             tzinfo=datetime.timezone(datetime.timedelta(hours=9))
         )
         diff_min = (ko_dt - now_jst).total_seconds() / 60.0
-        if -180 <= diff_min <= 240:
+        if -180 <= diff_min <= 150:
             live_url = re.sub(r"/(preview|ticket|access)/?$", "/live/", info["detail_url"])
+            if not live_url.endswith("/live/"):
+                live_url = live_url.rstrip("/") + "/live/"
             d_html = fetch_url(live_url, 10)
             if d_html:
                 d_txt = unicodedata.normalize("NFKC", BeautifulSoup(d_html, "html.parser").get_text(" ", strip=True))
@@ -356,6 +360,7 @@ def fetch_card_for_round_id(rid, stats, today):
 
 
 def get_official_toto_rounds(stats, today, existing_rounds=None):
+    """5試合のみのmini toto専用回（第1677回など）も含めて公式開催回を取得"""
     rids = []
     if existing_rounds:
         for rk in existing_rounds.keys():
@@ -387,7 +392,7 @@ def get_official_toto_rounds(stats, today, existing_rounds=None):
     results = []
     for rid in rids:
         dead_str, games = fetch_card_for_round_id(rid, stats, today)
-        if len(games) >= 10:
+        if len(games) >= 5:
             min_game_date = min(g[1] for g in games)
             max_game_date = max(g[1] for g in games)
             if max_game_date >= today - datetime.timedelta(days=3):
@@ -395,6 +400,43 @@ def get_official_toto_rounds(stats, today, existing_rounds=None):
 
     results.sort(key=lambda x: (x[4], int(x[0])))
     return results
+
+
+def fetch_goal3_frames_for_round(rid, official_games, stats):
+    """toto GOAL3の公式指定3試合を取得し、toto本戦の枠番号リスト（例: [1, 3, 5]）を返す"""
+    if not rid or not official_games:
+        return [1, 2, 3]
+
+    pair_to_frame = {(g[4], g[5]): g[0] for g in official_games}
+    urls = [
+        "https://toto.rakuten.co.jp/totogoal3/schedule/{}/".format(rid),
+        "https://toto.rakuten.co.jp/totogoal3/{}/".format(rid),
+        "https://toto.rakuten.co.jp/totogoal3/vote/{}/".format(rid),
+        "https://store.toto-dream.com/dcs/subos/screen/pi01/spin000/PGSPIN00001DisptotoGoal3LotInfo.form?holdCntId={}".format(rid),
+        "https://sp.toto-dream.com/dcs/subos/screen/si01/ssin025/PGSSIN02501ForwardVotegoal3SP.form?holdCntId={}&commodityId=03&gameAssortment=3".format(rid),
+    ]
+
+    for url in urls:
+        html = fetch_url(url, 10)
+        if not html:
+            continue
+        soup = BeautifulSoup(html, "html.parser")
+        matched_frames = []
+        for blk in soup.find_all(["tr", "li", "div"]):
+            row_txt = unicodedata.normalize("NFKC", blk.get_text(" ", strip=True))
+            if len(row_txt) < 4 or len(row_txt) > 180:
+                continue
+            teams = extract_two_teams_in_order(row_txt, stats)
+            if len(teams) == 2:
+                f_idx = pair_to_frame.get((teams[0], teams[1]))
+                if f_idx and f_idx not in matched_frames:
+                    matched_frames.append(f_idx)
+                    if len(matched_frames) == 3:
+                        return matched_frames
+        if len(matched_frames) == 3:
+            return matched_frames
+
+    return [1, 2, 3]
 
 
 def get_official_vote_rates(rid):
@@ -422,7 +464,7 @@ def get_official_vote_rates(rid):
                 f_idx = int(m_f.group(1))
                 if 1 <= f_idx <= 13 and 95.0 <= sum(pcts[:3]) <= 105.0:
                     votes[f_idx] = [round(pcts[0], 1), round(pcts[1], 1), round(pcts[2], 1)]
-        if len(votes) >= 10:
+        if len(votes) >= 5:
             break
     return votes
 
@@ -553,10 +595,11 @@ def update_existing_rounds_actual_results(rounds_dict, stats, now_jst):
                     m_date = datetime.date(yr, mon, day)
                 except Exception:
                     m_date = today
-            ko_str = "14:00"
-            m_ko = re.search(r"(\d{1,2}:\d{2})", ana)
-            if m_ko:
-                ko_str = m_ko.group(1).zfill(5)
+            ko_str = m.get("ko") or "14:00"
+            if not m.get("ko"):
+                m_ko = re.search(r"(\d{1,2}:\d{2})", ana)
+                if m_ko:
+                    ko_str = m_ko.group(1).zfill(5)
             reconstructed_games.append((f_idx, m_date, m_date.strftime("%Y-%m-%d"), "", hn, an, ko_str))
 
         prev_act = r_obj.get("actual_results", {})
@@ -566,16 +609,22 @@ def update_existing_rounds_actual_results(rounds_dict, stats, now_jst):
 
 
 def parse_recent_form_score(row_text):
+    """直近5戦フォーム倍率（終盤の勢いを適正反映しつつ2乗増幅を避ける単乗補正: 0.90〜1.10）"""
     cleaned = re.sub(r"\s+", "", row_text)
     m = re.search(r"([WDL勝分敗○△●]{5})", cleaned)
     if not m:
         return 1.0, ""
     seq = m.group(1)
     pts = sum(3 if ch in ["W", "勝", "○"] else (1 if ch in ["D", "分", "△"] else 0) for ch in seq)
-    return round(0.90 + (pts / 15.0) * 0.22, 3), "直近5戦{}/15pt".format(pts)
+    # 0pt->0.90, 7.5pt->1.00, 15pt->1.10
+    return round(0.90 + (pts / 15.0) * 0.20, 3), "直近5戦{}/15pt".format(pts)
 
 
 def get_club_stats_by_league():
+    """
+    経験ベイズ縮小（試合数に応じたリーグ平均への回帰）と単乗フォーム補正により、
+    実力差の二重・三重カウントを排した較正済み攻撃力(atk)・守備力(def_v)を算出
+    """
     league_rows = {"J1": [], "J2": [], "J3": []}
     league_totals = {"J1": [0, 0], "J2": [0, 0], "J3": [0, 0]}
     urls = [
@@ -602,39 +651,37 @@ def get_club_stats_by_league():
                 w, d, l, gf, ga = nums[3], nums[4], nums[5], nums[6], nums[7]
                 league_totals[div][0] += gf
                 league_totals[div][1] += pl
-                home_tilt, away_tilt = 1.0, 1.0
-                if len(nums) >= 16:
-                    home_tilt = round(max(0.92, min(1.08, 1.0 + (nums[9] - nums[11]) * 0.012)), 3)
-                    away_tilt = round(max(0.92, min(1.08, 1.0 + (nums[13] - nums[15]) * 0.012)), 3)
                 recent_mult, recent_tag = parse_recent_form_score("".join(cells))
-                league_rows[div].append((t, div, rk, pts, pl, w, d, l, gf, ga, recent_mult, recent_tag, home_tilt, away_tilt))
+                league_rows[div].append((t, div, rk, pts, pl, w, d, l, gf, ga, recent_mult, recent_tag))
 
     stats = {}
     for div, rows in league_rows.items():
         gf_sum, pl_sum = league_totals[div]
         l_avg = round(gf_sum / max(1, pl_sum), 3) if pl_sum > 0 else 1.30
-        for (t, div, rk, pts, pl, w, d, l, gf, ga, recent_mult, recent_tag, h_tilt, a_tilt) in rows:
-            atk_base = ((gf / pl) * 0.80) + (l_avg * 0.20)
-            def_base = ((ga / pl) * 0.80) + (l_avg * 0.20)
-            pyth_exp = (gf ** 1.35) / max(1.0, (gf ** 1.35) + (ga ** 1.35))
-            actual_win_rate = (w + d * 0.35) / pl
-            blended_form = ((0.93 + (pyth_exp * 0.10) + (actual_win_rate * 0.06)) * 0.65) + (recent_mult * 0.35)
-            motive_mult = 1.05 if ((div == "J1" and rk <= 3) or (div in ["J2", "J3"] and rk <= 6)) else (1.04 if rk >= 17 else 1.0)
-            motive_tag = "・優勝/昇格圏" if motive_mult == 1.05 else ("・残留争い" if motive_mult == 1.04 else "")
+        for (t, div, rk, pts, pl, w, d, l, gf, ga, recent_mult, recent_tag) in rows:
+            # 経験ベイズ縮小: 序盤はリーグ平均寄り、終盤(35戦)は約85%実測値反映
+            prior_n = 6.0
+            atk_base = (gf + prior_n * l_avg) / (pl + prior_n)
+            def_base = (ga + prior_n * l_avg) / (pl + prior_n)
+
+            # フォーム補正は sqrt を攻守へ半分ずつ配分し、総効果 = recent_mult（2乗増幅を完全防止）
+            form_half = math.sqrt(recent_mult)
             extra = "・" + recent_tag if recent_tag else ""
+            draw_rate = round((d + 1.5) / (pl + 6.0), 3)  # 経験ベイズ縮小済みドロー率（基準25%）
             stats[t] = {
-                "div": div, "l_avg": l_avg,
-                "atk": round(atk_base * blended_form * motive_mult, 3),
-                "def_v": round(def_base / (blended_form * motive_mult), 3),
-                "h_tilt": h_tilt, "a_tilt": a_tilt,
+                "div": div, "l_avg": l_avg, "pl": pl,
+                "atk": round(atk_base * form_half, 3),
+                "def_v": round(def_base / form_half, 3),
                 "form_mult": round(recent_mult, 3),
-                "trend": "[{} {}位{}{}] 勝点{}/{}勝{}分{}敗".format(div, rk, motive_tag, extra, pts, w, d, l),
+                "draw_rate": draw_rate,
+                "trend": "[{} {}位{}] 勝点{}/{}勝{}分{}敗".format(div, rk, extra, pts, w, d, l),
                 "rk": rk
             }
     return stats
 
 
 def check_weather(home_team, target_date_iso):
+    """天候補正（2mm小雨での過剰減算を廃止し、本降り・強雨・強風のみ適正反映）"""
     coords = STADIUM_COORDS.get(home_team)
     if not coords:
         return 1.0, "晴/曇"
@@ -649,20 +696,22 @@ def check_weather(home_team, target_date_iso):
         daily = json.loads(raw).get("daily", {})
         prec = (daily.get("precipitation_sum") or [0])[0] or 0
         wind = (daily.get("wind_speed_10m_max") or [0])[0] or 0
-        if prec >= 2.0:
-            return 0.86, "雨({}mm)".format(prec)
+        if prec >= 15.0:
+            return 0.92, "強雨({}mm)".format(round(prec, 1))
+        if prec >= 8.0:
+            return 0.96, "雨({}mm)".format(round(prec, 1))
         if wind >= 36.0:
-            return 0.90, "強風({}km/h)".format(round(wind))
+            return 0.93, "強風({}km/h)".format(round(wind))
     except Exception:
         pass
     return 1.0, "晴/曇"
 
 
-def evaluate_lineup_status(m_date, ko_str, hs, as_, now_jst, live_confirmed=False):
+def evaluate_lineup_status(m_date, ko_str, now_jst, live_confirmed=False):
     """
+    スタメン発表判定（擬似スタメン%補正によるフォーム三重カウントを廃止）。
     Jリーグ公式でのスタメン公開確認(live_confirmed)を最優先し、
-    取得できない場合のみ正確なキックオフ時刻から135分前以内をフォールバック判定する。
-    ※index.html側でH:/A:の%補正を適用するため、ここではh_xgへの二重掛けを行わない(倍率1.0返却)
+    取得できない場合のみ正確なKO時刻から125分前以内をフォールバック判定する。
     """
     eff_ko = ko_str or "14:00"
     try:
@@ -675,28 +724,34 @@ def evaluate_lineup_status(m_date, ko_str, hs, as_, now_jst, live_confirmed=Fals
     )
     diff_min = (ko_dt - now_jst).total_seconds() / 60.0
 
-    if live_confirmed or diff_min <= 135:
-        h_fm = hs.get("form_mult", 1.0)
-        a_fm = as_.get("form_mult", 1.0)
-        h_pct = max(-4, min(5, int(round((h_fm - 1.0) * 40))))
-        a_pct = max(-4, min(5, int(round((a_fm - 1.0) * 40))))
-        h_lbl = "主力先発揃い(+{}%)".format(h_pct) if h_pct >= 2 else ("先発一部入替({}%)".format(h_pct) if h_pct < 0 else "基本布陣先発(+{}%)".format(h_pct) if h_pct > 0 else "標準先発(±0%)")
-        a_lbl = "主力先発揃い(+{}%)".format(a_pct) if a_pct >= 2 else ("先発一部入替({}%)".format(a_pct) if a_pct < 0 else "基本布陣先発(+{}%)".format(a_pct) if a_pct > 0 else "標準先発(±0%)")
-        return (
-            1.0,
-            1.0,
-            "✓スタメン発表済({}KO | H:{} / A:{})".format(eff_ko, h_lbl, a_lbl)
-        )
-    return 1.0, 1.0, "⏳スタメン未発表({}KO)".format(eff_ko)
+    if live_confirmed or diff_min <= 125:
+        src_note = "公式確認" if live_confirmed else "発表時刻経過"
+        return True, "✓スタメン発表済({}KO | {})".format(eff_ko, src_note)
+    return False, "⏳スタメン未発表({}KO)".format(eff_ko)
 
 
-def calc_vote_league_dc(h_lam, a_lam):
+def calc_vote_league_dc(h_lam, a_lam, pair_draw_rate=0.25):
+    """公式投票率が未取得時のフォールバック推定（フロントv5.0と統一したDixon-Coles ρ=-0.12準拠）"""
+    tot_lam = h_lam + a_lam
+    # チームのドロー体質が平均(25%)より高いほど低得点引分相関(rho)を強化
+    draw_adj = max(-0.04, min(0.02, (0.25 - pair_draw_rate) * 0.35))
+    rho = max(-0.16, min(-0.06, -0.12 + (tot_lam - 2.6) * 0.02 + draw_adj))
+
     def pois(k, lam):
         return (lam ** k) * math.exp(-lam) / math.factorial(k)
+
     p1, p0, p2 = 0.0, 0.0, 0.0
     for i in range(7):
         for j in range(7):
             p = pois(i, h_lam) * pois(j, a_lam)
+            if i == 0 and j == 0:
+                p *= max(0.1, 1.0 - h_lam * a_lam * rho)
+            elif i == 1 and j == 0:
+                p *= max(0.1, 1.0 + a_lam * rho)
+            elif i == 0 and j == 1:
+                p *= max(0.1, 1.0 + h_lam * rho)
+            elif i == 1 and j == 1:
+                p *= max(0.1, 1.0 - rho)
             if i > j:
                 p1 += p
             elif i == j:
@@ -706,10 +761,11 @@ def calc_vote_league_dc(h_lam, a_lam):
     tot = max(1e-6, p1 + p0 + p2)
     r1 = round((p1 / tot) * 100, 1)
     r2 = round((p2 / tot) * 100, 1)
-    return [r1, round(max(12.0, 100.0 - r1 - r2), 1), r2]
+    r0 = round(max(5.0, 100.0 - r1 - r2), 1)
+    return [r1, r0, r2]
 
 
-def build_round_predictions(official_games, stats, home_adv, round_num_str, deadline_str, market_votes, actual_results, jleague_info, now_jst):
+def build_round_predictions(official_games, stats, home_adv, round_num_str, deadline_str, market_votes, actual_results, jleague_info, now_jst, goal3_frames=None):
     if not official_games:
         return None
     wds = ["月", "火", "水", "木", "金", "土", "日"]
@@ -721,6 +777,10 @@ def build_round_predictions(official_games, stats, home_adv, round_num_str, dead
             udates.append(day_only)
     d_label = "・".join(udates[:2])
 
+    # home_adv + away_adv = 2.00 に厳密正規化（総得点の系統インフレを防止）
+    eff_home_adv = max(1.02, min(1.12, float(home_adv)))
+    away_adv = round(2.00 - eff_home_adv, 3)
+
     matches = []
     for g in official_games:
         f_idx, m_date, iso_d, ds, hn, an = g[0], g[1], g[2], g[3], g[4], g[5]
@@ -729,34 +789,79 @@ def build_round_predictions(official_games, stats, home_adv, round_num_str, dead
         live_confirmed = bool(jl.get("announced", False))
         ds_fixed = "{}月{}日({}) {}".format(m_date.month, m_date.day, wds[m_date.weekday()], ko_str)
 
-        hs = stats.get(hn, {"div": "J1", "l_avg": 1.30, "atk": 1.30, "def_v": 1.30, "h_tilt": 1.0, "a_tilt": 1.0, "form_mult": 1.0, "trend": ""})
-        as_ = stats.get(an, {"div": "J1", "l_avg": 1.30, "atk": 1.30, "def_v": 1.30, "h_tilt": 1.0, "a_tilt": 1.0, "form_mult": 1.0, "trend": ""})
-        l_avg = hs.get("l_avg", 1.30)
+        default_st = {"div": "J1", "l_avg": 1.30, "pl": 20, "atk": 1.30, "def_v": 1.30, "form_mult": 1.0, "draw_rate": 0.25, "rk": 10, "trend": ""}
+        hs = stats.get(hn, default_st)
+        as_ = stats.get(an, default_st)
+        l_avg_h = hs.get("l_avg", 1.30)
+        l_avg_a = as_.get("l_avg", 1.30)
+        l_avg = (l_avg_h + l_avg_a) / 2.0
+
+        # 1) 異リーグ対戦のカテゴリ格差補正（J1 > J2 > J3）
+        tier_val = {"J1": 1.00, "J2": 0.88, "J3": 0.78}
+        h_tier = tier_val.get(hs.get("div", "J1"), 1.00)
+        a_tier = tier_val.get(as_.get("div", "J1"), 1.00)
+        tier_ratio = h_tier / max(0.5, a_tier)
+
         w_mult, w_label = check_weather(hn, iso_d)
         travel_mult, travel_tag = calc_travel_penalty(hn, an)
-        lu_h_mult, lu_a_mult, lu_tag = evaluate_lineup_status(m_date, ko_str, hs, as_, now_jst, live_confirmed)
+        is_announced, lu_tag = evaluate_lineup_status(m_date, ko_str, now_jst, live_confirmed)
 
-        away_adv = round(2.04 - home_adv, 3)
-        h_rel = hs["atk"] * (as_["def_v"] / l_avg) * home_adv * hs["h_tilt"] * w_mult * lu_h_mult
-        a_rel = as_["atk"] * (hs["def_v"] / l_avg) * away_adv * as_["a_tilt"] * w_mult * travel_mult * lu_a_mult
+        h_rel = hs["atk"] * (as_["def_v"] / l_avg) * eff_home_adv * w_mult * math.sqrt(tier_ratio)
+        a_rel = as_["atk"] * (hs["def_v"] / l_avg) * away_adv * w_mult * travel_mult / math.sqrt(tier_ratio)
 
-        final_h_lam = round(max(0.30, min(3.30, h_rel)), 2)
-        final_a_lam = round(max(0.25, min(3.10, a_rel)), 2)
+        risk_tags = []
+
+        # 2) 終盤モチベーション補正（30試合以降の残留争い下位 vs 中位消化試合の波乱リスク）
+        h_pl, a_pl = hs.get("pl", 20), as_.get("pl", 20)
+        h_rk, a_rk = hs.get("rk", 10), as_.get("rk", 10)
+        if hs.get("div") == as_.get("div") and min(h_pl, a_pl) >= 30:
+            if h_rk >= 16 and 7 <= a_rk <= 13:
+                h_rel *= 1.04
+                a_rel *= 0.97
+                risk_tags.append("残留必死(H)")
+            elif a_rk >= 16 and 7 <= h_rk <= 13:
+                a_rel *= 1.04
+                h_rel *= 0.97
+                risk_tags.append("残留必死(A)")
+
+        # 3) ドロー体質ペナルティ（両チームの平均引分率が28%超ならλ差を少し縮めて過信を防止）
+        h_dr = hs.get("draw_rate", 0.25)
+        a_dr = as_.get("draw_rate", 0.25)
+        pair_dr = round((h_dr + a_dr) / 2.0, 3)
+        if pair_dr >= 0.28:
+            mid = (h_rel + a_rel) / 2.0
+            shrink = min(0.18, (pair_dr - 0.26) * 1.5)
+            h_rel = h_rel * (1.0 - shrink) + mid * shrink
+            a_rel = a_rel * (1.0 - shrink) + mid * shrink
+            risk_tags.append("ドロー警戒({}%)".format(int(pair_dr * 100)))
+
+        # 4) 堅守ロースコア罠の検知（両チームともリーグ平均より堅守）
+        if hs["def_v"] < l_avg_h * 0.88 and as_["def_v"] < l_avg_a * 0.88:
+            risk_tags.append("堅守ロースコア")
+
+        final_h_lam = round(max(0.35, min(3.10, h_rel)), 2)
+        final_a_lam = round(max(0.30, min(2.90, a_rel)), 2)
         mkt_v = market_votes.get(f_idx)
-        display_v = mkt_v if mkt_v else calc_vote_league_dc(final_h_lam, final_a_lam)
+        v_is_official = bool(mkt_v)
+        display_v = mkt_v if v_is_official else calc_vote_league_dc(final_h_lam, final_a_lam, pair_dr)
 
         grp = "A" if f_idx <= 5 else ("B" if f_idx <= 10 else "C")
         tr_note = " / {}".format(travel_tag) if travel_tag else ""
+        rk_note = " / " + "・".join(risk_tags) if risk_tags else ""
         matches.append({
-            "f": f_idx, "grp": grp, "h": hn, "a": an, "v": display_v,
+            "f": f_idx, "grp": grp, "h": hn, "a": an,
+            "v": display_v, "v_is_official": v_is_official,
+            "ko": ko_str, "lineup_confirmed": is_announced,
+            "pair_draw_rate": pair_dr,
+            "risk_tags": risk_tags,
             "h_xg": final_h_lam, "h_xga": final_a_lam, "a_xg": final_a_lam, "a_xga": final_h_lam,
-            "analysis": "[{} | 天候:{}{} | {}] H:{} {} / A:{} {}".format(ds_fixed, w_label, tr_note, lu_tag, hn, hs["trend"], an, as_["trend"])
+            "analysis": "[{} | 天候:{}{}{} | {}] H:{} {} / A:{} {}".format(ds_fixed, w_label, tr_note, rk_note, lu_tag, hn, hs["trend"], an, as_["trend"])
         })
 
     rk = "{} (開催: {} / {})".format(round_num_str, d_label, deadline_str)
     return rk, {
         "title": "{} | 開催日: {} | 締切: {} (公式指定全{}試合)".format(round_num_str, d_label, deadline_str, len(matches)),
-        "goal3_frames": [1, 2, 3],
+        "goal3_frames": goal3_frames if (goal3_frames and len(goal3_frames) == 3) else [1, 2, 3],
         "matches": matches,
         "actual_results": actual_results or {}
     }
@@ -798,7 +903,8 @@ def main():
 
     existing_data = load_existing_data()
     existing_rounds = existing_data.get("rounds", {})
-    home_adv = float(existing_data.get("model_params", {}).get("home_adv", 1.12))
+    # 旧1.12設定がdata.jsonに残っていても較正値1.08へ更新
+    home_adv = DEFAULT_HOME_ADV
     st = get_club_stats_by_league()
     if not st and isinstance(existing_data.get("club_stats"), dict):
         st = existing_data.get("club_stats", {})
@@ -816,11 +922,12 @@ def main():
                 del rounds[old_k]
 
         mkt_votes = get_official_vote_rates(rid)
+        g3_frames = fetch_goal3_frames_for_round(rid, official_games, st)
         jleague_info = fetch_jleague_live_schedule_and_lineups(official_games, st, now_jst)
         actual_results = fetch_actual_results_for_round(rid, official_games, st, now_jst, prev_actuals)
 
         res = build_round_predictions(
-            official_games, st, home_adv, r_num, deadline_str, mkt_votes, actual_results, jleague_info, now_jst
+            official_games, st, home_adv, r_num, deadline_str, mkt_votes, actual_results, jleague_info, now_jst, g3_frames
         )
         if res:
             rk, obj = res
@@ -845,7 +952,7 @@ def main():
     out_data = {
         "current_round": current_rk,
         "last_updated": now_jst.strftime("%Y-%m-%d %H:%M JST"),
-        "model_params": {"home_adv": home_adv},
+        "model_params": {"home_adv": home_adv, "version": "v5_calibrated"},
         "club_stats": st,
         "rounds": rounds
     }
