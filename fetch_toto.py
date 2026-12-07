@@ -11,8 +11,8 @@ from bs4 import BeautifulSoup
 DATA_FILE = "data.json"
 HTML_FILE = "index.html"
 
-# 較正済みデフォルトパラメータ（Jリーグ実測ベース: ホーム優位1.08 / アウェイ0.92）
-DEFAULT_HOME_ADV = 1.08
+# 較正済みデフォルトパラメータ（v6.0 Jリーグ実測ベース: ホーム優位1.11 / アウェイ0.89）
+DEFAULT_HOME_ADV = 1.11
 
 STADIUM_COORDS = {
     "札幌": (43.015, 141.410), "八戸": (40.535, 141.464), "仙台": (38.319, 140.881),
@@ -241,6 +241,53 @@ def parse_toto_schedule_page(html, stats, today):
 
     ordered = [frame_map[k] for k in sorted(frame_map.keys())]
     return rid, dead_str, ordered
+
+
+def fetch_recent_match_dates(official_games, stats):
+    """Jリーグ公式日程から各チームの直前公式戦の日付を取得し、中2〜3日の過密疲労を判定する"""
+    if not official_games:
+        return {}
+    dates = [g[1] for g in official_games]
+    min_d = (min(dates) - datetime.timedelta(days=8)).strftime("%Y-%m-%d")
+    max_d = (max(dates) - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+
+    last_played = {}
+    search_urls = [
+        "https://www.jleague.jp/j1/match/search-list/?startdate={}&enddate={}&period=custom".format(min_d, max_d),
+        "https://www.jleague.jp/j2/match/search-list/?startdate={}&enddate={}&period=custom".format(min_d, max_d),
+        "https://www.jleague.jp/j3/match/search-list/?startdate={}&enddate={}&period=custom".format(min_d, max_d),
+        "https://www.jleague.jp/leaguecup/match/search-list/?startdate={}&enddate={}&period=custom".format(min_d, max_d),
+    ]
+    ref_year = min(dates).year
+
+    for url in search_urls:
+        html = fetch_url(url, 10)
+        if not html:
+            continue
+        soup = BeautifulSoup(html, "html.parser")
+        for blk in soup.find_all(["tr", "li", "div", "section"]):
+            row_txt = unicodedata.normalize("NFKC", blk.get_text(" ", strip=True))
+            if len(row_txt) < 6 or len(row_txt) > 260:
+                continue
+            m_md = re.search(r"(\d{1,2})[/月](\d{1,2})", row_txt)
+            if not m_md:
+                continue
+            try:
+                mon, day = int(m_md.group(1)), int(m_md.group(2))
+                yr = ref_year
+                if min(dates).month == 1 and mon == 12:
+                    yr -= 1
+                elif min(dates).month == 12 and mon == 1:
+                    yr += 1
+                p_date = datetime.date(yr, mon, day)
+            except Exception:
+                continue
+            teams = extract_two_teams_in_order(row_txt, stats)
+            for tm in teams:
+                prev = last_played.get(tm)
+                if not prev or p_date > prev:
+                    last_played[tm] = p_date
+    return last_played
 
 
 def fetch_jleague_live_schedule_and_lineups(official_games, stats, now_jst):
@@ -731,7 +778,7 @@ def evaluate_lineup_status(m_date, ko_str, now_jst, live_confirmed=False):
 
 
 def calc_vote_league_dc(h_lam, a_lam, pair_draw_rate=0.25):
-    """公式投票率が未取得時のフォールバック推定（フロントv5.0と統一したDixon-Coles ρ=-0.12準拠）"""
+    """公式投票率が未取得時のフォールバック推定（フロントv6.0と統一したDixon-Coles ρ=-0.12準拠）"""
     tot_lam = h_lam + a_lam
     # チームのドロー体質が平均(25%)より高いほど低得点引分相関(rho)を強化
     draw_adj = max(-0.04, min(0.02, (0.25 - pair_draw_rate) * 0.35))
@@ -765,7 +812,7 @@ def calc_vote_league_dc(h_lam, a_lam, pair_draw_rate=0.25):
     return [r1, r0, r2]
 
 
-def build_round_predictions(official_games, stats, home_adv, round_num_str, deadline_str, market_votes, actual_results, jleague_info, now_jst, goal3_frames=None):
+def build_round_predictions(official_games, stats, home_adv, round_num_str, deadline_str, market_votes, actual_results, jleague_info, now_jst, goal3_frames=None, recent_dates=None):
     if not official_games:
         return None
     wds = ["月", "火", "水", "木", "金", "土", "日"]
@@ -778,7 +825,7 @@ def build_round_predictions(official_games, stats, home_adv, round_num_str, dead
     d_label = "・".join(udates[:2])
 
     # home_adv + away_adv = 2.00 に厳密正規化（総得点の系統インフレを防止）
-    eff_home_adv = max(1.02, min(1.12, float(home_adv)))
+    eff_home_adv = max(1.04, min(1.14, float(home_adv)))
     away_adv = round(2.00 - eff_home_adv, 3)
 
     matches = []
@@ -835,7 +882,35 @@ def build_round_predictions(official_games, stats, home_adv, round_num_str, dead
             a_rel = a_rel * (1.0 - shrink) + mid * shrink
             risk_tags.append("ドロー警戒({}%)".format(int(pair_dr * 100)))
 
-        # 4) 堅守ロースコア罠の検知（両チームともリーグ平均より堅守）
+        # 4) チーム別 中2〜3日過密疲労ペナルティ（土日開催でも直前試合間隔を計測）
+        if recent_dates:
+            for side_label, tm_name in [("H", hn), ("A", an)]:
+                prev_d = recent_dates.get(tm_name)
+                if prev_d and prev_d < m_date:
+                    rest_days = (m_date - prev_d).days - 1
+                    if rest_days <= 2:
+                        if side_label == "H":
+                            h_rel *= 0.88
+                            a_rel *= 1.10
+                        else:
+                            a_rel *= 0.88
+                            h_rel *= 1.10
+                        risk_tags.append("過密疲労({}:中{}日)".format(side_label, max(0, rest_days)))
+                    elif rest_days == 3:
+                        if side_label == "H":
+                            h_rel *= 0.94
+                            a_rel *= 1.05
+                        else:
+                            a_rel *= 0.94
+                            h_rel *= 1.05
+                        risk_tags.append("過密疲労({}:中3日)".format(side_label))
+
+        # 5) 冬季ロースコア補正（11月〜2月は寒さ・芝・疲労で総得点が低下しやすい）
+        if m_date.month in (11, 12, 1, 2):
+            h_rel *= 0.94
+            a_rel *= 0.94
+
+        # 6) 堅守ロースコア罠の検知（両チームともリーグ平均より堅守）
         if hs["def_v"] < l_avg_h * 0.88 and as_["def_v"] < l_avg_a * 0.88:
             risk_tags.append("堅守ロースコア")
 
@@ -903,7 +978,7 @@ def main():
 
     existing_data = load_existing_data()
     existing_rounds = existing_data.get("rounds", {})
-    # 旧1.12設定がdata.jsonに残っていても較正値1.08へ更新
+    # 較正済みの最新ホーム優位係数（1.11）を常に適用
     home_adv = DEFAULT_HOME_ADV
     st = get_club_stats_by_league()
     if not st and isinstance(existing_data.get("club_stats"), dict):
@@ -924,10 +999,11 @@ def main():
         mkt_votes = get_official_vote_rates(rid)
         g3_frames = fetch_goal3_frames_for_round(rid, official_games, st)
         jleague_info = fetch_jleague_live_schedule_and_lineups(official_games, st, now_jst)
+        recent_dates = fetch_recent_match_dates(official_games, st)
         actual_results = fetch_actual_results_for_round(rid, official_games, st, now_jst, prev_actuals)
 
         res = build_round_predictions(
-            official_games, st, home_adv, r_num, deadline_str, mkt_votes, actual_results, jleague_info, now_jst, g3_frames
+            official_games, st, home_adv, r_num, deadline_str, mkt_votes, actual_results, jleague_info, now_jst, g3_frames, recent_dates
         )
         if res:
             rk, obj = res
@@ -952,7 +1028,7 @@ def main():
     out_data = {
         "current_round": current_rk,
         "last_updated": now_jst.strftime("%Y-%m-%d %H:%M JST"),
-        "model_params": {"home_adv": home_adv, "version": "v5_calibrated"},
+        "model_params": {"home_adv": home_adv, "version": "v6_calibrated"},
         "club_stats": st,
         "rounds": rounds
     }
