@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>toto AI Manager v6.1 | スポーツくじ分析・購入評価システム</title>
+  <title>toto AI Manager v6.2 | スポーツくじ分析・購入評価システム</title>
+  <!-- ブラウザ内ローカルQR生成用（トークンを外部サーバーへ一切送信しない安全設計） -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
   <style>
     /* =====================================================================
-       v6.1 ミニマル・ハイコントラスト デザインシステム
-       色数を統制し、余白と視線誘導を最優先したレイアウト
+       v6.2 ミニマル・ハイコントラスト デザインシステム（クラウド同期対応）
        ===================================================================== */
     :root {
       --bg-page: #090d16;
@@ -21,13 +22,13 @@
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
 
-      --accent: #f59e0b;       /* 選択・注目 */
+      --accent: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.14);
-      --ok: #10b981;           /* 購入GO・的中 */
+      --ok: #10b981;
       --ok-soft: rgba(16, 185, 129, 0.14);
-      --danger: #f43f5e;       /* 鉄板S・警告・外れ */
+      --danger: #f43f5e;
       --danger-soft: rgba(244, 63, 94, 0.14);
-      --info: #3b82f6;         /* ダブル・一般アクション */
+      --info: #3b82f6;
       --info-soft: rgba(59, 130, 246, 0.14);
 
       --radius-lg: 14px;
@@ -51,21 +52,24 @@
       padding: 16px;
     }
 
-    /* PIN認証オーバーレイ */
-    #pin-overlay {
+    /* モーダル共通（PIN認証・クラウド同期設定） */
+    .modal-overlay {
       position: fixed; inset: 0;
-      background: rgba(9, 13, 22, 0.96);
+      background: rgba(9, 13, 22, 0.88);
       backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center;
-      z-index: 9999;
+      z-index: 9998; padding: 16px;
     }
-    .pin-card {
+    #pin-overlay { z-index: 9999; background: rgba(9, 13, 22, 0.96); }
+    .modal-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px; width: 90%; max-width: 340px; text-align: center;
+      padding: 24px; width: 100%; max-width: 440px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+      max-height: 90vh; overflow-y: auto;
     }
+    .pin-card { max-width: 340px; text-align: center; }
     .pin-card h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
     .pin-card p { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 18px; }
     .pin-input {
@@ -85,10 +89,10 @@
     .btn:hover { background: #223049; }
     .btn-primary { background: var(--accent); color: #090d16; border-color: var(--accent); }
     .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-ok { background: var(--ok-soft); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
     .btn-danger { background: var(--danger-soft); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
     .btn-danger:hover { background: rgba(244, 63, 94, 0.24); }
     .btn-sm { padding: 5px 10px; font-size: 0.75rem; }
-    .btn-icon { padding: 7px 10px; }
 
     /* スリムヘッダー */
     .top-header {
@@ -102,7 +106,7 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 10px;
     }
-    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .brand-title { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; }
     .ver-tag {
       font-size: 0.68rem; font-weight: 700; color: var(--text-secondary);
@@ -114,15 +118,15 @@
       background: var(--accent-soft); border: 1px solid rgba(245, 158, 11, 0.35);
       padding: 2px 7px; border-radius: 999px;
     }
-    .header-controls {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    }
-    select, input[type="text"] {
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .header-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    select, input[type="text"], input[type="password"] {
       background: var(--bg-input); border: 1px solid var(--border);
       color: var(--text-primary); padding: 8px 11px; border-radius: var(--radius-sm);
       font-size: 0.84rem; outline: none;
     }
-    select:focus, input[type="text"]:focus { border-color: var(--info); }
+    select:focus, input[type="text"]:focus, input[type="password"]:focus { border-color: var(--info); }
     #round-select { flex: 1; min-width: 220px; font-weight: 600; }
 
     .header-meta {
@@ -131,7 +135,25 @@
       font-size: 0.72rem; color: var(--text-muted);
     }
 
-    /* メイン3タブ（セグメントスタイル） */
+    /* 同期モーダル内レイアウト */
+    .form-field { margin-bottom: 12px; }
+    .form-field label {
+      display: block; font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .form-field input { width: 100%; font-family: monospace; }
+    .form-hint { font-size: 0.71rem; color: var(--text-muted); margin-top: 4px; line-height: 1.45; }
+    .qr-panel {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft);
+      text-align: center;
+    }
+    .qr-box {
+      display: inline-block; background: #fff; padding: 10px; border-radius: var(--radius-md);
+      margin: 10px 0;
+    }
+    .qr-box svg { display: block; width: 176px; height: 176px; }
+
+    /* メイン3タブ */
     .main-tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
       background: var(--bg-surface); border: 1px solid var(--border);
@@ -165,7 +187,7 @@
     .chip:hover { border-color: #475569; color: var(--text-primary); }
     .chip.active { background: var(--text-primary); color: #090d16; border-color: var(--text-primary); }
 
-    /* タブ1：4くじ種クイックサマリーカード（マスター＆ディテール） */
+    /* タブ1：4くじ種クイックサマリーカード */
     .summary-strip {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 10px; margin-bottom: 16px;
@@ -173,7 +195,7 @@
     .summary-tile {
       background: var(--bg-surface); border: 1px solid var(--border);
       border-radius: var(--radius-md); padding: 12px 13px; cursor: pointer;
-      transition: 0.15s; text-align: left; position: relative;
+      transition: 0.15s; text-align: left;
     }
     .summary-tile:hover { border-color: #475569; transform: translateY(-1px); }
     .summary-tile.active {
@@ -185,7 +207,7 @@
     .st-cost { font-size: 0.96rem; font-weight: 800; color: var(--text-primary); }
     .st-meta { font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px; }
 
-    /* ステータスドット＆ミニバッジ */
+    /* ステータスバッジ */
     .status-pill {
       display: inline-flex; align-items: center; gap: 4px;
       font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
@@ -206,7 +228,7 @@
     .card-title { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .card-sub { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; }
 
-    /* マークシートリスト（テーブルよりスマホでも崩れにくいクリーン設計） */
+    /* マークシートリスト */
     .match-list { display: flex; flex-direction: column; }
     .match-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -215,14 +237,9 @@
     .match-row:last-child { border-bottom: none; }
     .match-info { min-width: 0; flex: 1; }
     .match-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .frame-num {
-      font-size: 0.72rem; font-weight: 800; color: var(--text-muted);
-      width: 20px; text-align: center;
-    }
+    .frame-num { font-size: 0.72rem; font-weight: 800; color: var(--text-muted); width: 20px; text-align: center; }
     .match-teams { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); }
-    .rank-badge {
-      font-size: 0.66rem; font-weight: 800; padding: 1px 6px; border-radius: 4px;
-    }
+    .rank-badge { font-size: 0.66rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; }
     .rank-S { background: var(--danger); color: #fff; }
     .rank-A { background: var(--accent-soft); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
     .rank-B { background: var(--info-soft); color: #93c5fd; }
@@ -235,7 +252,6 @@
     .risk-text { color: #fb7185; font-weight: 600; }
     .ai-only-text { color: #38bdf8; }
 
-    /* 選択ドット（未選択は極力抑え、選択目だけを浮かび上がらせる） */
     .marks-wrap { display: flex; gap: 6px; flex-shrink: 0; }
     .mark-box {
       width: 48px; padding: 6px 4px; border-radius: var(--radius-sm); text-align: center;
@@ -244,11 +260,7 @@
     }
     .mark-box .m-code { font-size: 0.84rem; font-weight: 800; line-height: 1.1; }
     .mark-box .m-pct { font-size: 0.64rem; margin-top: 2px; opacity: 0.7; }
-
-    .mark-box.is-picked {
-      color: #fff; border-color: transparent;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    }
+    .mark-box.is-picked { color: #fff; border-color: transparent; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
     .mark-box.is-picked .m-pct { opacity: 0.95; }
     .mark-box.pick-S { background: var(--danger); }
     .mark-box.pick-A { background: #d97706; }
@@ -263,22 +275,17 @@
     .foot-metrics strong { color: var(--text-primary); }
 
     /* タブ2：サブナビゲーション */
-    .sub-nav {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
-    }
+    .sub-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .sub-nav-btn {
       padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
       background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-secondary);
       cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px;
     }
     .sub-nav-btn.active { background: var(--info); color: #fff; border-color: var(--info); }
-    .count-dot {
-      background: rgba(255, 255, 255, 0.2); padding: 1px 6px; border-radius: 999px; font-size: 0.7rem;
-    }
+    .count-dot { background: rgba(255, 255, 255, 0.2); padding: 1px 6px; border-radius: 999px; font-size: 0.7rem; }
     .sub-panel { display: none; }
     .sub-panel.active { display: block; }
 
-    /* タップ入力ボタン */
     .tap-btn {
       width: 54px; padding: 7px 4px; border-radius: var(--radius-sm);
       background: var(--bg-input); border: 1px solid var(--border); color: var(--text-secondary);
@@ -287,12 +294,9 @@
     .tap-btn:hover { border-color: #64748b; color: var(--text-primary); }
     .tap-btn .m-code { font-size: 0.85rem; font-weight: 800; display: block; }
     .tap-btn .m-pct { font-size: 0.64rem; opacity: 0.75; }
-    .tap-btn.picked {
-      background: var(--info); border-color: #93c5fd; color: #fff;
-    }
+    .tap-btn.picked { background: var(--info); border-color: #93c5fd; color: #fff; }
     .tap-btn.picked .m-pct { opacity: 0.95; }
 
-    /* リアルタイム評価カード */
     .eval-panel {
       background: var(--bg-elevated); border: 1px solid #334155;
       border-radius: var(--radius-md); padding: 14px; margin-top: 14px;
@@ -301,10 +305,7 @@
       display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 8px; margin: 10px 0;
     }
-    .eval-stat {
-      background: var(--bg-input); border-radius: var(--radius-sm); padding: 10px;
-      border: 1px solid var(--border-soft);
-    }
+    .eval-stat { background: var(--bg-input); border-radius: var(--radius-sm); padding: 10px; border: 1px solid var(--border-soft); }
     .eval-stat .lbl { font-size: 0.69rem; color: var(--text-muted); }
     .eval-stat .val { font-size: 1rem; font-weight: 800; margin-top: 2px; }
     .eval-note {
@@ -312,7 +313,6 @@
       padding: 9px 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--accent);
     }
 
-    /* 登録済み買い目カード */
     .bet-card {
       background: var(--bg-elevated); border: 1px solid var(--border);
       border-radius: var(--radius-md); padding: 13px; margin-bottom: 10px;
@@ -330,10 +330,7 @@
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 10px; margin-bottom: 16px;
     }
-    .kpi-card {
-      background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 14px;
-    }
+    .kpi-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; }
     .kpi-lbl { font-size: 0.73rem; color: var(--text-secondary); }
     .kpi-val { font-size: 1.45rem; font-weight: 800; color: var(--text-primary); margin: 4px 0; }
     .kpi-sub { font-size: 0.73rem; color: var(--text-muted); }
@@ -344,9 +341,7 @@
       text-align: left; font-size: 0.72rem; color: var(--text-muted); font-weight: 600;
       padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
     }
-    .clean-table td {
-      padding: 10px; border-bottom: 1px solid var(--border-soft); vertical-align: middle;
-    }
+    .clean-table td { padding: 10px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
     .clean-table tr:last-child td { border-bottom: none; }
 
     .bar-track {
@@ -354,11 +349,17 @@
       overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px;
     }
     .bar-fill { height: 100%; background: var(--info); border-radius: 999px; }
+    .section-title { font-size: 0.86rem; font-weight: 700; color: var(--text-secondary); margin: 18px 0 8px; }
 
-    .section-title {
-      font-size: 0.86rem; font-weight: 700; color: var(--text-secondary);
-      margin: 18px 0 8px;
+    /* トースト通知 */
+    #toast-msg {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #f8fafc; border: 1px solid #475569;
+      padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); z-index: 9997;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
+    #toast-msg.show { opacity: 1; }
 
     @media (max-width: 640px) {
       .app-shell { padding: 10px; }
@@ -374,8 +375,8 @@
 <body>
 
   <!-- PIN認証モーダル（GitHub ActionsでAPP_PIN設定時のみ表示） -->
-  <div id="pin-overlay" style="display:none;">
-    <div class="pin-card">
+  <div id="pin-overlay" class="modal-overlay" style="display:none;">
+    <div class="modal-card pin-card">
       <h2>🔒 toto AI Manager</h2>
       <p>アクセス保護PINコードを入力してください</p>
       <input type="password" id="pin-field" class="pin-input" maxlength="12" placeholder="••••" />
@@ -384,16 +385,64 @@
     </div>
   </div>
 
+  <!-- クラウド自動同期設定モーダル（GitHub プライベートGist） -->
+  <div id="sync-modal" class="modal-overlay" style="display:none;" onclick="if(event.target===this) closeSyncModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:1rem;font-weight:800;">☁️ PC・スマホ クラウド自動同期</h3>
+        <button class="btn btn-sm" onclick="closeSyncModal()">✕</button>
+      </div>
+      <p style="font-size:0.77rem;color:var(--text-secondary);margin-bottom:14px;">
+        GitHubの<strong>非公開Gist</strong>を使って、PCとスマホのマイ買い目を自動同期します。登録・編集・削除のたびに自動保存されます。
+      </p>
+
+      <div class="form-field">
+        <label for="sync-token-input">GitHub トークン（Classic・<code>gist</code> 権限のみ）</label>
+        <input type="password" id="sync-token-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+        <div class="form-hint">※ GitHub Settings → Developer settings → Tokens (classic) で <code>gist</code> のみチェックして発行</div>
+      </div>
+
+      <div class="form-field">
+        <label for="sync-gist-input">Gist ID（初回は空欄で自動作成）</label>
+        <input type="text" id="sync-gist-input" placeholder="空欄のまま接続すると非公開Gistを自動作成します" autocomplete="off" />
+      </div>
+
+      <div id="sync-status-msg" style="font-size:0.78rem;margin-bottom:12px;min-height:1.2em;color:var(--text-secondary);"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="connectAndSyncGist()">☁️ 接続・今すぐ同期</button>
+        <button class="btn btn-danger btn-sm" onclick="disconnectGist()">連携解除</button>
+      </div>
+
+      <!-- 接続済み時に表示されるスマホかんたん連携QRエリア -->
+      <div id="sync-qr-section" class="qr-panel" style="display:none;">
+        <div style="font-size:0.82rem;font-weight:800;color:var(--accent);">📱 スマホかんたん連携（1回読み取るだけ）</div>
+        <div style="font-size:0.72rem;color:var(--text-secondary);margin-top:4px;">
+          スマホのカメラで読み取って開くと、自動で同期設定と買い目が反映されます（QRはブラウザ内生成のため安全です）。
+        </div>
+        <div id="sync-qr-box" class="qr-box"></div>
+        <div>
+          <button class="btn btn-sm" onclick="copyPairingUrl()">🔗 連携URLをコピー</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-msg"></div>
+
   <div class="app-shell">
     <!-- スリムヘッダー -->
     <header class="top-header">
       <div class="header-row-1">
         <div class="brand-group">
           <span class="brand-title">toto AI Manager</span>
-          <span class="ver-tag">v6.1</span>
+          <span class="ver-tag">v6.2</span>
           <span class="midweek-tag" id="hdr-midweek-badge" style="display:none;">⚡ 平日過密ガード</span>
         </div>
-        <button class="btn btn-sm" onclick="reloadExternalData()">🔄 更新</button>
+        <div class="header-actions">
+          <button class="btn btn-sm" id="hdr-sync-btn" onclick="openSyncModal()">☁️ 同期未設定</button>
+          <button class="btn btn-sm" onclick="reloadAllData()">🔄 更新</button>
+        </div>
       </div>
       <div class="header-controls">
         <select id="round-select" onchange="onSelectRound(this.value)"></select>
@@ -413,7 +462,6 @@
 
     <!-- ==================== タブ1: 予想シート ==================== -->
     <section id="tab-panel-1" class="tab-panel active">
-      <!-- 予算モードバー（300円〜2,000円・AI強弱マルチ） -->
       <div class="toolbar">
         <div class="chip-group">
           <span class="chip-label">予算</span>
@@ -427,16 +475,12 @@
         <button class="btn btn-sm" id="toggle-all-btn" onclick="toggleShowAllProposals()">全くじ種を表示</button>
       </div>
 
-      <!-- 4くじ種サマリーバー（クリックで該当シートへ即切替） -->
       <div class="summary-strip" id="summary-strip"></div>
-
-      <!-- 選択中のマークシート表示領域 -->
       <div id="proposals-container"></div>
     </section>
 
     <!-- ==================== タブ2: 購入・結果 ==================== -->
     <section id="tab-panel-2" class="tab-panel">
-      <!-- タブ2内を3つのサブビューへ整理 -->
       <div class="sub-nav">
         <button class="sub-nav-btn active" id="sub-btn-editor" onclick="switchSubTab('editor')">📝 買い目入力＆評価</button>
         <button class="sub-nav-btn" id="sub-btn-saved" onclick="switchSubTab('saved')">
@@ -470,10 +514,8 @@
             <button class="btn btn-sm" onclick="resetEditorSelections()">クリア</button>
           </div>
 
-          <!-- タップ入力リスト -->
           <div id="tap-editor-area" class="match-list"></div>
 
-          <!-- テキスト入力欄 -->
           <div id="txt-editor-area" style="display:none;margin-bottom:12px;">
             <div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:6px;">
               半角スペース区切り（例: <code>1 1/0 2 1 0/2</code> / GOAL3は6枠分 <code>2/3+ 0 1 2 1 0</code>）
@@ -482,22 +524,18 @@
                    placeholder="例: 1 1/0 2 1 0" oninput="onTextEditorInput(this.value)" />
           </div>
 
-          <!-- 選択ステータスバー -->
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding:9px 12px;background:var(--bg-input);border-radius:var(--radius-sm);border:1px solid var(--border-soft);font-size:0.79rem;">
             <span id="editor-status-text" style="color:var(--text-secondary);">0/5枠 選択済</span>
             <span id="editor-preview-code" style="font-family:monospace;color:var(--accent);font-weight:700;">-</span>
           </div>
 
-          <!-- リアルタイムAI評価 -->
           <div id="realtime-eval-panel" class="eval-panel" style="display:none;"></div>
 
-          <!-- メモ＆登録 -->
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
             <input type="text" id="bet-memo-input" style="flex:1;min-width:180px;" placeholder="メモ（任意: 公式購入分・自分流アレンジなど）" />
             <button class="btn btn-primary" id="save-bet-btn" onclick="saveCurrentBet()">➕ この買い目を登録</button>
           </div>
 
-          <!-- ワンタップ登録 -->
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-soft);font-size:0.74rem;color:var(--text-muted);">
             <span>AI提案をそのまま登録:</span>
             <button class="btn btn-sm" onclick="quickRegisterAi('miniA')">+ mini A</button>
@@ -514,9 +552,12 @@
           <div class="card-head">
             <div>
               <div class="card-title" id="saved-bets-header">マイ買い目＆ポートフォリオ（計 0円）</div>
-              <div class="card-sub">確定結果と自動で照合し、的中状況を色分け表示します</div>
+              <div class="card-sub">確定結果と自動照合し、クラウド同期ONならPC・スマホ間で即時共有されます</div>
             </div>
-            <button class="btn btn-danger btn-sm" onclick="clearAllSavedBets()">🗑 全削除</button>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" onclick="openSyncModal()">☁️ 同期設定</button>
+              <button class="btn btn-danger btn-sm" onclick="clearAllSavedBets()">🗑 全削除</button>
+            </div>
           </div>
           <div id="portfolio-summary-area"></div>
           <div id="saved-bets-list"></div>
@@ -578,27 +619,41 @@
 
   <!-- GitHub Actions によって自動注入される最新データ領域 -->
   <!-- EMBEDDED_DATA_START -->
-  <script id="embedded-toto-data">window.__EMBEDDED_TOTO_DATA__ = {"current_round": "第1678回 [海外] (開催: 12月9日(水)・12月10日(木) / 2026年12月08日(火) 19:00締切)", "last_updated": "2026-12-08 18:04 JST", "model_params": {"home_adv": 1.11, "version": "v6_4_table_fixed"}, "club_stats": {"FC東京": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 1, "form_mult": 1.047, "atk": 2.064, "def_v": 0.79, "draw_rate": 0.271, "trend": "[J1 1位・直近5戦11/15pt] 勝点41/12勝5分1敗"}, "柏": {"div": "J1", "l_avg": 1.401, "pl": 17, "rk": 2, "form_mult": 1.06, "atk": 1.943, "def_v": 1.284, "draw_rate": 0.109, "trend": "[J1 2位・直近5戦12/15pt] 勝点37/12勝1分4敗"}, "町田": {"div": "J1", "l_avg": 1.401, "pl": 17, "rk": 3, "form_mult": 0.993, "atk": 1.881, "def_v": 0.89, "draw_rate": 0.37, "trend": "[J1 3位・直近5戦7/15pt] 勝点34/9勝7分1敗"}, "神戸": {"div": "J1", "l_avg": 1.401, "pl": 17, "rk": 4, "form_mult": 1.033, "atk": 1.609, "def_v": 1.087, "draw_rate": 0.196, "trend": "[J1 4位・直近5戦10/15pt] 勝点33/10勝3分4敗"}, "広島": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 5, "form_mult": 0.94, "atk": 1.834, "def_v": 1.135, "draw_rate": 0.271, "trend": "[J1 5位・直近5戦3/15pt] 勝点32/9勝5分4敗"}, "横浜FM": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 6, "form_mult": 0.993, "atk": 1.429, "def_v": 1.146, "draw_rate": 0.479, "trend": "[J1 6位・直近5戦7/15pt] 勝点28/6勝10分2敗"}, "川崎F": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 7, "form_mult": 0.98, "atk": 1.667, "def_v": 1.532, "draw_rate": 0.229, "trend": "[J1 7位・直近5戦6/15pt] 勝点28/8勝4分6敗"}, "鹿島": {"div": "J1", "l_avg": 1.401, "pl": 17, "rk": 8, "form_mult": 0.967, "atk": 1.77, "def_v": 1.654, "draw_rate": 0.239, "trend": "[J1 8位・直近5戦5/15pt] 勝点25/7勝4分6敗"}, "岡山": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 9, "form_mult": 1.02, "atk": 1.237, "def_v": 1.337, "draw_rate": 0.229, "trend": "[J1 9位・直近5戦9/15pt] 勝点25/7勝4分7敗"}, "浦和": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 10, "form_mult": 0.94, "atk": 1.39, "def_v": 1.822, "draw_rate": 0.188, "trend": "[J1 10位・直近5戦3/15pt] 勝点24/7勝3分8敗"}, "京都": {"div": "J1", "l_avg": 1.401, "pl": 17, "rk": 11, "form_mult": 1.06, "atk": 1.495, "def_v": 1.453, "draw_rate": 0.239, "trend": "[J1 11位・直近5戦12/15pt] 勝点22/6勝4分7敗"}, "名古屋": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 12, "form_mult": 1.007, "atk": 1.104, "def_v": 1.346, "draw_rate": 0.229, "trend": "[J1 12位・直近5戦8/15pt] 勝点22/6勝4分8敗"}, "千葉": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 13, "form_mult": 1.02, "atk": 1.28, "def_v": 1.626, "draw_rate": 0.229, "trend": "[J1 13位・直近5戦9/15pt] 勝点19/5勝4分9敗"}, "水戸": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 14, "form_mult": 1.033, "atk": 1.076, "def_v": 1.492, "draw_rate": 0.229, "trend": "[J1 14位・直近5戦10/15pt] 勝点19/5勝4分9敗"}, "清水": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 15, "form_mult": 0.967, "atk": 0.918, "def_v": 1.543, "draw_rate": 0.229, "trend": "[J1 15位・直近5戦5/15pt] 勝点19/5勝4分9敗"}, "C大阪": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 16, "form_mult": 0.967, "atk": 1.164, "def_v": 1.839, "draw_rate": 0.354, "trend": "[J1 16位・直近5戦5/15pt] 勝点19/4勝7分7敗"}, "東京V": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 17, "form_mult": 0.993, "atk": 0.93, "def_v": 1.48, "draw_rate": 0.312, "trend": "[J1 17位・直近5戦7/15pt] 勝点18/4勝6分8敗"}, "G大阪": {"div": "J1", "l_avg": 1.401, "pl": 17, "rk": 18, "form_mult": 0.967, "atk": 1.129, "def_v": 1.521, "draw_rate": 0.37, "trend": "[J1 18位・直近5戦5/15pt] 勝点16/3勝7分7敗"}, "長崎": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 19, "form_mult": 0.94, "atk": 1.148, "def_v": 1.522, "draw_rate": 0.312, "trend": "[J1 19位・直近5戦3/15pt] 勝点15/3勝6分9敗"}, "福岡": {"div": "J1", "l_avg": 1.401, "pl": 18, "rk": 20, "form_mult": 0.913, "atk": 0.932, "def_v": 1.675, "draw_rate": 0.146, "trend": "[J1 20位・直近5戦1/15pt] 勝点8/2勝2分14敗"}, "新潟": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 1, "form_mult": 1.06, "atk": 1.595, "def_v": 1.361, "draw_rate": 0.13, "trend": "[J2 1位・直近5戦12/15pt] 勝点44/14勝2分5敗"}, "仙台": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 2, "form_mult": 1.033, "atk": 1.8, "def_v": 0.977, "draw_rate": 0.204, "trend": "[J2 2位・直近5戦10/15pt] 勝点40/12勝4分5敗"}, "富山": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 3, "form_mult": 1.007, "atk": 1.666, "def_v": 1.101, "draw_rate": 0.278, "trend": "[J2 3位・直近5戦8/15pt] 勝点39/11勝6分4敗"}, "横浜FC": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 4, "form_mult": 0.993, "atk": 1.691, "def_v": 1.183, "draw_rate": 0.241, "trend": "[J2 4位・直近5戦7/15pt] 勝点38/11勝5分5敗"}, "大宮": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 5, "form_mult": 0.993, "atk": 1.728, "def_v": 1.331, "draw_rate": 0.315, "trend": "[J2 5位・直近5戦7/15pt] 勝点37/10勝7分4敗"}, "宮崎": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 6, "form_mult": 0.993, "atk": 1.507, "def_v": 1.146, "draw_rate": 0.278, "trend": "[J2 6位・直近5戦7/15pt] 勝点36/10勝6分5敗"}, "磐田": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 7, "form_mult": 1.033, "atk": 1.236, "def_v": 0.977, "draw_rate": 0.278, "trend": "[J2 7位・直近5戦10/15pt] 勝点33/9勝6分6敗"}, "鳥栖": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 8, "form_mult": 1.073, "atk": 1.374, "def_v": 1.102, "draw_rate": 0.167, "trend": "[J2 8位・直近5戦13/15pt] 勝点33/10勝3分8敗"}, "札幌": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 9, "form_mult": 0.98, "atk": 1.313, "def_v": 1.265, "draw_rate": 0.13, "trend": "[J2 9位・直近5戦6/15pt] 勝点32/10勝2分9敗"}, "湘南": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 10, "form_mult": 1.02, "atk": 1.116, "def_v": 1.02, "draw_rate": 0.352, "trend": "[J2 10位・直近5戦9/15pt] 勝点32/8勝8分5敗"}, "いわき": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 11, "form_mult": 0.98, "atk": 1.57, "def_v": 1.415, "draw_rate": 0.241, "trend": "[J2 11位・直近5戦6/15pt] 勝点29/8勝5分8敗"}, "徳島": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 12, "form_mult": 1.033, "atk": 1.085, "def_v": 1.16, "draw_rate": 0.167, "trend": "[J2 12位・直近5戦10/15pt] 勝点27/8勝3分10敗"}, "秋田": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 13, "form_mult": 0.967, "atk": 1.086, "def_v": 1.236, "draw_rate": 0.315, "trend": "[J2 13位・直近5戦5/15pt] 勝点25/6勝7分8敗"}, "大分": {"div": "J2", "l_avg": 1.304, "pl": 20, "rk": 14, "form_mult": 0.913, "atk": 1.096, "def_v": 1.402, "draw_rate": 0.365, "trend": "[J2 14位・直近5戦1/15pt] 勝点23/5勝8分7敗"}, "山形": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 15, "form_mult": 0.953, "atk": 1.006, "def_v": 1.321, "draw_rate": 0.13, "trend": "[J2 15位・直近5戦4/15pt] 勝点23/7勝2分12敗"}, "藤枝": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 16, "form_mult": 0.98, "atk": 1.02, "def_v": 1.228, "draw_rate": 0.315, "trend": "[J2 16位・直近5戦6/15pt] 勝点22/5勝7分9敗"}, "八戸": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 17, "form_mult": 0.993, "atk": 0.916, "def_v": 1.48, "draw_rate": 0.167, "trend": "[J2 17位・直近5戦7/15pt] 勝点21/6勝3分12敗"}, "今治": {"div": "J2", "l_avg": 1.304, "pl": 20, "rk": 18, "form_mult": 0.98, "atk": 1.097, "def_v": 1.78, "draw_rate": 0.173, "trend": "[J2 18位・直近5戦6/15pt] 勝点18/5勝3分12敗"}, "栃木C": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 19, "form_mult": 0.953, "atk": 1.259, "def_v": 1.701, "draw_rate": 0.204, "trend": "[J2 19位・直近5戦4/15pt] 勝点16/4勝4分13敗"}, "甲府": {"div": "J2", "l_avg": 1.304, "pl": 21, "rk": 20, "form_mult": 0.9, "atk": 0.837, "def_v": 2.101, "draw_rate": 0.167, "trend": "[J2 20位・直近5戦0/15pt] 勝点12/3勝3分15敗"}, "SC相模原相模原": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 1, "form_mult": 1.06, "atk": 1.756, "def_v": 0.865, "draw_rate": 0.204, "trend": "[J3 1位・直近5戦12/15pt] 勝点43/13勝4分4敗"}, "FC大阪FC大阪": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 2, "form_mult": 1.047, "atk": 1.708, "def_v": 1.016, "draw_rate": 0.315, "trend": "[J3 2位・直近5戦11/15pt] 勝点40/11勝7分3敗"}, "鹿児島": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 3, "form_mult": 0.993, "atk": 1.589, "def_v": 1.229, "draw_rate": 0.241, "trend": "[J3 3位・直近5戦7/15pt] 勝点38/11勝5分5敗"}, "岐阜": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 4, "form_mult": 0.98, "atk": 1.469, "def_v": 0.975, "draw_rate": 0.204, "trend": "[J3 4位・直近5戦6/15pt] 勝点37/11勝4分6敗"}, "山口": {"div": "J3", "l_avg": 1.343, "pl": 20, "rk": 5, "form_mult": 1.033, "atk": 1.37, "def_v": 0.948, "draw_rate": 0.212, "trend": "[J3 5位・直近5戦10/15pt] 勝点37/11勝4分5敗"}, "奈良クラブ奈良": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 6, "form_mult": 0.953, "atk": 1.629, "def_v": 1.444, "draw_rate": 0.167, "trend": "[J3 6位・直近5戦4/15pt] 勝点36/11勝3分7敗"}, "金沢": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 7, "form_mult": 1.02, "atk": 1.611, "def_v": 1.212, "draw_rate": 0.241, "trend": "[J3 7位・直近5戦9/15pt] 勝点32/9勝5分7敗"}, "長野": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 8, "form_mult": 1.02, "atk": 1.349, "def_v": 1.249, "draw_rate": 0.13, "trend": "[J3 8位・直近5戦9/15pt] 勝点32/10勝2分9敗"}, "琉球": {"div": "J3", "l_avg": 1.343, "pl": 20, "rk": 9, "form_mult": 0.993, "atk": 1.535, "def_v": 1.392, "draw_rate": 0.173, "trend": "[J3 9位・直近5戦7/15pt] 勝点30/9勝3分8敗"}, "栃木SC": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 10, "form_mult": 1.02, "atk": 1.05, "def_v": 0.992, "draw_rate": 0.278, "trend": "[J3 10位・直近5戦9/15pt] 勝点30/8勝6分7敗"}, "愛媛": {"div": "J3", "l_avg": 1.343, "pl": 20, "rk": 11, "form_mult": 0.94, "atk": 1.531, "def_v": 1.668, "draw_rate": 0.135, "trend": "[J3 11位・直近5戦3/15pt] 勝点29/9勝2分9敗"}, "熊本": {"div": "J3", "l_avg": 1.343, "pl": 20, "rk": 12, "form_mult": 0.953, "atk": 1.166, "def_v": 1.066, "draw_rate": 0.327, "trend": "[J3 12位・直近5戦4/15pt] 勝点28/7勝7分6敗"}, "福島ユナイテッドFC福島": {"div": "J3", "l_avg": 1.343, "pl": 20, "rk": 13, "form_mult": 1.047, "atk": 1.773, "def_v": 1.694, "draw_rate": 0.25, "trend": "[J3 13位・直近5戦11/15pt] 勝点26/7勝5分8敗"}, "北九州": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 14, "form_mult": 0.953, "atk": 1.231, "def_v": 1.558, "draw_rate": 0.241, "trend": "[J3 14位・直近5戦4/15pt] 勝点23/6勝5分10敗"}, "松本": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 15, "form_mult": 0.967, "atk": 0.985, "def_v": 1.283, "draw_rate": 0.315, "trend": "[J3 15位・直近5戦5/15pt] 勝点22/5勝7分9敗"}, "レイラック滋賀FC滋賀": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 16, "form_mult": 0.967, "atk": 1.131, "def_v": 1.509, "draw_rate": 0.204, "trend": "[J3 16位・直近5戦5/15pt] 勝点22/6勝4分11敗"}, "鳥取": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 17, "form_mult": 0.993, "atk": 1.036, "def_v": 1.563, "draw_rate": 0.204, "trend": "[J3 17位・直近5戦7/15pt] 勝点22/6勝4分11敗"}, "讃岐": {"div": "J3", "l_avg": 1.343, "pl": 20, "rk": 18, "form_mult": 0.993, "atk": 1.114, "def_v": 1.662, "draw_rate": 0.173, "trend": "[J3 18位・直近5戦7/15pt] 勝点18/5勝3分12敗"}, "群馬": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 19, "form_mult": 0.953, "atk": 0.942, "def_v": 1.861, "draw_rate": 0.13, "trend": "[J3 19位・直近5戦4/15pt] 勝点17/5勝2分14敗"}, "高知": {"div": "J3", "l_avg": 1.343, "pl": 21, "rk": 20, "form_mult": 0.993, "atk": 0.851, "def_v": 1.823, "draw_rate": 0.204, "trend": "[J3 20位・直近5戦7/15pt] 勝点16/4勝4分13敗"}}, "rounds": {"第1672回 (開催: 11月14日(土)・11月15日(日) / 公式スケジュール準拠)": {"title": "第1672回 | 開催日: 11月14日(土)・11月15日(日) | 締切: 公式スケジュール準拠 (公式指定全13試合)", "goal3_frames": [1, 2, 3], "matches": [{"f": 1, "grp": "A", "h": "町田", "a": "神戸", "v": [79.0, 12.2, 8.7], "h_xg": 1.47, "h_xga": 0.74, "a_xg": 0.74, "a_xga": 1.47, "analysis": "[11月15日(日) 14:00 | 天候:雨(7.6mm) | ✓スタメン発表済(14:00KO | H:基本布陣先発(+1%) / A:基本布陣先発(+1%))] H:町田 [J1 4位・直近5戦9/15pt] 勝点29/8勝5分1敗 / A:神戸 [J1 5位・直近5戦8/15pt] 勝点27/8勝3分3敗"}, {"f": 2, "grp": "A", "h": "C大阪", "a": "浦和", "v": [35.7, 24.3, 40.0], "h_xg": 1.47, "h_xga": 1.57, "a_xg": 1.57, "a_xga": 1.47, "analysis": "[11月15日(日) 15:00 | 天候:雨(30.5mm) | ✓スタメン発表済(15:00KO | H:先発一部入替(-1%) / A:主力先発揃い(+2%))] H:C大阪 [J1 11位・直近5戦5/15pt] 勝点17/4勝5分5敗 / A:浦和 [J1 9位・直近5戦10/15pt] 勝点22/7勝1分6敗"}, {"f": 3, "grp": "A", "h": "鹿島", "a": "横浜FM", "v": [40.2, 25.4, 34.4], "h_xg": 1.47, "h_xga": 1.34, "a_xg": 1.34, "a_xga": 1.47, "analysis": "[11月15日(日) 15:00 | 天候:雨(15.4mm) | ✓スタメン発表済(15:00KO | H:標準先発(±0%) / A:標準先発(±0%))] H:鹿島 [J1 6位・直近5戦7/15pt] 勝点23/7勝2分5敗 / A:横浜FM [J1 7位・直近5戦7/15pt] 勝点22/5勝7分2敗"}, {"f": 4, "grp": "A", "h": "柏", "a": "川崎F", "v": [59.6, 19.4, 21.0], "h_xg": 2.45, "h_xga": 1.38, "a_xg": 1.38, "a_xga": 2.45, "analysis": "[11月15日(日) 17:00 | 天候:雨(10.4mm) | ✓スタメン発表済(17:00KO | H:主力先発揃い(+2%) / A:基本布陣先発(+1%))] H:柏 [J1 2位・優勝/昇格圏・直近5戦10/15pt] 勝点31/10勝1分3敗 / A:川崎F [J1 8位・直近5戦9/15pt] 勝点22/6勝4分4敗"}, {"f": 5, "grp": "A", "h": "新潟", "a": "宮崎", "v": [27.9, 23.6, 48.5], "h_xg": 1.28, "h_xga": 1.77, "a_xg": 1.77, "a_xga": 1.28, "analysis": "[11月14日(土) 14:00 | 天候:晴/曇 / 遠征949km | ✓スタメン発表済(14:00KO | H:基本布陣先発(+1%) / A:主力先発揃い(+5%))] H:新潟 [J2 4位・優勝/昇格圏・直近5戦9/15pt] 勝点32/10勝2分5敗 / A:宮崎 [J2 3位・優勝/昇格圏・直近5戦15/15pt] 勝点32/9勝5分3敗"}, {"f": 6, "grp": "B", "h": "大分", "a": "栃木C", "v": [47.9, 26.0, 26.1], "h_xg": 1.5, "h_xga": 1.03, "a_xg": 1.03, "a_xga": 1.5, "analysis": "[11月14日(土) 14:00 | 天候:雨(6.5mm) / 遠征810km | ✓スタメン発表済(14:00KO | H:先発一部入替(-2%) / A:先発一部入替(-2%))] H:大分 [J2 12位・直近5戦4/15pt] 勝点22/5勝7分5敗 / A:栃木C [J2 17位・残留争い・直近5戦3/15pt] 勝点15/4勝3分10敗"}, {"f": 7, "grp": "B", "h": "札幌", "a": "鳥栖", "v": [48.1, 29.4, 22.5], "h_xg": 1.26, "h_xga": 0.76, "a_xg": 0.76, "a_xga": 1.26, "analysis": "[11月15日(日) 13:00 | 天候:雨(7.3mm) / 遠征1431km | ✓スタメン発表済(13:00KO | H:主力先発揃い(+3%) / A:基本布陣先発(+1%))] H:札幌 [J2 9位・直近5戦12/15pt] 勝点26/8勝2分7敗 / A:鳥栖 [J2 11位・直近5戦9/15pt] 勝点23/7勝2分8敗"}, {"f": 8, "grp": "B", "h": "仙台", "a": "秋田", "v": [66.2, 21.9, 11.9], "h_xg": 1.82, "h_xga": 0.61, "a_xg": 0.61, "a_xga": 1.82, "analysis": "[11月15日(日) 13:05 | 天候:雨(14.3mm) | ✓スタメン発表済(13:05KO | H:標準先発(±0%) / A:標準先発(±0%))] H:仙台 [J2 1位・優勝/昇格圏・直近5戦6/15pt] 勝点33/10勝3分4敗 / A:秋田 [J2 13位・直近5戦7/15pt] 勝点20/5勝5分7敗"}, {"f": 9, "grp": "B", "h": "今治", "a": "磐田", "v": [18.5, 26.3, 55.2], "h_xg": 0.74, "h_xga": 1.5, "a_xg": 1.5, "a_xga": 0.74, "analysis": "[11月15日(日) 14:00 | 天候:雨(20.1mm) | ✓スタメン発表済(14:00KO | H:先発一部入替(-3%) / A:主力先発揃い(+2%))] H:今治 [J2 19位・残留争い・直近5戦1/15pt] 勝点12/3勝3分11敗 / A:磐田 [J2 7位・直近5戦11/15pt] 勝点26/7勝5分5敗"}, {"f": 10, "grp": "B", "h": "富山", "a": "徳島", "v": [62.0, 24.4, 13.6], "h_xg": 1.62, "h_xga": 0.6, "a_xg": 0.6, "a_xga": 1.62, "analysis": "[11月15日(日) 14:00 | 天候:雨(19.2mm) | ✓スタメン発表済(14:00KO | H:基本布陣先発(+1%) / A:標準先発(±0%))] H:富山 [J2 6位・優勝/昇格圏・直近5戦9/15pt] 勝点31/9勝4分4敗 / A:徳島 [J2 14位・直近5戦6/15pt] 勝点20/6勝2分9敗"}, {"f": 11, "grp": "C", "h": "八戸", "a": "いわき", "v": [79.0, 12.2, 8.7], "h_xg": 0.85, "h_xga": 1.57, "a_xg": 1.57, "a_xga": 0.85, "analysis": "[11月15日(日) 13:00 | 天候:雨(11.6mm) | ✓スタメン発表済(13:00KO | H:先発一部入替(-3%) / A:基本布陣先発(+1%))] H:八戸 [J2 18位・残留争い・直近5戦1/15pt] 勝点15/4勝3分10敗 / A:いわき [J2 10位・直近5戦8/15pt] 勝点24/7勝3分7敗"}, {"f": 12, "grp": "C", "h": "藤枝", "a": "甲府", "v": [62.4, 23.0, 14.6], "h_xg": 1.77, "h_xga": 0.71, "a_xg": 0.71, "a_xga": 1.77, "analysis": "[11月14日(土) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | H:先発一部入替(-2%) / A:先発一部入替(-3%))] H:藤枝 [J2 15位・直近5戦4/15pt] 勝点19/4勝7分6敗 / A:甲府 [J2 20位・残留争い・直近5戦2/15pt] 勝点12/3勝3分11敗"}, {"f": 13, "grp": "C", "h": "大宮", "a": "山形", "v": [66.2, 20.9, 12.9], "h_xg": 1.95, "h_xga": 0.71, "a_xg": 0.71, "a_xga": 1.95, "analysis": "[11月14日(土) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | H:主力先発揃い(+4%) / A:標準先発(±0%))] H:大宮 [J2 2位・優勝/昇格圏・直近5戦13/15pt] 勝点33/9勝6分2敗 / A:山形 [J2 16位・直近5戦6/15pt] 勝点19/6勝1分10敗"}], "actual_results": {"1": {"hs": 1, "as": 1, "res": "0"}, "2": {"hs": 1, "as": 1, "res": "0"}, "3": {"hs": 3, "as": 2, "res": "1"}, "4": {"hs": 5, "as": 4, "res": "1"}, "5": {"hs": 1, "as": 3, "res": "2"}, "6": {"hs": 1, "as": 6, "res": "2"}, "7": {"hs": 1, "as": 2, "res": "2"}, "8": {"hs": 4, "as": 0, "res": "1"}, "9": {"hs": 0, "as": 2, "res": "2"}, "10": {"hs": 2, "as": 3, "res": "2"}, "11": {"hs": 2, "as": 2, "res": "0"}, "12": {"hs": 1, "as": 0, "res": "1"}, "13": {"hs": 2, "as": 1, "res": "1"}}}, "第1673回 (開催: 11月21日(土) / 公式スケジュール準拠)": {"title": "第1673回 | 開催日: 11月21日(土) | 締切: 公式スケジュール準拠 (公式指定全13試合)", "goal3_frames": [1, 2, 3], "matches": [{"f": 1, "grp": "A", "h": "町田", "a": "長崎", "v": [74.2, 17.4, 8.4], "h_xg": 2.17, "h_xga": 0.57, "a_xg": 0.57, "a_xga": 2.17, "analysis": "[11月21日(土) 14:00 | 天候:晴/曇 / 遠征935km | ✓スタメン発表済(14:00KO | H:標準先発(±0%) / A:先発一部入替(-1%))] H:町田 [J1 4位・直近5戦7/15pt] 勝点30/8勝6分1敗 / A:長崎 [J1 17位・残留争い・直近5戦5/15pt] 勝点14/3勝5分7敗"}, {"f": 2, "grp": "A", "h": "広島", "a": "横浜FM", "v": [67.5, 19.5, 13.0], "h_xg": 2.1, "h_xga": 0.79, "a_xg": 0.79, "a_xga": 2.1, "analysis": "[11月21日(土) 14:00 | 天候:晴/曇 / 遠征663km | ✓スタメン発表済(14:00KO | H:基本布陣先発(+1%) / A:標準先発(±0%))] H:広島 [J1 2位・優勝/昇格圏・直近5戦8/15pt] 勝点31/9勝4分2敗 / A:横浜FM [J1 8位・直近5戦7/15pt] 勝点23/5勝8分2敗"}, {"f": 3, "grp": "A", "h": "京都", "a": "浦和", "v": [51.8, 20.8, 27.4], "h_xg": 2.17, "h_xga": 1.54, "a_xg": 1.54, "a_xga": 2.17, "analysis": "[11月21日(土) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | H:主力先発揃い(+2%) / A:標準先発(±0%))] H:京都 [J1 11位・直近5戦11/15pt] 勝点19/5勝4分6敗 / A:浦和 [J1 9位・直近5戦7/15pt] 勝点22/7勝1分7敗"}, {"f": 4, "grp": "A", "h": "川崎F", "a": "福岡", "v": [71.1, 16.8, 12.1], "h_xg": 2.48, "h_xga": 0.92, "a_xg": 0.92, "a_xga": 2.48, "analysis": "[11月21日(土) 15:00 | 天候:晴/曇 / 遠征869km | ✓スタメン発表済(15:00KO | H:基本布陣先発(+1%) / A:先発一部入替(-3%))] H:川崎F [J1 6位・直近5戦9/15pt] 勝点25/7勝4分4敗 / A:福岡 [J1 20位・残留争い・直近5戦1/15pt] 勝点8/2勝2分11敗"}, {"f": 5, "grp": "A", "h": "G大阪", "a": "岡山", "v": [39.0, 26.7, 34.3], "h_xg": 1.32, "h_xga": 1.22, "a_xg": 1.22, "a_xga": 1.32, "analysis": "[11月21日(土) 16:00 | 天候:晴/曇 | ✓スタメン発表済(16:00KO | H:先発一部入替(-1%) / A:標準先発(±0%))] H:G大阪 [J1 18位・残留争い・直近5戦5/15pt] 勝点12/2勝6分7敗 / A:岡山 [J1 10位・直近5戦7/15pt] 勝点20/6勝2分7敗"}, {"f": 6, "grp": "B", "h": "東京V", "a": "名古屋", "v": [39.2, 29.7, 31.1], "h_xg": 1.14, "h_xga": 0.98, "a_xg": 0.98, "a_xga": 1.14, "analysis": "[11月21日(土) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | H:主力先発揃い(+2%) / A:先発一部入替(-2%))] H:東京V [J1 15位・直近5戦11/15pt] 勝点15/3勝6分6敗 / A:名古屋 [J1 14位・直近5戦3/15pt] 勝点15/4勝3分8敗"}, {"f": 7, "grp": "B", "h": "C大阪", "a": "FC東京", "v": [4.6, 12.0, 84.4], "h_xg": 0.55, "h_xga": 2.9, "a_xg": 2.9, "a_xga": 0.55, "analysis": "[11月21日(土) 15:00 | 天候:晴/曇 | ✓スタメン発表済(15:00KO | H:先発一部入替(-1%) / A:主力先発揃い(+4%))] H:C大阪 [J1 12位・直近5戦5/15pt] 勝点17/4勝5分6敗 / A:FC東京 [J1 1位・優勝/昇格圏・直近5戦13/15pt] 勝点36/11勝3分1敗"}, {"f": 8, "grp": "B", "h": "秋田", "a": "山形", "v": [45.1, 29.1, 25.8], "h_xg": 1.25, "h_xga": 0.87, "a_xg": 0.87, "a_xga": 1.25, "analysis": "[11月21日(土) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | H:標準先発(±0%) / A:標準先発(±0%))] H:秋田 [J2 13位・直近5戦7/15pt] 勝点23/6勝5分7敗 / A:山形 [J2 16位・直近5戦6/15pt] 勝点19/6勝1分11敗"}, {"f": 9, "grp": "B", "h": "宮崎", "a": "いわき", "v": [60.9, 20.8, 18.3], "h_xg": 2.06, "h_xga": 1.03, "a_xg": 1.03, "a_xga": 2.06, "analysis": "[11月21日(土) 14:03 | 天候:晴/曇 / 遠征1021km | ✓スタメン発表済(14:03KO | H:主力先発揃い(+4%) / A:基本布陣先発(+1%))] H:宮崎 [J2 4位・優勝/昇格圏・直近5戦13/15pt] 勝点33/9勝6分3敗 / A:いわき [J2 10位・直近5戦8/15pt] 勝点25/7勝4分7敗"}, {"f": 10, "grp": "B", "h": "甲府", "a": "八戸", "v": [29.9, 28.7, 41.4], "h_xg": 1.0, "h_xga": 1.23, "a_xg": 1.23, "a_xga": 1.0, "analysis": "[11月21日(土) 14:03 | 天候:晴/曇 / 遠征601km | ✓スタメン発表済(14:03KO | H:先発一部入替(-3%) / A:先発一部入替(-2%))] H:甲府 [J2 20位・残留争い・直近5戦1/15pt] 勝点12/3勝3分12敗 / A:八戸 [J2 17位・残留争い・直近5戦4/15pt] 勝点18/5勝3分10敗"}, {"f": 11, "grp": "C", "h": "富山", "a": "大分", "v": [26.8, 23.2, 50.0], "h_xg": 1.64, "h_xga": 0.69, "a_xg": 0.69, "a_xga": 1.64, "analysis": "[11月21日(土) 14:03 | 天候:雨(20.8mm) / 遠征633km | ✓スタメン発表済(14:03KO | H:主力先発揃い(+2%) / A:先発一部入替(-2%))] H:富山 [J2 5位・優勝/昇格圏・直近5戦10/15pt] 勝点32/9勝5分4敗 / A:大分 [J2 12位・直近5戦4/15pt] 勝点23/5勝8分5敗"}, {"f": 12, "grp": "C", "h": "鳥栖", "a": "仙台", "v": [22.3, 26.8, 50.9], "h_xg": 0.86, "h_xga": 1.45, "a_xg": 1.45, "a_xga": 0.86, "analysis": "[11月21日(土) 14:03 | 天候:晴/曇 / 遠征1082km | ✓スタメン発表済(14:03KO | H:標準先発(±0%) / A:標準先発(±0%))] H:鳥栖 [J2 11位・直近5戦7/15pt] 勝点24/7勝3分8敗 / A:仙台 [J2 2位・優勝/昇格圏・直近5戦7/15pt] 勝点34/10勝4分4敗"}, {"f": 13, "grp": "C", "h": "磐田", "a": "大宮", "v": [36.3, 26.9, 36.8], "h_xg": 1.26, "h_xga": 1.27, "a_xg": 1.27, "a_xga": 1.26, "analysis": "[11月21日(土) 14:03 | 天候:晴/曇 | ✓スタメン発表済(14:03KO | H:主力先発揃い(+4%) / A:主力先発揃い(+3%))] H:磐田 [J2 7位・直近5戦13/15pt] 勝点29/8勝5分5敗 / A:大宮 [J2 3位・優勝/昇格圏・直近5戦12/15pt] 勝点33/9勝6分3敗"}], "actual_results": {"1": {"hs": 0, "as": 0, "res": "0"}, "3": {"hs": 2, "as": 1, "res": "1"}, "2": {"hs": 2, "as": 2, "res": "0"}, "10": {"hs": 0, "as": 2, "res": "2"}, "11": {"hs": 1, "as": 1, "res": "0"}, "13": {"hs": 2, "as": 0, "res": "1"}, "12": {"hs": 1, "as": 1, "res": "0"}, "9": {"hs": 1, "as": 1, "res": "0"}, "4": {"hs": 1, "as": 0, "res": "1"}, "5": {"hs": 0, "as": 1, "res": "2"}, "6": {"hs": 0, "as": 0, "res": "0"}, "7": {"hs": 0, "as": 3, "res": "2"}, "8": {"hs": 3, "as": 1, "res": "1"}}}, "第1674回 (開催: 11月25日(水) / 公式スケジュール準拠)": {"title": "第1674回 | 開催日: 11月25日(水) | 締切: 公式スケジュール準拠 (公式指定全13試合)", "goal3_frames": [1, 2, 3], "matches": [{"f": 1, "grp": "A", "h": "千葉", "a": "名古屋", "v": [41.7, 26.4, 31.9], "h_xg": 1.39, "h_xga": 1.18, "a_xg": 1.18, "a_xga": 1.39, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 | ✓スタメン発表済(19:00KO | H:基本布陣先発(+1%) / A:先発一部入替(-1%))] H:千葉 [J1 15位・直近5戦9/15pt] 勝点16/4勝4分9敗 / A:名古屋 [J1 12位・直近5戦5/15pt] 勝点18/5勝3分8敗"}, {"f": 2, "grp": "A", "h": "岡山", "a": "清水", "v": [55.9, 26.2, 17.9], "h_xg": 1.5, "h_xga": 0.72, "a_xg": 0.72, "a_xga": 1.5, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 | ✓スタメン発表済(19:00KO | H:基本布陣先発(+1%) / A:先発一部入替(-2%))] H:岡山 [J1 9位・直近5戦8/15pt] 勝点24/7勝3分7敗 / A:清水 [J1 13位・直近5戦4/15pt] 勝点18/5勝3分9敗"}, {"f": 3, "grp": "A", "h": "長崎", "a": "川崎F", "v": [32.6, 24.0, 43.4], "h_xg": 1.39, "h_xga": 1.64, "a_xg": 1.64, "a_xga": 1.39, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 / 遠征953km | ✓スタメン発表済(19:00KO | H:先発一部入替(-3%) / A:基本布陣先発(+1%))] H:長崎 [J1 18位・残留争い・直近5戦2/15pt] 勝点14/3勝5分8敗 / A:川崎F [J1 6位・直近5戦9/15pt] 勝点28/8勝4分4敗"}, {"f": 4, "grp": "A", "h": "水戸", "a": "東京V", "v": [42.1, 29.7, 28.2], "h_xg": 1.18, "h_xga": 0.91, "a_xg": 0.91, "a_xga": 1.18, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 | ✓スタメン発表済(19:00KO | H:標準先発(±0%) / A:主力先発揃い(+2%))] H:水戸 [J1 17位・残留争い・直近5戦6/15pt] 勝点15/4勝3分9敗 / A:東京V [J1 16位・直近5戦10/15pt] 勝点15/3勝6分7敗"}, {"f": 5, "grp": "A", "h": "福岡", "a": "横浜FM", "v": [22.0, 25.2, 52.8], "h_xg": 0.92, "h_xga": 1.58, "a_xg": 1.58, "a_xga": 0.92, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 / 遠征864km | ✓スタメン発表済(19:00KO | H:先発一部入替(-3%) / A:基本布陣先発(+1%))] H:福岡 [J1 20位・残留争い・直近5戦1/15pt] 勝点8/2勝2分12敗 / A:横浜FM [J1 7位・直近5戦9/15pt] 勝点26/6勝8分2敗"}, {"f": 6, "grp": "B", "h": "FC東京", "a": "広島", "v": [60.8, 21.7, 17.5], "h_xg": 1.94, "h_xga": 0.93, "a_xg": 0.93, "a_xga": 1.94, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 / 遠征658km | ✓スタメン発表済(19:00KO | H:主力先発揃い(+4%) / A:標準先発(±0%))] H:FC東京 [J1 1位・優勝/昇格圏・直近5戦13/15pt] 勝点37/11勝4分1敗 / A:広島 [J1 3位・優勝/昇格圏・直近5戦6/15pt] 勝点32/9勝5分3敗"}, {"f": 7, "grp": "B", "h": "浦和", "a": "C大阪", "v": [55.1, 20.4, 24.5], "h_xg": 2.22, "h_xga": 1.43, "a_xg": 1.43, "a_xga": 2.22, "analysis": "[11月25日(水) 19:30 | 天候:晴/曇 | ✓スタメン発表済(19:30KO | H:先発一部入替(-3%) / A:先発一部入替(-2%))] H:浦和 [J1 10位・直近5戦2/15pt] 勝点23/7勝2分8敗 / A:C大阪 [J1 14位・直近5戦4/15pt] 勝点18/4勝6分7敗"}, {"f": 8, "grp": "B", "h": "札幌", "a": "藤枝", "v": [58.1, 24.5, 17.4], "h_xg": 1.64, "h_xga": 0.77, "a_xg": 0.77, "a_xga": 1.64, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 / 遠征946km | ✓スタメン発表済(19:00KO | H:主力先発揃い(+3%) / A:先発一部入替(-2%))] H:札幌 [J2 7位・直近5戦12/15pt] 勝点32/10勝2分7敗 / A:藤枝 [J2 16位・直近5戦3/15pt] 勝点19/4勝7分8敗"}, {"f": 9, "grp": "B", "h": "山形", "a": "磐田", "v": [28.4, 31.9, 39.7], "h_xg": 0.83, "h_xga": 1.04, "a_xg": 1.04, "a_xga": 0.83, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 | ✓スタメン発表済(19:00KO | H:標準先発(±0%) / A:主力先発揃い(+2%))] H:山形 [J2 15位・直近5戦6/15pt] 勝点22/7勝1分11敗 / A:磐田 [J2 9位・直近5戦10/15pt] 勝点29/8勝5分6敗"}, {"f": 10, "grp": "B", "h": "鳥栖", "a": "大分", "v": [49.9, 26.7, 23.4], "h_xg": 1.45, "h_xga": 0.9, "a_xg": 0.9, "a_xga": 1.45, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 | ✓スタメン発表済(19:00KO | H:主力先発揃い(+2%) / A:先発一部入替(-2%))] H:鳥栖 [J2 10位・直近5戦10/15pt] 勝点27/8勝3分8敗 / A:大分 [J2 13位・直近5戦4/15pt] 勝点23/5勝8分6敗"}, {"f": 11, "grp": "C", "h": "いわき", "a": "富山", "v": [70.9, 13.4, 15.7], "h_xg": 1.24, "h_xga": 1.75, "a_xg": 1.75, "a_xga": 1.24, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 | ✓スタメン発表済(19:00KO | H:先発一部入替(-1%) / A:主力先発揃い(+2%))] H:いわき [J2 11位・直近5戦5/15pt] 勝点25/7勝4分8敗 / A:富山 [J2 3位・優勝/昇格圏・直近5戦10/15pt] 勝点35/10勝5分4敗"}, {"f": 12, "grp": "C", "h": "横浜FC", "a": "仙台", "v": [39.4, 24.7, 35.9], "h_xg": 1.5, "h_xga": 1.42, "a_xg": 1.42, "a_xga": 1.5, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 | ✓スタメン発表済(19:00KO | H:基本布陣先発(+1%) / A:標準先発(±0%))] H:横浜FC [J2 5位・優勝/昇格圏・直近5戦9/15pt] 勝点34/10勝4分5敗 / A:仙台 [J2 4位・優勝/昇格圏・直近5戦7/15pt] 勝点34/10勝4分5敗"}, {"f": 13, "grp": "C", "h": "大宮", "a": "徳島", "v": [62.4, 21.7, 15.9], "h_xg": 1.91, "h_xga": 0.84, "a_xg": 0.84, "a_xga": 1.91, "analysis": "[11月25日(水) 19:00 | 天候:晴/曇 | ✓スタメン発表済(19:00KO | H:基本布陣先発(+1%) / A:標準先発(±0%))] H:大宮 [J2 2位・優勝/昇格圏・直近5戦9/15pt] 勝点36/10勝6分4敗 / A:徳島 [J2 14位・直近5戦6/15pt] 勝点23/7勝2分10敗"}], "actual_results": {"1": {"hs": 1, "as": 2, "res": "2"}, "6": {"hs": 2, "as": 2, "res": "0"}, "2": {"hs": 2, "as": 0, "res": "1"}, "5": {"hs": 1, "as": 2, "res": "2"}, "3": {"hs": 1, "as": 2, "res": "2"}, "7": {"hs": 2, "as": 2, "res": "0"}, "8": {"hs": 2, "as": 1, "res": "1"}, "9": {"hs": 1, "as": 0, "res": "1"}, "11": {"hs": 0, "as": 1, "res": "2"}, "13": {"hs": 1, "as": 2, "res": "2"}, "12": {"hs": 2, "as": 1, "res": "1"}, "10": {"hs": 4, "as": 0, "res": "1"}, "4": {"hs": 1, "as": 0, "res": "1"}}}, "第1675回 (開催: 11月28日(土)・11月29日(日) / 公式スケジュール準拠)": {"title": "第1675回 | 開催日: 11月28日(土)・11月29日(日) | 締切: 公式スケジュール準拠 (公式指定全13試合)", "goal3_frames": [1, 2, 3], "matches": [{"f": 1, "grp": "A", "h": "京都", "a": "C大阪", "v": [66.1, 18.2, 15.7], "h_xg": 2.41, "h_xga": 1.09, "a_xg": 1.09, "a_xga": 2.41, "analysis": "[11月28日(土) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | H:主力先発揃い(+4%) / A:先発一部入替(-2%))] H:京都 [J1 11位・直近5戦13/15pt] 勝点22/6勝4分6敗 / A:C大阪 [J1 15位・直近5戦4/15pt] 勝点18/4勝6分7敗"}, {"f": 2, "grp": "A", "h": "柏", "a": "広島", "v": [41.9, 24.6, 33.5], "h_xg": 1.56, "h_xga": 1.37, "a_xg": 1.37, "a_xga": 1.56, "analysis": "[11月28日(土) 16:00 | 天候:雨(15.8mm) / 遠征702km | ✓スタメン発表済(16:00KO | H:主力先発揃い(+3%) / A:標準先発(±0%))] H:柏 [J1 2位・優勝/昇格圏・直近5戦12/15pt] 勝点34/11勝1分4敗 / A:広島 [J1 4位・直近5戦6/15pt] 勝点32/9勝5分3敗"}, {"f": 3, "grp": "A", "h": "横浜FM", "a": "FC東京", "v": [18.8, 23.6, 57.6], "h_xg": 0.88, "h_xga": 1.74, "a_xg": 1.74, "a_xga": 0.88, "analysis": "[11月29日(日) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | H:基本布陣先発(+1%) / A:主力先発揃い(+2%))] H:横浜FM [J1 7位・直近5戦9/15pt] 勝点27/6勝9分2敗 / A:FC東京 [J1 1位・優勝/昇格圏・直近5戦11/15pt] 勝点38/11勝5分1敗"}, {"f": 4, "grp": "A", "h": "水戸", "a": "長崎", "v": [38.8, 28.9, 32.3], "h_xg": 1.18, "h_xga": 1.05, "a_xg": 1.05, "a_xga": 1.18, "analysis": "[11月29日(日) 14:00 | 天候:晴/曇 / 遠征1044km | ✓スタメン発表済(14:00KO | H:基本布陣先発(+1%) / A:先発一部入替(-3%))] H:水戸 [J1 13位・直近5戦9/15pt] 勝点18/5勝3分9敗 / A:長崎 [J1 19位・残留争い・直近5戦2/15pt] 勝点14/3勝5分9敗"}, {"f": 5, "grp": "A", "h": "名古屋", "a": "福岡", "v": [52.0, 26.4, 21.6], "h_xg": 1.48, "h_xga": 0.85, "a_xg": 0.85, "a_xga": 1.48, "analysis": "[11月29日(日) 15:00 | 天候:晴/曇 / 遠征638km | ✓スタメン発表済(15:00KO | H:標準先発(±0%) / A:先発一部入替(-3%))] H:名古屋 [J1 12位・直近5戦7/15pt] 勝点21/6勝3分8敗 / A:福岡 [J1 20位・残留争い・直近5戦1/15pt] 勝点8/2勝2分13敗"}, {"f": 6, "grp": "B", "h": "清水", "a": "浦和", "v": [31.6, 28.0, 40.4], "h_xg": 1.08, "h_xga": 1.26, "a_xg": 1.26, "a_xga": 1.08, "analysis": "[11月28日(土) 14:00 | 天候:雨(18.8mm) | ✓スタメン発表済(14:00KO | H:先発一部入替(-2%) / A:先発一部入替(-3%))] H:清水 [J1 14位・直近5戦4/15pt] 勝点18/5勝3分9敗 / A:浦和 [J1 10位・直近5戦2/15pt] 勝点23/7勝2分8敗"}, {"f": 7, "grp": "B", "h": "鹿島", "a": "岡山", "v": [52.5, 24.3, 23.2], "h_xg": 1.68, "h_xga": 1.03, "a_xg": 1.03, "a_xga": 1.68, "analysis": "[11月28日(土) 15:00 | 天候:雨(19.2mm) / 遠征626km | ✓スタメン発表済(15:00KO | H:先発一部入替(-1%) / A:基本布陣先発(+1%))] H:鹿島 [J1 8位・直近5戦5/15pt] 勝点25/7勝4分5敗 / A:岡山 [J1 9位・直近5戦8/15pt] 勝点24/7勝3分7敗"}, {"f": 8, "grp": "B", "h": "神戸", "a": "千葉", "v": [65.3, 20.9, 13.8], "h_xg": 1.95, "h_xga": 0.76, "a_xg": 0.76, "a_xga": 1.95, "analysis": "[11月28日(土) 15:00 | 天候:強風(44km/h) | ✓スタメン発表済(15:00KO | H:基本布陣先発(+1%) / A:基本布陣先発(+1%))] H:神戸 [J1 5位・直近5戦8/15pt] 勝点30/9勝3分4敗 / A:千葉 [J1 16位・直近5戦9/15pt] 勝点16/4勝4分9敗"}, {"f": 9, "grp": "B", "h": "町田", "a": "東京V", "v": [82.8, 12.6, 4.6], "h_xg": 2.57, "h_xga": 0.45, "a_xg": 0.45, "a_xga": 2.57, "analysis": "[11月29日(日) 16:00 | 天候:晴/曇 | ✓スタメン発表済(16:00KO | H:標準先発(±0%) / A:標準先発(±0%))] H:町田 [J1 3位・優勝/昇格圏・直近5戦7/15pt] 勝点33/9勝6分1敗 / A:東京V [J1 18位・残留争い・直近5戦7/15pt] 勝点15/3勝6分8敗"}, {"f": 10, "grp": "B", "h": "川崎F", "a": "G大阪", "v": [59.6, 20.2, 20.2], "h_xg": 2.19, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 2.19, "analysis": "[11月29日(日) 15:00 | 天候:晴/曇 | ✓スタメン発表済(15:00KO | H:標準先発(±0%) / A:先発一部入替(-1%))] H:川崎F [J1 6位・直近5戦6/15pt] 勝点28/8勝4分5敗 / A:G大阪 [J1 17位・残留争い・直近5戦5/15pt] 勝点15/3勝6分7敗"}, {"f": 11, "grp": "C", "h": "八戸", "a": "藤枝", "v": [80.0, 11.5, 8.5], "h_xg": 0.96, "h_xga": 1.0, "a_xg": 1.0, "a_xga": 0.96, "analysis": "[11月29日(日) 13:00 | 天候:晴/曇 / 遠征690km | ✓スタメン発表済(13:00KO | H:標準先発(±0%) / A:先発一部入替(-2%))] H:八戸 [J2 16位・直近5戦7/15pt] 勝点21/6勝3分11敗 / A:藤枝 [J2 17位・残留争い・直近5戦3/15pt] 勝点19/4勝7分9敗"}, {"f": 12, "grp": "C", "h": "宮崎", "a": "鳥栖", "v": [50.3, 25.2, 24.5], "h_xg": 1.58, "h_xga": 1.02, "a_xg": 1.02, "a_xga": 1.58, "analysis": "[11月29日(日) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | H:標準先発(±0%) / A:主力先発揃い(+2%))] H:宮崎 [J2 6位・優勝/昇格圏・直近5戦7/15pt] 勝点33/9勝6分5敗 / A:鳥栖 [J2 10位・直近5戦10/15pt] 勝点30/9勝3分8敗"}, {"f": 13, "grp": "C", "h": "仙台", "a": "山形", "v": [72.0, 18.7, 9.3], "h_xg": 2.06, "h_xga": 0.58, "a_xg": 0.58, "a_xga": 2.06, "analysis": "[11月29日(日) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | H:主力先発揃い(+2%) / A:先発一部入替(-2%))] H:仙台 [J2 3位・優勝/昇格圏・直近5戦10/15pt] 勝点37/11勝4分5敗 / A:山形 [J2 15位・直近5戦3/15pt] 勝点22/7勝1分12敗"}], "actual_results": {"1": {"hs": 4, "as": 1, "res": "1"}, "7": {"hs": 1, "as": 1, "res": "0"}, "8": {"hs": 3, "as": 1, "res": "1"}, "2": {"hs": 3, "as": 1, "res": "1"}, "4": {"hs": 1, "as": 0, "res": "1"}, "3": {"hs": 1, "as": 1, "res": "0"}, "10": {"hs": 1, "as": 2, "res": "2"}, "5": {"hs": 1, "as": 0, "res": "1"}, "11": {"hs": 1, "as": 0, "res": "1"}, "13": {"hs": 3, "as": 0, "res": "1"}, "12": {"hs": 1, "as": 2, "res": "2"}, "6": {"hs": 1, "as": 0, "res": "1"}, "9": {"hs": 4, "as": 1, "res": "1"}}}, "第1676回 (開催: 12月5日(土)・12月6日(日) / 2026年12月05日(土) 12:50締切)": {"title": "第1676回 | 開催日: 12月5日(土)・12月6日(日) | 締切: 2026年12月05日(土) 12:50締切 (公式指定全13試合)", "is_overseas": false, "verified_sources": 1, "goal3_frames": [1, 4, 5], "matches": [{"f": 1, "grp": "A", "h": "千葉", "a": "鹿島", "v": [11.9, 16.3, 71.8], "v_is_official": true, "ko": "13:00", "lineup_confirmed": true, "pair_draw_rate": 0.234, "risk_tags": [], "h_xg": 1.58, "h_xga": 1.72, "a_xg": 1.72, "a_xga": 1.58, "analysis": "[12月5日(土) 13:00 | 天候:晴/曇 | ✓スタメン発表済(13:00KO | 公式確認)] H:千葉 [J1 13位・直近5戦9/15pt] 勝点19/5勝4分9敗 / A:鹿島 [J1 8位・直近5戦5/15pt] 勝点25/7勝4分6敗"}, {"f": 2, "grp": "A", "h": "浦和", "a": "名古屋", "v": [52.7, 23.0, 24.3], "v_is_official": true, "ko": "14:00", "lineup_confirmed": true, "pair_draw_rate": 0.209, "risk_tags": [], "h_xg": 1.39, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.39, "analysis": "[12月5日(土) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | 公式確認)] H:浦和 [J1 10位・直近5戦3/15pt] 勝点24/7勝3分8敗 / A:名古屋 [J1 12位・直近5戦8/15pt] 勝点22/6勝4分8敗"}, {"f": 3, "grp": "A", "h": "東京V", "a": "京都", "v": [16.1, 19.2, 64.7], "v_is_official": true, "ko": "14:00", "lineup_confirmed": true, "pair_draw_rate": 0.275, "risk_tags": [], "h_xg": 1.01, "h_xga": 1.32, "a_xg": 1.32, "a_xga": 1.01, "analysis": "[12月5日(土) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | 公式確認)] H:東京V [J1 17位・直近5戦7/15pt] 勝点18/4勝6分8敗 / A:京都 [J1 11位・直近5戦12/15pt] 勝点22/6勝4分7敗"}, {"f": 4, "grp": "A", "h": "C大阪", "a": "水戸", "v": [50.1, 23.4, 26.5], "v_is_official": true, "ko": "15:00", "lineup_confirmed": true, "pair_draw_rate": 0.291, "risk_tags": ["ドロー警戒(29%)"], "h_xg": 1.29, "h_xga": 1.18, "a_xg": 1.18, "a_xga": 1.29, "analysis": "[12月5日(土) 15:00 | 天候:晴/曇 / ドロー警戒(29%) | ✓スタメン発表済(15:00KO | 公式確認)] H:C大阪 [J1 16位・直近5戦5/15pt] 勝点19/4勝7分7敗 / A:水戸 [J1 14位・直近5戦10/15pt] 勝点19/5勝4分9敗"}, {"f": 5, "grp": "A", "h": "長崎", "a": "清水", "v": [33.0, 28.9, 38.0], "v_is_official": true, "ko": "15:00", "lineup_confirmed": true, "pair_draw_rate": 0.271, "risk_tags": [], "h_xg": 1.32, "h_xga": 0.81, "a_xg": 0.81, "a_xga": 1.32, "analysis": "[12月5日(土) 15:00 | 天候:晴/曇 / 遠征832km | ✓スタメン発表済(15:00KO | 公式確認)] H:長崎 [J1 19位・直近5戦3/15pt] 勝点15/3勝6分9敗 / A:清水 [J1 15位・直近5戦5/15pt] 勝点19/5勝4分9敗"}, {"f": 6, "grp": "B", "h": "広島", "a": "神戸", "v": [45.3, 25.9, 28.8], "v_is_official": true, "ko": "14:00", "lineup_confirmed": true, "pair_draw_rate": 0.234, "risk_tags": ["堅守ロースコア"], "h_xg": 1.37, "h_xga": 1.0, "a_xg": 1.0, "a_xga": 1.37, "analysis": "[12月6日(日) 14:00 | 天候:強雨(46.4mm) / 堅守ロースコア | ✓スタメン発表済(14:00KO | 公式確認)] H:広島 [J1 5位・直近5戦3/15pt] 勝点32/9勝5分4敗 / A:神戸 [J1 4位・直近5戦10/15pt] 勝点33/10勝3分4敗"}, {"f": 7, "grp": "B", "h": "G大阪", "a": "横浜FM", "v": [21.2, 21.0, 57.8], "v_is_official": true, "ko": "15:00", "lineup_confirmed": true, "pair_draw_rate": 0.424, "risk_tags": ["ドロー警戒(42%)"], "h_xg": 0.91, "h_xga": 1.17, "a_xg": 1.17, "a_xga": 0.91, "analysis": "[12月6日(日) 15:00 | 天候:強雨(16.6mm) / ドロー警戒(42%) | ✓スタメン発表済(15:00KO | 公式確認)] H:G大阪 [J1 18位・直近5戦5/15pt] 勝点16/3勝7分7敗 / A:横浜FM [J1 6位・直近5戦7/15pt] 勝点28/6勝10分2敗"}, {"f": 8, "grp": "B", "h": "柏", "a": "福岡", "v": [86.2, 7.7, 6.1], "v_is_official": true, "ko": "16:00", "lineup_confirmed": true, "pair_draw_rate": 0.128, "risk_tags": [], "h_xg": 2.42, "h_xga": 0.69, "a_xg": 0.69, "a_xga": 2.42, "analysis": "[12月6日(日) 16:00 | 天候:晴/曇 / 遠征904km | ✓スタメン発表済(16:00KO | 公式確認)] H:柏 [J1 2位・直近5戦12/15pt] 勝点37/12勝1分4敗 / A:福岡 [J1 20位・直近5戦1/15pt] 勝点8/2勝2分14敗"}, {"f": 9, "grp": "B", "h": "町田", "a": "岡山", "v": [68.5, 21.9, 9.6], "v_is_official": true, "ko": "16:00", "lineup_confirmed": true, "pair_draw_rate": 0.299, "risk_tags": ["ドロー警戒(29%)"], "h_xg": 1.84, "h_xga": 0.68, "a_xg": 0.68, "a_xga": 1.84, "analysis": "[12月6日(日) 16:00 | 天候:晴/曇 / 遠征512km / ドロー警戒(29%) | ✓スタメン発表済(16:00KO | 公式確認)] H:町田 [J1 3位・直近5戦7/15pt] 勝点34/9勝7分1敗 / A:岡山 [J1 9位・直近5戦9/15pt] 勝点25/7勝4分7敗"}, {"f": 10, "grp": "B", "h": "札幌", "a": "新潟", "v": [26.0, 17.8, 56.2], "v_is_official": true, "ko": "14:00", "lineup_confirmed": true, "pair_draw_rate": 0.13, "risk_tags": [], "h_xg": 1.43, "h_xga": 1.27, "a_xg": 1.27, "a_xga": 1.43, "analysis": "[12月5日(土) 14:00 | 天候:晴/曇 / 遠征604km | ✓スタメン発表済(14:00KO | 発表時刻経過)] H:札幌 [J2 9位・直近5戦6/15pt] 勝点32/10勝2分9敗 / A:新潟 [J2 1位・直近5戦12/15pt] 勝点44/14勝2分5敗"}, {"f": 11, "grp": "C", "h": "藤枝", "a": "秋田", "v": [29.2, 32.4, 38.4], "v_is_official": true, "ko": "14:00", "lineup_confirmed": true, "pair_draw_rate": 0.315, "risk_tags": ["ドロー警戒(31%)"], "h_xg": 1.0, "h_xga": 0.85, "a_xg": 0.85, "a_xga": 1.0, "analysis": "[12月5日(土) 14:00 | 天候:晴/曇 / 遠征564km / ドロー警戒(31%) | ✓スタメン発表済(14:00KO | 公式確認)] H:藤枝 [J2 16位・直近5戦6/15pt] 勝点22/5勝7分9敗 / A:秋田 [J2 13位・直近5戦5/15pt] 勝点25/6勝7分8敗"}, {"f": 12, "grp": "C", "h": "徳島", "a": "磐田", "v": [23.6, 20.8, 55.6], "v_is_official": true, "ko": "14:00", "lineup_confirmed": true, "pair_draw_rate": 0.223, "risk_tags": [], "h_xg": 0.85, "h_xga": 0.92, "a_xg": 0.92, "a_xga": 0.85, "analysis": "[12月5日(土) 14:00 | 天候:晴/曇 | ✓スタメン発表済(14:00KO | 公式確認)] H:徳島 [J2 12位・直近5戦10/15pt] 勝点27/8勝3分10敗 / A:磐田 [J2 7位・直近5戦10/15pt] 勝点33/9勝6分6敗"}, {"f": 13, "grp": "C", "h": "仙台", "a": "湘南", "v": [70.0, 17.9, 12.1], "v_is_official": true, "ko": "14:00", "lineup_confirmed": true, "pair_draw_rate": 0.278, "risk_tags": ["堅守ロースコア"], "h_xg": 1.41, "h_xga": 0.67, "a_xg": 0.67, "a_xga": 1.41, "analysis": "[12月6日(日) 14:00 | 天候:雨(10.4mm) / 堅守ロースコア | ✓スタメン発表済(14:00KO | 公式確認)] H:仙台 [J2 2位・直近5戦10/15pt] 勝点40/12勝4分5敗 / A:湘南 [J2 10位・直近5戦9/15pt] 勝点32/8勝8分5敗"}], "actual_results": {"1": {"hs": 3, "as": 2, "res": "1"}, "2": {"hs": 0, "as": 0, "res": "0"}, "3": {"hs": 1, "as": 0, "res": "1"}, "4": {"hs": 1, "as": 1, "res": "0"}, "5": {"hs": 2, "as": 2, "res": "0"}, "11": {"hs": 1, "as": 0, "res": "1"}, "12": {"hs": 1, "as": 1, "res": "0"}, "6": {"hs": 0, "as": 1, "res": "2"}, "7": {"hs": 0, "as": 0, "res": "0"}, "13": {"hs": 3, "as": 1, "res": "1"}, "8": {"hs": 1, "as": 0, "res": "1"}, "9": {"hs": 1, "as": 1, "res": "0"}, "10": {"hs": 0, "as": 1, "res": "2"}}}, "第1677回 (開催: 12月9日(水) / 2026年12月09日(水) 17:50締切)": {"title": "第1677回 | 開催日: 12月9日(水) | 締切: 2026年12月09日(水) 17:50締切 (公式指定全5試合)", "is_overseas": false, "verified_sources": 1, "goal3_frames": [1, 2, 3], "matches": [{"f": 1, "grp": "A", "h": "G大阪", "a": "浦和", "v": [35.2, 30.0, 34.8], "v_is_official": true, "ko": "18:00", "lineup_confirmed": false, "pair_draw_rate": 0.279, "risk_tags": [], "h_xg": 1.53, "h_xga": 1.26, "a_xg": 1.26, "a_xga": 1.53, "analysis": "[12月9日(水) 18:00 | 天候:晴/曇 | ⏳スタメン未発表(18:00KO)] H:G大阪 [J1 18位・直近5戦5/15pt] 勝点16/3勝7分7敗 / A:浦和 [J1 10位・直近5戦3/15pt] 勝点24/7勝3分8敗"}, {"f": 2, "grp": "A", "h": "町田", "a": "東京V", "v": [63.3, 22.8, 13.9], "v_is_official": true, "ko": "18:30", "lineup_confirmed": false, "pair_draw_rate": 0.341, "risk_tags": ["ドロー警戒(34%)"], "h_xg": 1.98, "h_xga": 0.59, "a_xg": 0.59, "a_xga": 1.98, "analysis": "[12月9日(水) 18:30 | 天候:晴/曇 / ドロー警戒(34%) | ⏳スタメン未発表(18:30KO)] H:町田 [J1 3位・直近5戦7/15pt] 勝点34/9勝7分1敗 / A:東京V [J1 17位・直近5戦7/15pt] 勝点18/4勝6分8敗"}, {"f": 3, "grp": "A", "h": "京都", "a": "広島", "v": [26.9, 26.7, 46.4], "v_is_official": true, "ko": "19:00", "lineup_confirmed": false, "pair_draw_rate": 0.255, "risk_tags": [], "h_xg": 1.26, "h_xga": 1.59, "a_xg": 1.59, "a_xga": 1.26, "analysis": "[12月9日(水) 19:00 | 天候:晴/曇 | ⏳スタメン未発表(19:00KO)] H:京都 [J1 11位・直近5戦12/15pt] 勝点22/6勝4分7敗 / A:広島 [J1 5位・直近5戦3/15pt] 勝点32/9勝5分4敗"}, {"f": 4, "grp": "A", "h": "鹿島", "a": "C大阪", "v": [60.5, 24.9, 14.6], "v_is_official": true, "ko": "19:00", "lineup_confirmed": false, "pair_draw_rate": 0.296, "risk_tags": ["ドロー警戒(29%)"], "h_xg": 2.39, "h_xga": 1.18, "a_xg": 1.18, "a_xga": 2.39, "analysis": "[12月9日(水) 19:00 | 天候:晴/曇 / ドロー警戒(29%) | ⏳スタメン未発表(19:00KO)] H:鹿島 [J1 8位・直近5戦5/15pt] 勝点25/7勝4分6敗 / A:C大阪 [J1 16位・直近5戦5/15pt] 勝点19/4勝7分7敗"}, {"f": 5, "grp": "A", "h": "柏", "a": "岡山", "v": [61.5, 23.0, 15.6], "v_is_official": true, "ko": "19:00", "lineup_confirmed": false, "pair_draw_rate": 0.169, "risk_tags": [], "h_xg": 1.93, "h_xga": 0.93, "a_xg": 0.93, "a_xga": 1.93, "analysis": "[12月9日(水) 19:00 | 天候:晴/曇 / 遠征564km | ⏳スタメン未発表(19:00KO)] H:柏 [J1 2位・直近5戦12/15pt] 勝点37/12勝1分4敗 / A:岡山 [J1 9位・直近5戦9/15pt] 勝点25/7勝4分7敗"}], "actual_results": {}}, "第1678回 [海外] (開催: 12月9日(水)・12月10日(木) / 2026年12月08日(火) 19:00締切)": {"title": "第1678回 [海外] | 開催日: 12月9日(水)・12月10日(木) | 締切: 2026年12月08日(火) 19:00締切 (公式指定全13試合)", "is_overseas": true, "verified_sources": 1, "goal3_frames": [1, 2, 3], "matches": [{"f": 1, "grp": "A", "h": "バイエルン・ミュンヘン", "a": "スラヴィアプラハ", "v": [87.9, 7.3, 4.8], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.99, "h_xga": 0.71, "a_xg": 0.71, "a_xga": 1.99, "analysis": "[12月9日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}, {"f": 2, "grp": "A", "h": "アストン・ヴィラ", "a": "パリ・サンジェルマン", "v": [14.5, 16.9, 68.6], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 0.92, "h_xga": 1.78, "a_xg": 1.78, "a_xga": 0.92, "analysis": "[12月9日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}, {"f": 3, "grp": "A", "h": "リヴァプール", "a": "ポルト", "v": [79.2, 11.9, 8.8], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.9, "h_xga": 0.8, "a_xg": 0.8, "a_xga": 1.9, "analysis": "[12月10日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}, {"f": 4, "grp": "A", "h": "PSVアイントホーフェン", "a": "アトレティコ・マドリード", "v": [15.4, 17.5, 67.1], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 0.94, "h_xga": 1.76, "a_xg": 1.76, "a_xga": 0.94, "analysis": "[12月10日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}, {"f": 5, "grp": "A", "h": "シュツットガルト", "a": "リール", "v": [49.9, 24.3, 25.9], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.55, "h_xga": 1.15, "a_xg": 1.15, "a_xga": 1.55, "analysis": "[12月10日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}, {"f": 6, "grp": "B", "h": "バイキングFK", "a": "フェイエノールト", "v": [43.4, 22.9, 33.8], "v_is_official": true, "ko": "02:45", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.43, "h_xga": 1.27, "a_xg": 1.27, "a_xga": 1.43, "analysis": "[12月9日(水) 02:45 | 海外対象試合 | ⏳スタメン未発表(02:45KO)] 市場デバイアス較正モデル適用"}, {"f": 7, "grp": "B", "h": "バルセロナ", "a": "マンチェスター・シティ", "v": [58.6, 19.8, 21.6], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.64, "h_xga": 1.06, "a_xg": 1.06, "a_xga": 1.64, "analysis": "[12月9日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}, {"f": 8, "grp": "B", "h": "アーセナル", "a": "レアル・マドリード", "v": [36.2, 27.2, 36.6], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.35, "h_xga": 1.35, "a_xg": 1.35, "a_xga": 1.35, "analysis": "[12月10日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}, {"f": 9, "grp": "B", "h": "ボルシア・ドルトムント", "a": "インテル・ミラノ", "v": [38.9, 24.9, 36.1], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.37, "h_xga": 1.33, "a_xg": 1.33, "a_xga": 1.37, "analysis": "[12月10日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}, {"f": 10, "grp": "B", "h": "マンチェスター・ユナイテッド", "a": "RBライプツィヒ", "v": [55.2, 19.2, 25.5], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.58, "h_xga": 1.12, "a_xg": 1.12, "a_xga": 1.58, "analysis": "[12月9日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}, {"f": 11, "grp": "C", "h": "ローマ", "a": "スポルティングCP", "v": [60.8, 20.1, 19.1], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.68, "h_xga": 1.02, "a_xg": 1.02, "a_xga": 1.68, "analysis": "[12月9日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}, {"f": 12, "grp": "C", "h": "ベティス", "a": "コモ", "v": [43.4, 22.1, 34.5], "v_is_official": true, "ko": "02:45", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.42, "h_xga": 1.28, "a_xg": 1.28, "a_xga": 1.42, "analysis": "[12月10日(木) 02:45 | 海外対象試合 | ⏳スタメン未発表(02:45KO)] 市場デバイアス較正モデル適用"}, {"f": 13, "grp": "C", "h": "ナポリ", "a": "クルブ・ブルッヘ", "v": [51.8, 20.0, 28.2], "v_is_official": true, "ko": "05:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.53, "h_xga": 1.17, "a_xg": 1.17, "a_xga": 1.53, "analysis": "[12月9日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 市場デバイアス較正モデル適用"}], "actual_results": {}}, "第1679回 (開催: 12月12日(土)・12月13日(日) / 2026年12月12日(土) 13:50締切)": {"title": "第1679回 | 開催日: 12月12日(土)・12月13日(日) | 締切: 2026年12月12日(土) 13:50締切 (公式指定全13試合)", "is_overseas": false, "verified_sources": 1, "goal3_frames": [1, 4, 5], "matches": [{"f": 1, "grp": "A", "h": "C大阪", "a": "町田", "v": [21.8, 21.4, 56.8], "v_is_official": true, "ko": "14:00", "lineup_confirmed": false, "pair_draw_rate": 0.362, "risk_tags": ["ドロー警戒(36%)"], "h_xg": 0.87, "h_xga": 1.97, "a_xg": 1.97, "a_xga": 0.87, "analysis": "[12月12日(土) 14:00 | 天候:晴/曇 / ドロー警戒(36%) | ⏳スタメン未発表(14:00KO)] H:C大阪 [J1 16位・直近5戦5/15pt] 勝点19/4勝7分7敗 / A:町田 [J1 3位・直近5戦7/15pt] 勝点34/9勝7分1敗"}, {"f": 2, "grp": "A", "h": "京都", "a": "千葉", "v": [46.6, 23.5, 29.9], "v_is_official": true, "ko": "14:00", "lineup_confirmed": false, "pair_draw_rate": 0.234, "risk_tags": [], "h_xg": 1.81, "h_xga": 1.11, "a_xg": 1.11, "a_xga": 1.81, "analysis": "[12月13日(日) 14:00 | 天候:晴/曇 | ⏳スタメン未発表(14:00KO)] H:京都 [J1 11位・直近5戦12/15pt] 勝点22/6勝4分7敗 / A:千葉 [J1 13位・直近5戦9/15pt] 勝点19/5勝4分9敗"}, {"f": 3, "grp": "A", "h": "広島", "a": "鹿島", "v": [51.0, 24.3, 24.7], "v_is_official": true, "ko": "14:00", "lineup_confirmed": false, "pair_draw_rate": 0.255, "risk_tags": [], "h_xg": 2.26, "h_xga": 1.18, "a_xg": 1.18, "a_xga": 2.26, "analysis": "[12月13日(日) 14:00 | 天候:晴/曇 / 遠征764km | ⏳スタメン未発表(14:00KO)] H:広島 [J1 5位・直近5戦3/15pt] 勝点32/9勝5分4敗 / A:鹿島 [J1 8位・直近5戦5/15pt] 勝点25/7勝4分6敗"}, {"f": 4, "grp": "A", "h": "浦和", "a": "川崎F", "v": [31.2, 26.2, 42.6], "v_is_official": true, "ko": "15:00", "lineup_confirmed": false, "pair_draw_rate": 0.209, "risk_tags": [], "h_xg": 1.59, "h_xga": 1.81, "a_xg": 1.81, "a_xga": 1.59, "analysis": "[12月13日(日) 15:00 | 天候:晴/曇 | ⏳スタメン未発表(15:00KO)] H:浦和 [J1 10位・直近5戦3/15pt] 勝点24/7勝3分8敗 / A:川崎F [J1 7位・直近5戦6/15pt] 勝点28/8勝4分6敗"}, {"f": 5, "grp": "A", "h": "名古屋", "a": "水戸", "v": [58.3, 25.2, 16.5], "v_is_official": true, "ko": "15:00", "lineup_confirmed": false, "pair_draw_rate": 0.229, "risk_tags": [], "h_xg": 1.23, "h_xga": 0.86, "a_xg": 0.86, "a_xga": 1.23, "analysis": "[12月13日(日) 15:00 | 天候:晴/曇 | ⏳スタメン未発表(15:00KO)] H:名古屋 [J1 12位・直近5戦8/15pt] 勝点22/6勝4分8敗 / A:水戸 [J1 14位・直近5戦10/15pt] 勝点19/5勝4分9敗"}, {"f": 6, "grp": "B", "h": "清水", "a": "神戸", "v": [18.1, 17.2, 64.8], "v_is_official": true, "ko": "14:00", "lineup_confirmed": false, "pair_draw_rate": 0.213, "risk_tags": [], "h_xg": 0.74, "h_xga": 1.48, "a_xg": 1.48, "a_xga": 0.74, "analysis": "[12月12日(土) 14:00 | 天候:晴/曇 | ⏳スタメン未発表(14:00KO)] H:清水 [J1 15位・直近5戦5/15pt] 勝点19/5勝4分9敗 / A:神戸 [J1 4位・直近5戦10/15pt] 勝点33/10勝3分4敗"}, {"f": 7, "grp": "B", "h": "横浜FM", "a": "長崎", "v": [73.8, 16.6, 9.7], "v_is_official": true, "ko": "13:00", "lineup_confirmed": false, "pair_draw_rate": 0.395, "risk_tags": ["ドロー警戒(39%)"], "h_xg": 1.54, "h_xga": 0.84, "a_xg": 0.84, "a_xga": 1.54, "analysis": "[12月13日(日) 13:00 | 天候:晴/曇 / 遠征946km / ドロー警戒(39%) | ⏳スタメン未発表(13:00KO)] H:横浜FM [J1 6位・直近5戦7/15pt] 勝点28/6勝10分2敗 / A:長崎 [J1 19位・直近5戦3/15pt] 勝点15/3勝6分9敗"}, {"f": 8, "grp": "B", "h": "岡山", "a": "柏", "v": [16.4, 18.1, 65.6], "v_is_official": true, "ko": "14:00", "lineup_confirmed": false, "pair_draw_rate": 0.169, "risk_tags": [], "h_xg": 1.18, "h_xga": 1.52, "a_xg": 1.52, "a_xga": 1.18, "analysis": "[12月13日(日) 14:00 | 天候:晴/曇 / 遠征564km | ⏳スタメン未発表(14:00KO)] H:岡山 [J1 9位・直近5戦9/15pt] 勝点25/7勝4分7敗 / A:柏 [J1 2位・直近5戦12/15pt] 勝点37/12勝1分4敗"}, {"f": 9, "grp": "B", "h": "福岡", "a": "FC東京", "v": [13.6, 11.8, 74.6], "v_is_official": true, "ko": "15:00", "lineup_confirmed": false, "pair_draw_rate": 0.209, "risk_tags": [], "h_xg": 0.55, "h_xga": 2.0, "a_xg": 2.0, "a_xga": 0.55, "analysis": "[12月13日(日) 15:00 | 天候:晴/曇 / 遠征860km | ⏳スタメン未発表(15:00KO)] H:福岡 [J1 20位・直近5戦1/15pt] 勝点8/2勝2分14敗 / A:FC東京 [J1 1位・直近5戦11/15pt] 勝点41/12勝5分1敗"}, {"f": 10, "grp": "B", "h": "G大阪", "a": "東京V", "v": [52.8, 26.7, 20.5], "v_is_official": true, "ko": "16:00", "lineup_confirmed": false, "pair_draw_rate": 0.341, "risk_tags": ["ドロー警戒(34%)"], "h_xg": 1.22, "h_xga": 0.87, "a_xg": 0.87, "a_xga": 1.22, "analysis": "[12月12日(土) 16:00 | 天候:晴/曇 / ドロー警戒(34%) | ⏳スタメン未発表(16:00KO)] H:G大阪 [J1 18位・直近5戦5/15pt] 勝点16/3勝7分7敗 / A:東京V [J1 17位・直近5戦7/15pt] 勝点18/4勝6分8敗"}, {"f": 11, "grp": "C", "h": "いわき", "a": "徳島", "v": [42.5, 27.2, 30.3], "v_is_official": true, "ko": "15:00", "lineup_confirmed": false, "pair_draw_rate": 0.204, "risk_tags": [], "h_xg": 1.46, "h_xga": 0.97, "a_xg": 0.97, "a_xga": 1.46, "analysis": "[12月12日(土) 15:00 | 天候:晴/曇 / 遠征645km | ⏳スタメン未発表(15:00KO)] H:いわき [J2 11位・直近5戦6/15pt] 勝点29/8勝5分8敗 / A:徳島 [J2 12位・直近5戦10/15pt] 勝点27/8勝3分10敗"}, {"f": 12, "grp": "C", "h": "鳥栖", "a": "横浜FC", "v": [45.1, 20.8, 34.0], "v_is_official": true, "ko": "14:00", "lineup_confirmed": false, "pair_draw_rate": 0.204, "risk_tags": [], "h_xg": 1.3, "h_xga": 1.16, "a_xg": 1.16, "a_xga": 1.3, "analysis": "[12月12日(土) 14:00 | 天候:晴/曇 / 遠征864km | ⏳スタメン未発表(14:00KO)] H:鳥栖 [J2 8位・直近5戦13/15pt] 勝点33/10勝3分8敗 / A:横浜FC [J2 4位・直近5戦7/15pt] 勝点38/11勝5分5敗"}, {"f": 13, "grp": "C", "h": "山形", "a": "八戸", "v": [57.4, 22.0, 20.6], "v_is_official": true, "ko": "13:00", "lineup_confirmed": false, "pair_draw_rate": 0.149, "risk_tags": [], "h_xg": 1.19, "h_xga": 0.78, "a_xg": 0.78, "a_xga": 1.19, "analysis": "[12月13日(日) 13:00 | 天候:晴/曇 | ⏳スタメン未発表(13:00KO)] H:山形 [J2 15位・直近5戦4/15pt] 勝点23/7勝2分12敗 / A:八戸 [J2 17位・直近5戦7/15pt] 勝点21/6勝3分12敗"}], "actual_results": {}}, "第1681回 (開催: 12月19日(土) / 2026年12月19日(土) 12:50締切)": {"title": "第1681回 | 開催日: 12月19日(土) | 締切: 2026年12月19日(土) 12:50締切 (公式指定全5試合)", "is_overseas": false, "verified_sources": 1, "goal3_frames": [1, 4, 5], "matches": [{"f": 1, "grp": "A", "h": "京都", "a": "岡山", "v": [45.4, 28.8, 25.8], "v_is_official": false, "ko": "13:00", "lineup_confirmed": false, "pair_draw_rate": 0.234, "risk_tags": [], "h_xg": 1.49, "h_xga": 1.07, "a_xg": 1.07, "a_xga": 1.49, "analysis": "[12月19日(土) 13:00 | 天候:晴/曇 | ⏳スタメン未発表(13:00KO)] H:京都 [J1 11位・直近5戦12/15pt] 勝点22/6勝4分7敗 / A:岡山 [J1 9位・直近5戦9/15pt] 勝点25/7勝4分7敗"}, {"f": 2, "grp": "A", "h": "水戸", "a": "FC東京", "v": [10.9, 24.0, 65.1], "v_is_official": false, "ko": "14:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": [], "h_xg": 0.63, "h_xga": 1.84, "a_xg": 1.84, "a_xga": 0.63, "analysis": "[12月19日(土) 14:00 | 天候:晴/曇 | ⏳スタメン未発表(14:00KO)] H:水戸 [J1 14位・直近5戦10/15pt] 勝点19/5勝4分9敗 / A:FC東京 [J1 1位・直近5戦11/15pt] 勝点41/12勝5分1敗"}, {"f": 3, "grp": "A", "h": "名古屋", "a": "広島", "v": [22.3, 29.6, 48.1], "v_is_official": false, "ko": "14:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": [], "h_xg": 0.93, "h_xga": 1.47, "a_xg": 1.47, "a_xga": 0.93, "analysis": "[12月19日(土) 14:00 | 天候:晴/曇 | ⏳スタメン未発表(14:00KO)] H:名古屋 [J1 12位・直近5戦8/15pt] 勝点22/6勝4分8敗 / A:広島 [J1 5位・直近5戦3/15pt] 勝点32/9勝5分4敗"}, {"f": 4, "grp": "A", "h": "長崎", "a": "浦和", "v": [43.6, 27.7, 28.7], "v_is_official": false, "ko": "14:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": [], "h_xg": 1.56, "h_xga": 1.23, "a_xg": 1.23, "a_xga": 1.56, "analysis": "[12月19日(土) 14:30 | 天候:晴/曇 / 遠征969km | ⏳スタメン未発表(14:30KO)] H:長崎 [J1 19位・直近5戦3/15pt] 勝点15/3勝6分9敗 / A:浦和 [J1 10位・直近5戦3/15pt] 勝点24/7勝3分8敗"}, {"f": 5, "grp": "A", "h": "川崎F", "a": "柏", "v": [33.9, 24.4, 41.7], "v_is_official": false, "ko": "16:00", "lineup_confirmed": false, "pair_draw_rate": 0.169, "risk_tags": [], "h_xg": 1.59, "h_xga": 1.78, "a_xg": 1.78, "a_xga": 1.59, "analysis": "[12月19日(土) 16:00 | 天候:晴/曇 | ⏳スタメン未発表(16:00KO)] H:川崎F [J1 7位・直近5戦6/15pt] 勝点28/8勝4分6敗 / A:柏 [J1 2位・直近5戦12/15pt] 勝点37/12勝1分4敗"}], "actual_results": {}}, "第1682回 [海外] (開催: 12月19日(土)・12月20日(日) / 2026年12月19日(土) 19:00締切)": {"title": "第1682回 [海外] | 開催日: 12月19日(土)・12月20日(日) | 締切: 2026年12月19日(土) 19:00締切 (公式指定全13試合)", "is_overseas": true, "verified_sources": 1, "goal3_frames": [1, 3, 5], "matches": [{"f": 1, "grp": "A", "h": "バイヤー・レヴァークーゼン", "a": "アイントラハト・フランクフルト", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "23:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月19日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 市場デバイアス較正モデル適用"}, {"f": 2, "grp": "A", "h": "FSVマインツ05", "a": "1.FCケルン", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "23:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月19日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 市場デバイアス較正モデル適用"}, {"f": 3, "grp": "A", "h": "SCフライブルク", "a": "シュツットガルト", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "23:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月20日(日) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 市場デバイアス較正モデル適用"}, {"f": 4, "grp": "A", "h": "ウニオン・ベルリン", "a": "ホッフェンハイム", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "01:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月21日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 市場デバイアス較正モデル適用"}, {"f": 5, "grp": "A", "h": "シャルケ04", "a": "ボルシア・メンヘングラードバッ", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "03:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月21日(月) 03:30 | 海外対象試合 | ⏳スタメン未発表(03:30KO)] 市場デバイアス較正モデル適用"}, {"f": 6, "grp": "B", "h": "FCアウグスブルク", "a": "SCパーダーボルン", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "23:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月19日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 市場デバイアス較正モデル適用"}, {"f": 7, "grp": "B", "h": "エルフェアスベルク", "a": "ハンブルガ", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "23:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月19日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 市場デバイアス較正モデル適用"}, {"f": 8, "grp": "B", "h": "RBライプツィヒ", "a": "ボルシア・ドルトムント", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "02:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月20日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 市場デバイアス較正モデル適用"}, {"f": 9, "grp": "B", "h": "ブライトンアンドホーヴアルビオ", "a": "イプスウィッチ・タウン", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "23:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月20日(日) 23:00 | 海外対象試合 | ⏳スタメン未発表(23:00KO)] 市場デバイアス較正モデル適用"}, {"f": 10, "grp": "B", "h": "マンチェスター・シティ", "a": "ハル・シティ", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "00:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月20日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 市場デバイアス較正モデル適用"}, {"f": 11, "grp": "C", "h": "リヴァプール", "a": "トテナム・ホットスパ", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "02:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月20日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 市場デバイアス較正モデル適用"}, {"f": 12, "grp": "C", "h": "リーズ・ユナイテッド", "a": "フラム", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "00:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月20日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 市場デバイアス較正モデル適用"}, {"f": 13, "grp": "C", "h": "AFCボーンマウス", "a": "コヴェントリー・シティ", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "00:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月20日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 市場デバイアス較正モデル適用"}], "actual_results": {}}, "第1684回 [海外] (開催: 12月26日(土)・12月27日(日) / 2026年12月26日(土) 19:00締切)": {"title": "第1684回 [海外] | 開催日: 12月26日(土)・12月27日(日) | 締切: 2026年12月26日(土) 19:00締切 (公式指定全5試合)", "is_overseas": true, "verified_sources": 1, "goal3_frames": [1, 4, 5], "matches": [{"f": 1, "grp": "A", "h": "アストン・ヴィラ", "a": "リーズ・ユナイテッド", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "21:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月26日(土) 21:30 | 海外対象試合 | ⏳スタメン未発表(21:30KO)] 市場デバイアス較正モデル適用"}, {"f": 2, "grp": "A", "h": "フラム", "a": "ブライトンアンドホーヴアルビオ", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "00:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 市場デバイアス較正モデル適用"}, {"f": 3, "grp": "A", "h": "イプスウィッチ・タウン", "a": "ブレントフォード", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "00:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 市場デバイアス較正モデル適用"}, {"f": 4, "grp": "A", "h": "ハル・シティ", "a": "リヴァプール", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "02:30", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月27日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 市場デバイアス較正モデル適用"}, {"f": 5, "grp": "A", "h": "コヴェントリー・シティ", "a": "チェルシ", "v": [40.0, 29.3, 30.7], "v_is_official": false, "ko": "23:00", "lineup_confirmed": false, "pair_draw_rate": 0.25, "risk_tags": ["海外戦"], "h_xg": 1.4, "h_xga": 1.2, "a_xg": 1.2, "a_xga": 1.4, "analysis": "[12月27日(日) 23:00 | 海外対象試合 | ⏳スタメン未発表(23:00KO)] 市場デバイアス較正モデル適用"}], "actual_results": {}}}};</script>
+  <script id="embedded-toto-data">window.__EMBEDDED_TOTO_DATA__ = {"current_round": "", "last_updated": "未取得（GitHub Actionsを実行してください）", "rounds": {}};</script>
   <!-- EMBEDDED_DATA_END -->
 
   <script>
     // =========================================================================
-    // 1. グローバル状態管理・PIN認証（既存データ互換維持）
+    // 1. グローバル状態管理・PIN認証・クラウド同期設定
     // =========================================================================
-    const INJECTED_PIN_HASH = "369ee7f5fa956a81ceac1073da074b7d523d9264e3780e606e06d717830b8d60";
+    const INJECTED_PIN_HASH = "__INJECTED_PIN_HASH__";
     const STORAGE_BETS_KEY = "toto_ai_manager_bets_v5";
+    const STORAGE_DELETED_KEY = "toto_ai_manager_deleted_v6";
+    const STORAGE_SYNC_CFG_KEY = "toto_ai_manager_gist_sync_v1";
+    const GIST_FILENAME = "toto_ai_manager_bets.json";
 
     let appData = window.__EMBEDDED_TOTO_DATA__ || { rounds: {} };
     let currentRoundKey = "";
     let currentBudgetMode = "auto";
-    let activeProposalKey = "miniA"; // タブ1で表示中のくじ種
-    let showAllProposals = false;    // 全くじ種の一覧表示トグル
-    let currentSubTab = "editor";    // タブ2内のサブタブ
+    let activeProposalKey = "miniA";
+    let showAllProposals = false;
+    let currentSubTab = "editor";
     let currentInputMode = "tap";
     let currentBetType = "miniA";
     let editorSelections = [];
     let editingBetId = null;
     let cachedProposals = {};
+    let isSyncingNow = false;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-msg");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
 
     async function sha256Hex(str) {
       const buf = new TextEncoder().encode(str);
@@ -620,6 +675,339 @@
         document.getElementById("pin-overlay").style.display = "none";
       } else {
         document.getElementById("pin-err").textContent = "PINコードが一致しません";
+      }
+    }
+
+    // =========================================================================
+    // 1.5. GitHub プライベートGist クラウド自動同期エンジン
+    // =========================================================================
+    // 締切文言の更新で買い目が迷子にならないよう「第XXXX回」へ正規化
+    function getRoundStorageId(roundKey) {
+      const m = String(roundKey || "").match(/第\d{4}回/);
+      return m ? m[0] : (roundKey || "unknown");
+    }
+
+    function loadSyncConfig() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(STORAGE_SYNC_CFG_KEY) || "null");
+        if (cfg && cfg.token && cfg.gistId) return cfg;
+      } catch (e) {}
+      return null;
+    }
+
+    function saveSyncConfig(token, gistId) {
+      localStorage.setItem(STORAGE_SYNC_CFG_KEY, JSON.stringify({ token, gistId }));
+    }
+
+    function updateSyncHeaderBadge(state, label) {
+      const btn = document.getElementById("hdr-sync-btn");
+      if (!btn) return;
+      btn.classList.remove("btn-ok", "btn-danger");
+      if (state === "ok") {
+        btn.classList.add("btn-ok");
+        btn.textContent = label || "☁️ 同期済";
+      } else if (state === "busy") {
+        btn.textContent = label || "☁️ 同期中...";
+      } else if (state === "err") {
+        btn.classList.add("btn-danger");
+        btn.textContent = label || "☁️ 同期エラー";
+      } else {
+        btn.textContent = "☁️ 同期未設定";
+      }
+    }
+
+    // 旧形式（フルタイトルキー）の保存データも自動で「第XXXX回」キーへ統合読込
+    function loadAllSavedBetsNormalized() {
+      let raw = {};
+      try { raw = JSON.parse(localStorage.getItem(STORAGE_BETS_KEY) || "{}"); } catch (e) { raw = {}; }
+      const normalized = {};
+      let migrated = false;
+      Object.keys(raw).forEach(k => {
+        if (!Array.isArray(raw[k])) return;
+        const nk = getRoundStorageId(k);
+        if (nk !== k) migrated = true;
+        if (!normalized[nk]) normalized[nk] = [];
+        const existingIds = new Set(normalized[nk].map(b => b.id));
+        raw[k].forEach(b => {
+          if (!b || !b.id || existingIds.has(b.id)) return;
+          if (!b.updatedAt) b.updatedAt = Date.now();
+          normalized[nk].push(b);
+          existingIds.add(b.id);
+        });
+      });
+      if (migrated) {
+        localStorage.setItem(STORAGE_BETS_KEY, JSON.stringify(normalized));
+      }
+      return normalized;
+    }
+
+    function saveAllSavedBets(obj) {
+      localStorage.setItem(STORAGE_BETS_KEY, JSON.stringify(obj));
+    }
+
+    function loadDeletedMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_DELETED_KEY) || "{}"); } catch (e) { return {}; }
+    }
+
+    function saveDeletedMap(map) {
+      // 90日より古い削除記録は自動掃除
+      const cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
+      const pruned = {};
+      Object.keys(map || {}).forEach(id => {
+        if (Number(map[id]) >= cutoff) pruned[id] = Number(map[id]);
+      });
+      localStorage.setItem(STORAGE_DELETED_KEY, JSON.stringify(pruned));
+    }
+
+    // ローカルとクラウドの双方向マージ（最新編集優先・削除伝播対応）
+    function mergeBetStores(localBets, localDeleted, remoteBets, remoteDeleted) {
+      const mergedDel = { ...(localDeleted || {}) };
+      Object.keys(remoteDeleted || {}).forEach(id => {
+        mergedDel[id] = Math.max(Number(mergedDel[id] || 0), Number(remoteDeleted[id] || 0));
+      });
+
+      const allRoundIds = new Set([...Object.keys(localBets || {}), ...Object.keys(remoteBets || {})]);
+      const mergedBets = {};
+
+      allRoundIds.forEach(rk => {
+        const nk = getRoundStorageId(rk);
+        if (!mergedBets[nk]) mergedBets[nk] = {};
+        const ingest = (arr) => {
+          (arr || []).forEach(b => {
+            if (!b || !b.id) return;
+            const prev = mergedBets[nk][b.id];
+            const bTs = Number(b.updatedAt || 0);
+            if (!prev || bTs >= Number(prev.updatedAt || 0)) {
+              mergedBets[nk][b.id] = { ...b, updatedAt: bTs || Date.now() };
+            }
+          });
+        };
+        ingest((localBets || {})[rk]);
+        ingest((remoteBets || {})[rk]);
+      });
+
+      const finalBets = {};
+      Object.keys(mergedBets).forEach(nk => {
+        const list = Object.values(mergedBets[nk])
+          .filter(b => Number(mergedDel[b.id] || 0) < Number(b.updatedAt || 1))
+          .sort((a, b) => Number(a.updatedAt || 0) - Number(b.updatedAt || 0));
+        if (list.length > 0) finalBets[nk] = list;
+      });
+
+      return { bets: finalBets, deleted: mergedDel };
+    }
+
+    // QRコードURL（#sync=...）からのワンタップ自動取り込み
+    function importSyncFromUrlHash() {
+      const h = location.hash || "";
+      if (!h.startsWith("#sync=")) return false;
+      try {
+        const b64 = decodeURIComponent(h.slice(6));
+        const obj = JSON.parse(atob(b64));
+        if (obj && obj.t && obj.g) {
+          saveSyncConfig(obj.t.trim(), obj.g.trim());
+          // トークンが履歴やアドレスバーに残らないよう即座に消去
+          history.replaceState(null, "", location.pathname + location.search);
+          showToast("📱 スマホのクラウド同期設定を自動完了しました");
+          return true;
+        }
+      } catch (e) {
+        console.warn("同期URL解析失敗:", e);
+      }
+      return false;
+    }
+
+    function buildPairingUrl(cfg) {
+      if (!cfg || !cfg.token || !cfg.gistId) return "";
+      const payload = btoa(JSON.stringify({ t: cfg.token, g: cfg.gistId }));
+      return `${location.origin}${location.pathname}#sync=${encodeURIComponent(payload)}`;
+    }
+
+    function renderSyncQrPanel() {
+      const cfg = loadSyncConfig();
+      const sec = document.getElementById("sync-qr-section");
+      const box = document.getElementById("sync-qr-box");
+      if (!cfg) {
+        sec.style.display = "none";
+        return;
+      }
+      sec.style.display = "block";
+      const url = buildPairingUrl(cfg);
+      if (typeof window.qrcode === "function") {
+        try {
+          const qr = window.qrcode(0, "L");
+          qr.addData(url);
+          qr.make();
+          box.innerHTML = qr.createSvgTag(4, 2);
+          return;
+        } catch (e) {
+          console.warn("QR生成エラー:", e);
+        }
+      }
+      box.innerHTML = `<div style="color:#0f172a;font-size:0.75rem;padding:10px;">下の「連携URLをコピー」からスマホへ送ってください</div>`;
+    }
+
+    function openSyncModal() {
+      const cfg = loadSyncConfig();
+      document.getElementById("sync-token-input").value = cfg ? cfg.token : "";
+      document.getElementById("sync-gist-input").value = cfg ? cfg.gistId : "";
+      document.getElementById("sync-status-msg").textContent = cfg
+        ? `現在の同期先 Gist ID: ${cfg.gistId}`
+        : "トークンを入力して「接続・今すぐ同期」を押してください。";
+      renderSyncQrPanel();
+      document.getElementById("sync-modal").style.display = "flex";
+    }
+
+    function closeSyncModal() {
+      document.getElementById("sync-modal").style.display = "none";
+    }
+
+    function copyPairingUrl() {
+      const cfg = loadSyncConfig();
+      if (!cfg) return;
+      const url = buildPairingUrl(cfg);
+      navigator.clipboard.writeText(url).then(() => {
+        showToast("🔗 スマホ連携URLをコピーしました");
+      });
+    }
+
+    function disconnectGist() {
+      if (!confirm("この端末のクラウド同期連携を解除しますか？（ローカルの買い目は残ります）")) return;
+      localStorage.removeItem(STORAGE_SYNC_CFG_KEY);
+      document.getElementById("sync-token-input").value = "";
+      document.getElementById("sync-gist-input").value = "";
+      document.getElementById("sync-status-msg").textContent = "同期連携を解除しました。";
+      renderSyncQrPanel();
+      updateSyncHeaderBadge("off");
+    }
+
+    async function connectAndSyncGist() {
+      const token = document.getElementById("sync-token-input").value.trim();
+      let gistId = document.getElementById("sync-gist-input").value.trim();
+      const statusEl = document.getElementById("sync-status-msg");
+
+      if (!token) {
+        statusEl.style.color = "#fb7185";
+        statusEl.textContent = "GitHubトークンを入力してください。";
+        return;
+      }
+
+      statusEl.style.color = "var(--text-secondary)";
+      statusEl.textContent = "GitHubへ接続中...";
+      updateSyncHeaderBadge("busy");
+
+      try {
+        const localBets = loadAllSavedBetsNormalized();
+        const localDel = loadDeletedMap();
+
+        if (!gistId) {
+          // 非公開Gistを自動新規作成
+          const payload = { version: 1, updatedAt: Date.now(), bets: localBets, deleted: localDel };
+          const res = await fetch("https://api.github.com/gists", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              description: "toto AI Manager 買い目クラウド同期データ（非公開）",
+              public: false,
+              files: { [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) } }
+            })
+          });
+          if (!res.ok) throw new Error(`Gist作成失敗 (HTTP ${res.status}) — トークンに gist 権限があるか確認してください`);
+          const created = await res.json();
+          gistId = created.id;
+          saveSyncConfig(token, gistId);
+          document.getElementById("sync-gist-input").value = gistId;
+          statusEl.style.color = "var(--ok)";
+          statusEl.textContent = `✓ 非公開Gistを作成し同期しました（ID: ${gistId}）`;
+          updateSyncHeaderBadge("ok");
+          renderSyncQrPanel();
+          showToast("☁️ クラウド同期を開始しました");
+          return;
+        }
+
+        // 既存Gistへ接続して双方向同期
+        saveSyncConfig(token, gistId);
+        const ok = await syncWithGist(true);
+        if (ok) {
+          statusEl.style.color = "var(--ok)";
+          statusEl.textContent = "✓ クラウド同期が完了しました！下のQRでスマホも連携できます。";
+          renderSyncQrPanel();
+        } else {
+          statusEl.style.color = "#fb7185";
+          statusEl.textContent = "同期に失敗しました。トークンまたはGist IDを確認してください。";
+        }
+      } catch (err) {
+        statusEl.style.color = "#fb7185";
+        statusEl.textContent = err.message || "接続エラーが発生しました。";
+        updateSyncHeaderBadge("err");
+      }
+    }
+
+    // バックグラウンド双方向同期（起動時・更新時・登録/編集/削除時に自動実行）
+    async function syncWithGist(pushAfterMerge = false) {
+      const cfg = loadSyncConfig();
+      if (!cfg) {
+        updateSyncHeaderBadge("off");
+        return false;
+      }
+      if (isSyncingNow) return false;
+      isSyncingNow = true;
+      updateSyncHeaderBadge("busy");
+
+      try {
+        const res = await fetch(`https://api.github.com/gists/${cfg.gistId}?t=${Date.now()}`, {
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const gist = await res.json();
+        const fileObj = gist.files && gist.files[GIST_FILENAME];
+        let remoteData = { bets: {}, deleted: {} };
+        if (fileObj && fileObj.content) {
+          try { remoteData = JSON.parse(fileObj.content); } catch (e) {}
+        }
+
+        const localBets = loadAllSavedBetsNormalized();
+        const localDel = loadDeletedMap();
+        const merged = mergeBetStores(localBets, localDel, remoteData.bets || {}, remoteData.deleted || {});
+
+        saveAllSavedBets(merged.bets);
+        saveDeletedMap(merged.deleted);
+
+        // リモートと差分がある場合、または明示プッシュ要求時はGistへ書き戻す
+        const remoteStr = JSON.stringify({ bets: remoteData.bets || {}, deleted: remoteData.deleted || {} });
+        const mergedStr = JSON.stringify({ bets: merged.bets, deleted: merged.deleted });
+        if (pushAfterMerge || remoteStr !== mergedStr) {
+          const payload = { version: 1, updatedAt: Date.now(), bets: merged.bets, deleted: merged.deleted };
+          const patchRes = await fetch(`https://api.github.com/gists/${cfg.gistId}`, {
+            method: "PATCH",
+            headers: {
+              "Authorization": `Bearer ${cfg.token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              files: { [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) } }
+            })
+          });
+          if (!patchRes.ok) throw new Error(`PATCH HTTP ${patchRes.status}`);
+        }
+
+        renderSavedBetsAndResults();
+        updateSyncHeaderBadge("ok", "☁️ 同期済");
+        return true;
+      } catch (err) {
+        console.warn("Gist同期エラー:", err);
+        updateSyncHeaderBadge("err", "☁️ 同期失敗");
+        return false;
+      } finally {
+        isSyncingNow = false;
       }
     }
 
@@ -647,7 +1035,6 @@
       const pairDrawRate = Number(m.pair_draw_rate || 0.25);
       const riskTags = Array.isArray(m.risk_tags) ? m.risk_tags : [];
 
-      // 冬季（11〜2月）は低得点ドロー相関rhoを-0.14へ強化
       const isWinter = /11月|12月|1月|2月/.test(m.analysis || "");
       const baseRho = isWinter ? -0.14 : -0.12;
       const drawBonusRho = pairDrawRate >= 0.28 ? Math.min(0.025, (pairDrawRate - 0.26) * 0.4) : 0;
@@ -723,7 +1110,6 @@
       const sec = items[1];
       const gap = top.p - sec.p;
 
-      // v6.0 Sランク厳格ゲート（アウェイ原則禁止・超特例のみ許可）
       let rank = "C";
       const isHomeS = (top.code === "1" && top.p >= 0.58 && gap >= 0.22 && probs[1] < 0.24 && riskTags.length === 0);
       const isAwayS = (top.code === "2" && top.p >= 0.65 && gap >= 0.28 && probs[1] < 0.22 && riskTags.length === 0);
@@ -978,7 +1364,6 @@
             <div class="st-meta">${probShort}</div>
           </button>`;
 
-        // マークシート各行の構築
         let rowsHtml = "";
         if (cfg.isGoal3) {
           framesData.forEach((fd, idx) => {
@@ -1073,9 +1458,7 @@
       const prop = cachedProposals[key];
       if (!prop) return;
       const str = prop.picks.map(p => p.join("/")).join(" ");
-      navigator.clipboard.writeText(str).then(() => {
-        alert(`買い目をコピーしました:\n${str}`);
-      });
+      navigator.clipboard.writeText(str).then(() => showToast(`📋 コピーしました: ${str}`));
     }
 
     // =========================================================================
@@ -1302,13 +1685,6 @@
         <div class="eval-note">${ev.advice}</div>`;
     }
 
-    function loadAllSavedBets() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_BETS_KEY) || "{}"); } catch (e) { return {}; }
-    }
-    function saveAllSavedBets(obj) {
-      localStorage.setItem(STORAGE_BETS_KEY, JSON.stringify(obj));
-    }
-
     function saveCurrentBet() {
       if (editorSelections.some(a => !a || a.length === 0)) {
         alert("すべての枠を選択してください。");
@@ -1316,49 +1692,59 @@
       }
       const ev = evaluateBetPortfolio(currentBetType, editorSelections);
       const memo = document.getElementById("bet-memo-input").value.trim() || "自由入力";
-      const all = loadAllSavedBets();
-      if (!all[currentRoundKey]) all[currentRoundKey] = [];
+      const all = loadAllSavedBetsNormalized();
+      const ridKey = getRoundStorageId(currentRoundKey);
+      if (!all[ridKey]) all[ridKey] = [];
 
+      const nowMs = Date.now();
       const record = {
-        id: editingBetId || ("bet_" + Date.now()),
+        id: editingBetId || ("bet_" + nowMs + "_" + Math.random().toString(36).slice(2, 6)),
         betType: currentBetType,
         picks: editorSelections.map(a => [...a]),
         memo, cost: ev.cost, units: ev.units,
+        updatedAt: nowMs,
         createdAt: new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })
       };
 
       if (editingBetId) {
-        const idx = all[currentRoundKey].findIndex(b => b.id === editingBetId);
-        if (idx >= 0) all[currentRoundKey][idx] = record;
-        else all[currentRoundKey].push(record);
+        const idx = all[ridKey].findIndex(b => b.id === editingBetId);
+        if (idx >= 0) all[ridKey][idx] = record;
+        else all[ridKey].push(record);
       } else {
-        all[currentRoundKey].push(record);
+        all[ridKey].push(record);
       }
 
       saveAllSavedBets(all);
       resetEditorSelections();
       renderSavedBetsAndResults();
       switchSubTab("saved");
+      showToast("📌 買い目を登録しました");
+      syncWithGist(true);
     }
 
     function quickRegisterAi(betType) {
       const prop = cachedProposals[betType];
       if (!prop) return;
-      const all = loadAllSavedBets();
-      if (!all[currentRoundKey]) all[currentRoundKey] = [];
-      all[currentRoundKey].push({
-        id: "bet_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      const all = loadAllSavedBetsNormalized();
+      const ridKey = getRoundStorageId(currentRoundKey);
+      if (!all[ridKey]) all[ridKey] = [];
+      const nowMs = Date.now();
+      all[ridKey].push({
+        id: "bet_" + nowMs + "_" + Math.random().toString(36).slice(2, 6),
         betType, picks: prop.picks.map(a => [...a]),
         memo: "AI提案マークシート", cost: prop.cost, units: prop.units,
+        updatedAt: nowMs,
         createdAt: new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })
       });
       saveAllSavedBets(all);
       renderSavedBetsAndResults();
-      alert("マイ買い目に登録しました。");
+      showToast("📌 マイ買い目に登録しました");
+      syncWithGist(true);
     }
 
     function editSavedBet(id) {
-      const list = loadAllSavedBets()[currentRoundKey] || [];
+      const ridKey = getRoundStorageId(currentRoundKey);
+      const list = loadAllSavedBetsNormalized()[ridKey] || [];
       const target = list.find(b => b.id === id);
       if (!target) return;
       editingBetId = target.id;
@@ -1372,21 +1758,36 @@
     }
 
     function deleteSavedBet(id) {
-      const all = loadAllSavedBets();
-      if (!all[currentRoundKey]) return;
-      all[currentRoundKey] = all[currentRoundKey].filter(b => b.id !== id);
+      const all = loadAllSavedBetsNormalized();
+      const ridKey = getRoundStorageId(currentRoundKey);
+      if (!all[ridKey]) return;
+      all[ridKey] = all[ridKey].filter(b => b.id !== id);
       saveAllSavedBets(all);
+
+      const del = loadDeletedMap();
+      del[id] = Date.now();
+      saveDeletedMap(del);
+
       if (editingBetId === id) resetEditorSelections();
       renderSavedBetsAndResults();
+      showToast("🗑 買い目を削除しました");
+      syncWithGist(true);
     }
 
     function clearAllSavedBets() {
       if (!confirm("この開催回の登録済み買い目をすべて削除しますか？")) return;
-      const all = loadAllSavedBets();
-      all[currentRoundKey] = [];
+      const all = loadAllSavedBetsNormalized();
+      const ridKey = getRoundStorageId(currentRoundKey);
+      const del = loadDeletedMap();
+      const nowMs = Date.now();
+      (all[ridKey] || []).forEach(b => { if (b && b.id) del[b.id] = nowMs; });
+      all[ridKey] = [];
       saveAllSavedBets(all);
+      saveDeletedMap(del);
       resetEditorSelections();
       renderSavedBetsAndResults();
+      showToast("🗑 開催回の買い目をすべて削除しました");
+      syncWithGist(true);
     }
 
     function gradeBetAgainstActuals(betType, picks) {
@@ -1427,7 +1828,8 @@
     }
 
     function renderSavedBetsAndResults() {
-      const list = loadAllSavedBets()[currentRoundKey] || [];
+      const ridKey = getRoundStorageId(currentRoundKey);
+      const list = loadAllSavedBetsNormalized()[ridKey] || [];
       const totalCost = list.reduce((s, b) => s + (b.cost || 0), 0);
       document.getElementById("saved-count-dot").textContent = list.length;
       document.getElementById("saved-bets-header").textContent = `マイ買い目＆ポートフォリオ（計 ${totalCost.toLocaleString()}円）`;
@@ -1690,7 +2092,7 @@
     }
 
     // =========================================================================
-    // 6. タブ切替・初期化・data.json読込
+    // 6. タブ切替・初期化・外部data.json＋Gist同時更新
     // =========================================================================
     function switchTab(num) {
       [1, 2, 3].forEach(n => {
@@ -1763,10 +2165,30 @@
       populateRoundSelector();
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
+    async function reloadAllData() {
+      await reloadExternalData();
+      if (loadSyncConfig()) {
+        const ok = await syncWithGist(false);
+        if (ok) showToast("🔄 最新データと買い目を同期しました");
+      } else {
+        showToast("🔄 最新データを再読込しました");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
       initPinLock();
+      const imported = importSyncFromUrlHash();
       populateRoundSelector();
-      reloadExternalData();
+      await reloadExternalData();
+      if (loadSyncConfig()) {
+        const ok = await syncWithGist(false);
+        if (imported && ok) {
+          switchTab(2);
+          switchSubTab("saved");
+        }
+      } else {
+        updateSyncHeaderBadge("off");
+      }
     });
   </script>
 </body>
