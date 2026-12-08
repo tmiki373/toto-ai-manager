@@ -6,11 +6,11 @@ import hashlib
 import datetime
 import unicodedata
 import urllib.request
-from bs4 import BeautifulSoup, NavigableString
+from bs4 import BeautifulSoup
 
 DATA_FILE = "data.json"
 HTML_FILE = "index.html"
-DEFAULT_HOME_ADV = 1.11  # v6.3 実測較正（ホーム1.11 / アウェイ0.89）
+DEFAULT_HOME_ADV = 1.11  # v6.4 実測較正（ホーム1.11 / アウェイ0.89）
 
 STADIUM_COORDS = {
     "札幌": (43.015, 141.410), "八戸": (40.535, 141.464), "仙台": (38.319, 140.881),
@@ -129,7 +129,12 @@ def canonical_team_key(name):
 
 
 def is_valid_team_name(name):
-    if not name or len(name) < 2 or len(name) > 24:
+    if not name:
+        return False
+    # 1文字の正規Jリーグ略称（「柏」など）を必ず許可
+    if name in STADIUM_COORDS or name in TEAM_ALIAS_MAP.values():
+        return True
+    if len(name) < 2 or len(name) > 26:
         return False
     if re.fullmatch(r"[\d\W_]+", name) or re.search(r"\d{1,2}[:/月]\d{1,2}|[%％]|円", name):
         return False
@@ -159,7 +164,7 @@ def extract_two_teams_in_order(text, stats=None):
 def extract_two_teams_from_tr(tr, stats=None):
     """HTML表の<tr>セル構造からホーム・アウェイを抽出（海外クラブ名完全対応）"""
     cells = [unicodedata.normalize("NFKC", c.get_text(" ", strip=True)) for c in tr.find_all(["td", "th"])]
-    # 1) 独立した VS / vs / 対 セルの左右（toto公式の標準形式）
+    # 1) 独立した VS / vs / 対 セルの左右（toto公式・楽天スケジュール表の標準構造）
     for i, c in enumerate(cells):
         if re.fullmatch(r"(?:vs|VS|Vs|対)", c.strip()) and 0 < i < len(cells) - 1:
             h, a = norm_team(cells[i - 1]), norm_team(cells[i + 1])
@@ -200,16 +205,18 @@ def validate_games(games, expected_counts=(13, 5)):
     return True
 
 
-def parse_table_rows(tbl, stats, today, max_frame=13):
+def parse_direct_table_rows(tbl, stats, today, max_frame=13):
+    """ネストされた子テーブルの影響を受けないよう、対象<table>直下の<tr>のみを解析する"""
     wds = ["月", "火", "水", "木", "金", "土", "日"]
     frame_map = {}
-    for tr in tbl.find_all("tr"):
+    direct_trs = [tr for tr in tbl.find_all("tr") if tr.find_parent("table") == tbl]
+    for tr in direct_trs:
         cells = [unicodedata.normalize("NFKC", c.get_text(" ", strip=True)) for c in tr.find_all(["td", "th"])]
         row_txt = " ".join(cells)
-        if len(row_txt) < 6 or len(row_txt) > 280:
+        if len(row_txt) < 6 or len(row_txt) > 320:
             continue
         f_idx = None
-        for c in cells[:3]:
+        for c in cells[:4]:
             m = re.fullmatch(r"(?:第)?0?([1-9]|1[0-3])(?:枠)?", c.strip())
             if m and 1 <= int(m.group(1)) <= max_frame:
                 f_idx = int(m.group(1))
@@ -238,60 +245,80 @@ def parse_table_rows(tbl, stats, today, max_frame=13):
 def extract_deadline_from_text(text):
     nfkc = unicodedata.normalize("NFKC", text or "")
     for pat in [
-        r"販売終了日[^\d]{0,10}(\d{4}年\d{1,2}月\d{1,2}日(?:\([月火水木金土日]\))?)[^\d]{0,25}ネット決済\)?\s*(\d{2}:\d{2})",
-        r"(?:販売終了|ネット決済)[^\d]{0,15}(\d{4}年\d{1,2}月\d{1,2}日(?:\([月火水木金土日]\))?)\s*(\d{2}:\d{2})"
+        r"販売終了日[^\d]{0,12}(\d{4}年\d{1,2}月\d{1,2}日(?:\([月火水木金土日]\))?)[^\d]{0,30}ネット決済\)?\s*(\d{1,2}:\d{2})",
+        r"(?:販売終了|ネット決済)[^\d]{0,18}(\d{4}年\d{1,2}月\d{1,2}日(?:\([月火水木金土日]\))?)\s*(\d{1,2}:\d{2})"
     ]:
         m = re.search(pat, nfkc)
         if m:
-            return "{} {}締切".format(m.group(1), m.group(2))
+            return "{} {}締切".format(m.group(1), m.group(2).zfill(5))
     return ""
+
+
+def parse_deadline_dt(deadline_str):
+    """締切文字列をJSTのdatetimeへ変換（デフォルト表示回の自動選定用）"""
+    m = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日[^\d]{0,8}(\d{1,2}):(\d{2})", deadline_str or "")
+    if not m:
+        return None
+    try:
+        return datetime.datetime(
+            int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)), int(m.group(5)),
+            tzinfo=datetime.timezone(datetime.timedelta(hours=9))
+        )
+    except Exception:
+        return None
 
 
 def parse_official_lot_info_sections(html, stats, today):
     """
-    ガード②（セクション見出し厳格紐づけ）:
-    公式くじ情報ページ内の各<table>を、直前の「第XXXX回 (toto/mini toto-A組/totoGOAL3)」見出しへ
-    1対1で紐づけて抽出する。複数回・複数くじ種が1ページに混在しても絶対に取り違えない。
+    ガード②（セクション見出し厳格紐づけ・テーブル内見出し対応）:
+    store.toto-dream.com の「第XXXX回 toto くじ情報」等の見出しは<table>の<td>/<th>内に
+    配置されるため、テーブル内外を問わず見出しセルを文書順で追跡し、直後の対戦表<table>を
+    厳密に1対1紐づけする。
     """
     sections = {}
     if not html:
         return sections
     soup = BeautifulSoup(html, "html.parser")
-    cur_rid, cur_lot, text_buf = "", "", ""
-    lot_re = re.compile(r"第\s*(\d{4})\s*回\s*(mini\s*toto[\s\-ー]*A組|mini\s*toto[\s\-ー]*B組|toto\s*GOAL3|toto)")
+    cur_rid, cur_lot = "", ""
+    lot_strict = re.compile(r"第\s*(\d{4})\s*回\s*(mini\s*toto[\s\-ー]*A組|mini\s*toto[\s\-ー]*B組|toto\s*GOAL3|toto)\s*くじ情報")
+    lot_loose = re.compile(r"第\s*(\d{4})\s*回\s*(mini\s*toto[\s\-ー]*A組|mini\s*toto[\s\-ー]*B組|toto\s*GOAL3|toto)(?:\s|$)")
 
-    for el in soup.descendants:
-        if isinstance(el, NavigableString):
-            if (el.parent and el.parent.name in ("script", "style")) or el.find_parent("table") is not None:
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "caption", "p", "div", "th", "td", "table"]):
+        if el.name != "table":
+            if el.find("table") is not None:
                 continue
-            s = unicodedata.normalize("NFKC", str(el)).strip()
-            if not s:
+            txt = unicodedata.normalize("NFKC", el.get_text(" ", strip=True))
+            if not txt or len(txt) > 120:
                 continue
-            text_buf = (text_buf + " " + s)[-180:]
-            matches = list(lot_re.finditer(text_buf))
-            if matches:
-                m = matches[-1]
+            m = lot_strict.search(txt)
+            if not m and el.name in ("h1", "h2", "h3", "h4", "caption", "th") and el.find("a") is None:
+                m = lot_loose.search(txt)
+            if m:
                 cur_rid = m.group(1)
                 raw = re.sub(r"\s+", "", m.group(2)).lower()
                 cur_lot = "goal3" if "goal3" in raw else ("miniA" if "a組" in raw else ("miniB" if "b組" in raw else "toto"))
                 sections.setdefault(cur_rid, {"toto": [], "miniA": [], "goal3": [], "deadline": ""})
-                text_buf = ""
-        elif getattr(el, "name", None) == "table":
-            if el.find("table") is not None or not cur_rid:
+        else:
+            if not cur_rid:
                 continue
-            dl = extract_deadline_from_text(el.get_text(" ", strip=True))
+            direct_trs = [tr for tr in el.find_all("tr") if tr.find_parent("table") == el]
+            if not direct_trs:
+                continue
+            direct_txt = " ".join(unicodedata.normalize("NFKC", tr.get_text(" ", strip=True)) for tr in direct_trs)
+            dl = extract_deadline_from_text(direct_txt)
             if dl and (not sections[cur_rid]["deadline"] or cur_lot in ("toto", "miniA")):
                 sections[cur_rid]["deadline"] = dl
+
             if cur_lot == "toto" and not sections[cur_rid]["toto"]:
-                g = parse_table_rows(el, stats, today, 13)
+                g = parse_direct_table_rows(el, stats, today, 13)
                 if validate_games(g, (13,)):
                     sections[cur_rid]["toto"] = g
             elif cur_lot == "miniA" and not sections[cur_rid]["miniA"]:
-                g = parse_table_rows(el, stats, today, 5)
+                g = parse_direct_table_rows(el, stats, today, 5)
                 if validate_games(g, (5,)):
                     sections[cur_rid]["miniA"] = g
             elif cur_lot == "goal3" and not sections[cur_rid]["goal3"]:
-                g = parse_table_rows(el, stats, today, 3)
+                g = parse_direct_table_rows(el, stats, today, 3)
                 if validate_games(g, (3,)):
                     sections[cur_rid]["goal3"] = g
     return sections
@@ -309,23 +336,22 @@ def verify_page_round_id(soup, expected_rid):
     return bool(found_b and (found_b[0] == expected_rid or expected_rid in found_b[:3]))
 
 
-def parse_rakuten_card_page(html, expected_rid, stats, today):
+def parse_rakuten_schedule_page(html, expected_rid, stats, today):
+    """楽天totoスケジュールページ（/toto/schedule/{rid}/ 等）から本戦/miniAとGOAL3を抽出"""
     if not html:
-        return "", []
+        return "", [], []
     soup = BeautifulSoup(html, "html.parser")
     if not verify_page_round_id(soup, expected_rid):
-        return "", []
+        return "", [], []
     dl = extract_deadline_from_text(soup.get_text(" ", strip=True))
-    best = []
+    best_main, best_g3 = [], []
     for tbl in soup.find_all("table"):
-        if tbl.find("table") is not None:
-            continue
-        g = parse_table_rows(tbl, stats, today, 13)
-        if validate_games(g, (13, 5)) and len(g) > len(best):
-            best = g
-            if len(best) == 13:
-                break
-    return dl, best
+        g = parse_direct_table_rows(tbl, stats, today, 13)
+        if validate_games(g, (13, 5)) and len(g) > len(best_main):
+            best_main = g
+        elif validate_games(g, (3,)) and not best_g3:
+            best_g3 = g
+    return dl, best_main, best_g3
 
 
 def map_goal3_frames(official_games, goal3_games):
@@ -338,7 +364,7 @@ def map_goal3_frames(official_games, goal3_games):
 
 
 def fetch_all_official_rounds(stats, today, existing_rounds=None):
-    """発表済みの全開催回（海外1678回・mini専用1677回・1679回以降）を網羅取得＋多重検証"""
+    """発表済みの全開催回（第1677回・第1678回海外・第1679回以降）を網羅取得＋多重検証"""
     rids = set()
     for rk in (existing_rounds or {}).keys():
         m = re.search(r"第(\d{4})回", rk)
@@ -382,17 +408,24 @@ def fetch_all_official_rounds(stats, today, existing_rounds=None):
         g3_games = sec.get("goal3", []) if sec else []
         verified = 1 if primary else 0
 
-        # ガード④: 楽天totoページとクロスチェック（公式未取得時は補完）
+        # ガード④: 楽天totoスケジュールページ（/toto/schedule/{rid}/ 優先）とクロスチェック
         for ru in [
+            "https://toto.rakuten.co.jp/toto/schedule/{}/".format(rid),
+            "https://toto.rakuten.co.jp/minitoto/schedule/{}/".format(rid),
             "https://toto.rakuten.co.jp/toto/vote/voteTotoChoiceSchedule/{}/".format(rid),
-            "https://toto.rakuten.co.jp/toto/vote/totoChoiceSchedule/{}/".format(rid),
         ]:
-            r_dl, r_games = parse_rakuten_card_page(fetch_url(ru, 10), rid, stats, today)
+            r_dl, r_games, r_g3 = parse_rakuten_schedule_page(fetch_url(ru, 10), rid, stats, today)
             if r_dl and deadline == "公式スケジュール準拠":
                 deadline = r_dl
+            if r_g3 and not g3_games:
+                g3_games = r_g3
             if r_games:
                 if primary and len(r_games) == len(primary):
-                    matched = sum(1 for a, b in zip(primary, r_games) if canonical_team_key(a[4])[:3] == canonical_team_key(b[4])[:3] and canonical_team_key(a[5])[:3] == canonical_team_key(b[5])[:3])
+                    matched = sum(
+                        1 for a, b in zip(primary, r_games)
+                        if canonical_team_key(a[4])[:3] == canonical_team_key(b[4])[:3]
+                        and canonical_team_key(a[5])[:3] == canonical_team_key(b[5])[:3]
+                    )
                     if matched >= len(primary) - 1:
                         verified += 1
                     break
@@ -414,20 +447,27 @@ def fetch_all_official_rounds(stats, today, existing_rounds=None):
         if max_d >= today - datetime.timedelta(days=4):
             g3_frames = map_goal3_frames(primary, g3_games)
             results.append((rid, "第{}回".format(rid), deadline, primary, g3_frames, min_d, max_d, verified))
-            print("[ROUND OK] 第{}回: {}試合 / GOAL3={} / 検証ソース={}".format(rid, len(primary), g3_frames, verified))
+            print("[ROUND OK] 第{}回: {}試合 / 締切={} / GOAL3={} / 検証ソース={}".format(rid, len(primary), deadline, g3_frames, verified))
 
     return sorted(results, key=lambda x: int(x[0]))
 
 
 def get_official_vote_rates(rid, is_overseas=False, is_mini_only=False):
-    """公式投票率取得（国内gameAssortment=1 / 海外CL等gameAssortment=Q / miniA=06 完全対応）"""
+    """
+    公式投票率取得（PC版 PGSPIN00301InitVoteRate.form 優先＋12月日付誤認バグ修正済）。
+    セル単位で枠番号を判定するため、行頭が "12/09" でも12枠と誤認しない。
+    """
     votes = {}
     if not rid:
         return votes
     cid = "06" if is_mini_only else "01"
     assorts = ["Q", "1"] if is_overseas else ["1", "Q"]
-    urls = ["https://sp.toto-dream.com/dcs/subos/screen/si01/ssin025/PGSSIN02501ForwardVotetotoSP.form?holdCntId={}&commodityId={}&gameAssortment={}&fromId=SSIN026".format(rid, cid, a) for a in assorts]
-    urls.append("https://store.toto-dream.com/dcs/subos/screen/pi09/spin003/PGSPIN00301InitVoteRate.form?holdCntId={}&commodityId=01".format(rid))
+    urls = [
+        "https://store.toto-dream.com/dcs/subos/screen/pi09/spin003/PGSPIN00301InitVoteRate.form?holdCntId={}&commodityId={}".format(rid, cid)
+    ] + [
+        "https://sp.toto-dream.com/dcs/subos/screen/si01/ssin025/PGSSIN02501ForwardVotetotoSP.form?holdCntId={}&commodityId={}&gameAssortment={}&fromId=SSIN026".format(rid, cid, a)
+        for a in assorts
+    ]
 
     for u in urls:
         html = fetch_url(u, 10)
@@ -436,12 +476,23 @@ def get_official_vote_rates(rid, is_overseas=False, is_mini_only=False):
         soup = BeautifulSoup(html, "html.parser")
         if not verify_page_round_id(soup, rid):
             continue
+        last_f_idx = None
         for tr in soup.find_all("tr"):
-            row_txt = unicodedata.normalize("NFKC", tr.get_text(" ", strip=True))
-            m_f = re.match(r"^0?([1-9]|1[0-3])\b", row_txt)
+            cells = [unicodedata.normalize("NFKC", c.get_text(" ", strip=True)) for c in tr.find_all(["td", "th"])]
+            if not cells:
+                continue
+            f_idx = None
+            for c in cells[:4]:
+                m_f = re.fullmatch(r"(?:第)?0?([1-9]|1[0-3])(?:枠)?", c.strip())
+                if m_f:
+                    f_idx = int(m_f.group(1))
+                    last_f_idx = f_idx
+                    break
+            row_txt = " ".join(cells)
             pcts = [float(x) for x in re.findall(r"(\d{1,3}(?:\.\d+)?)\s*[%％]", row_txt)]
-            if m_f and len(pcts) >= 3 and 95.0 <= sum(pcts[:3]) <= 105.0:
-                votes[int(m_f.group(1))] = [round(pcts[0], 1), round(pcts[1], 1), round(pcts[2], 1)]
+            target_f = f_idx or last_f_idx
+            if target_f and len(pcts) >= 3 and 95.0 <= sum(pcts[:3]) <= 105.0:
+                votes[target_f] = [round(pcts[0], 1), round(pcts[1], 1), round(pcts[2], 1)]
         if len(votes) >= 5:
             break
     return votes
@@ -827,7 +878,8 @@ def main():
     rounds = dict(existing.get("rounds", {}))
 
     official_rounds = fetch_all_official_rounds(st, today, rounds)
-    most_recent_rk, fallback_rk = "", ""
+    upcoming_by_deadline = []
+    fallback_rk = ""
 
     for (rid, r_num, deadline, games, g3_frames, min_d, max_d, verified_cnt) in official_rounds:
         prev_actuals = {}
@@ -846,21 +898,25 @@ def main():
         rounds[rk] = obj
         if not fallback_rk:
             fallback_rk = rk
-        if not most_recent_rk and max_d >= today:
-            most_recent_rk = rk
+        dl_dt = parse_deadline_dt(deadline)
+        if dl_dt and dl_dt > now_jst:
+            upcoming_by_deadline.append((dl_dt, rk))
+        elif max_d >= today:
+            upcoming_by_deadline.append((datetime.datetime(max_d.year, max_d.month, max_d.day, 23, 59, tzinfo=datetime.timezone(datetime.timedelta(hours=9))), rk))
 
     update_existing_rounds_actual_results(rounds, st, now_jst)
     sorted_keys = sorted(rounds.keys(), key=lambda k: int(re.search(r"第(\d{4})回", k).group(1)) if re.search(r"第(\d{4})回", k) else 9999)
     rounds = {k: rounds[k] for k in sorted_keys}
 
-    cur_rk = most_recent_rk or fallback_rk or existing.get("current_round", "")
+    upcoming_by_deadline.sort(key=lambda x: x[0])
+    cur_rk = upcoming_by_deadline[0][1] if upcoming_by_deadline else (fallback_rk or existing.get("current_round", ""))
     if cur_rk not in rounds and sorted_keys:
         cur_rk = sorted_keys[0]
 
     out_data = {
         "current_round": cur_rk,
         "last_updated": now_jst.strftime("%Y-%m-%d %H:%M JST"),
-        "model_params": {"home_adv": DEFAULT_HOME_ADV, "version": "v6_3_section_verified"},
+        "model_params": {"home_adv": DEFAULT_HOME_ADV, "version": "v6_4_table_fixed"},
         "club_stats": st,
         "rounds": rounds
     }
