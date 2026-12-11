@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 
 DATA_FILE = "data.json"
 HTML_FILE = "index.html"
-DEFAULT_HOME_ADV = 1.11  # v6.4 実測較正（ホーム1.11 / アウェイ0.89）
+DEFAULT_HOME_ADV = 1.11  # v6.5 実測較正（ホーム1.11 / アウェイ0.89）
 
 STADIUM_COORDS = {
     "札幌": (43.015, 141.410), "八戸": (40.535, 141.464), "仙台": (38.319, 140.881),
@@ -73,6 +73,29 @@ VERIFIED_ROUND_RESULTS = {
         "7": {"hs": 1, "as": 2, "res": "2"}, "8": {"hs": 4, "as": 0, "res": "1"},
         "9": {"hs": 0, "as": 2, "res": "2"}, "10": {"hs": 2, "as": 3, "res": "2"},
         "11": {"hs": 2, "as": 2, "res": "0"}, "12": {"hs": 1, "as": 0, "res": "1"},
+        "13": {"hs": 2, "as": 1, "res": "1"}
+    },
+    "1676": {
+        "1": {"hs": 3, "as": 2, "res": "1"}, "2": {"hs": 0, "as": 0, "res": "0"},
+        "3": {"hs": 1, "as": 0, "res": "1"}, "4": {"hs": 1, "as": 1, "res": "0"},
+        "5": {"hs": 2, "as": 2, "res": "0"}, "6": {"hs": 0, "as": 1, "res": "2"},
+        "7": {"hs": 0, "as": 0, "res": "0"}, "8": {"hs": 1, "as": 0, "res": "1"},
+        "9": {"hs": 1, "as": 1, "res": "0"}, "10": {"hs": 0, "as": 1, "res": "2"},
+        "11": {"hs": 1, "as": 0, "res": "1"}, "12": {"hs": 1, "as": 1, "res": "0"},
+        "13": {"hs": 3, "as": 1, "res": "1"}
+    },
+    "1677": {
+        "1": {"hs": 1, "as": 1, "res": "0"}, "2": {"hs": 3, "as": 2, "res": "1"},
+        "3": {"hs": 1, "as": 2, "res": "2"}, "4": {"hs": 2, "as": 0, "res": "1"},
+        "5": {"hs": 3, "as": 0, "res": "1"}
+    },
+    "1678": {
+        "1": {"hs": 3, "as": 5, "res": "2"}, "2": {"hs": 1, "as": 1, "res": "0"},
+        "3": {"hs": 1, "as": 2, "res": "2"}, "4": {"hs": 1, "as": 1, "res": "0"},
+        "5": {"hs": 0, "as": 1, "res": "2"}, "6": {"hs": 3, "as": 2, "res": "1"},
+        "7": {"hs": 2, "as": 1, "res": "1"}, "8": {"hs": 2, "as": 4, "res": "2"},
+        "9": {"hs": 2, "as": 1, "res": "1"}, "10": {"hs": 1, "as": 1, "res": "0"},
+        "11": {"hs": 0, "as": 0, "res": "0"}, "12": {"hs": 0, "as": 0, "res": "0"},
         "13": {"hs": 2, "as": 1, "res": "1"}
     }
 }
@@ -280,6 +303,7 @@ def parse_official_lot_info_sections(html, stats, today):
         return sections
     soup = BeautifulSoup(html, "html.parser")
     cur_rid, cur_lot = "", ""
+    # 公式ページのセクション見出し形式: "第1678回 toto くじ情報" / "第1677回 mini toto-A組 くじ情報" 等
     lot_strict = re.compile(r"第\s*(\d{4})\s*回\s*(mini\s*toto[\s\-ー]*A組|mini\s*toto[\s\-ー]*B組|toto\s*GOAL3|toto)\s*くじ情報")
     lot_loose = re.compile(r"第\s*(\d{4})\s*回\s*(mini\s*toto[\s\-ー]*A組|mini\s*toto[\s\-ー]*B組|toto\s*GOAL3|toto)(?:\s|$)")
 
@@ -595,54 +619,191 @@ def extract_score_from_row_text(row_txt):
     return None
 
 
+def parse_result_table_by_cells(tbl, expected_max_frame=13):
+    """
+    公式くじ結果テーブルからセル単位で「枠番号(No)」「試合結果(X-Y)」「くじ結果(1/0/2)」を厳密抽出する。
+    海外クラブ名の略称表記揺れ（バイエルン vs バイエルンミュンヘン）に左右されない。
+    """
+    direct_trs = [tr for tr in tbl.find_all("tr") if tr.find_parent("table") == tbl]
+    found = {}
+    for tr in direct_trs:
+        cells = [unicodedata.normalize("NFKC", c.get_text(" ", strip=True)) for c in tr.find_all(["td", "th"])]
+        if len(cells) < 4:
+            continue
+
+        # 1) 枠番号セルを先頭4列から検出（"1" / "1." / "01" 等）
+        f_idx = None
+        for c in cells[:4]:
+            m_f = re.fullmatch(r"(?:第)?0?([1-9]|1[0-3])(?:枠|\.)?", c.strip())
+            if m_f:
+                v = int(m_f.group(1))
+                if 1 <= v <= expected_max_frame:
+                    f_idx = v
+                    break
+        if f_idx is None or f_idx in found:
+            continue
+
+        # 2) スコアセル ("3-5", "1 - 1" 等) を検出
+        hs, as_, res_from_score = None, None, None
+        for c in cells:
+            m_sc = re.fullmatch(r"([0-9])\s*[-－ー]\s*([0-9])", c.strip())
+            if m_sc:
+                hs, as_ = int(m_sc.group(1)), int(m_sc.group(2))
+                res_from_score = "1" if hs > as_ else ("0" if hs == as_ else "2")
+                break
+
+        # 3) 末尾のくじ結果セル ("1" / "0" / "2") を検出
+        res_cell = None
+        last_c = cells[-1].strip()
+        if last_c in ("1", "0", "2"):
+            res_cell = last_c
+
+        if hs is not None and as_ is not None:
+            # スコアとくじ結果セルが両方ある場合、整合性を確認（PK戦等の特殊時のみくじ結果優先）
+            final_res = res_cell if res_cell in ("1", "0", "2") else res_from_score
+            found[str(f_idx)] = {"hs": hs, "as": as_, "res": final_res}
+        elif res_cell is not None and any(c.strip() in ("-", "－", "ー") for c in cells):
+            # 楽天toto結果ページ（スコア"－"・くじ結果"1/0/2"のみ）のフォールバック
+            found[str(f_idx)] = {"hs": "-", "as": "-", "res": res_cell}
+    return found
+
+
+def parse_official_result_page(html, rid, expected_len=13):
+    """
+    toto公式くじ結果ページ（PGSPIN01101 / PGSPIN01401）から該当開催回・該当くじ種（toto / mini toto-A組）の
+    結果テーブルだけをセクション見出し単位で厳密抽出する。
+    """
+    if not html:
+        return {}
+    soup = BeautifulSoup(html, "html.parser")
+    full_txt = unicodedata.normalize("NFKC", soup.get_text(" ", strip=True))
+    # ページ全体に対象回号が存在しない場合は別回ページとみなして破棄
+    if not re.search(r"第\s*{}\s*回".format(re.escape(str(rid))), full_txt):
+        return {}
+
+    target_lot = "miniA" if expected_len == 5 else "toto"
+    cur_rid, cur_lot = "", ""
+    lot_re = re.compile(r"第\s*(\d{4})\s*回\s*(mini\s*toto[\s\-ー]*A組|mini\s*toto[\s\-ー]*B組|toto\s*GOAL3|BIG|toto)")
+    best_by_lot = {"toto": {}, "miniA": {}, "big": {}}
+
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "caption", "p", "div", "th", "td", "table"]):
+        if el.name != "table":
+            if el.find("table") is not None:
+                continue
+            txt = unicodedata.normalize("NFKC", el.get_text(" ", strip=True))
+            if not txt or len(txt) > 120:
+                continue
+            m = lot_re.search(txt)
+            if m:
+                cur_rid = m.group(1)
+                raw = re.sub(r"\s+", "", m.group(2)).lower()
+                if "goal3" in raw:
+                    cur_lot = "goal3"
+                elif "a組" in raw:
+                    cur_lot = "miniA"
+                elif "b組" in raw:
+                    cur_lot = "miniB"
+                elif "big" in raw:
+                    cur_lot = "big"
+                else:
+                    cur_lot = "toto"
+        else:
+            if cur_rid != str(rid) or cur_lot not in ("toto", "miniA", "big"):
+                continue
+            parsed = parse_result_table_by_cells(el, expected_max_frame=expected_len)
+            if len(parsed) > len(best_by_lot[cur_lot]):
+                best_by_lot[cur_lot] = parsed
+
+    if len(best_by_lot[target_lot]) >= expected_len:
+        return best_by_lot[target_lot]
+    if expected_len == 13 and len(best_by_lot["big"]) >= 13:
+        return best_by_lot["big"]
+
+    # セクション見出しが無い単一結果ページ（BIG詳細・楽天結果等）向けフォールバック
+    if verify_page_round_id(soup, str(rid)):
+        best_any = {}
+        for tbl in soup.find_all("table"):
+            parsed = parse_result_table_by_cells(tbl, expected_max_frame=expected_len)
+            if len(parsed) > len(best_any):
+                best_any = parsed
+        if len(best_any) >= expected_len:
+            return best_any
+
+    return best_by_lot[target_lot] or best_by_lot["toto"] or best_by_lot["miniA"]
+
+
 def fetch_actual_results_for_round(rid, official_games, stats, now_jst, prev_actuals=None):
     actuals = dict(prev_actuals) if isinstance(prev_actuals, dict) else {}
-    for k, v in VERIFIED_ROUND_RESULTS.get(rid, {}).items():
-        actuals.setdefault(k, dict(v))
+    for k, v in VERIFIED_ROUND_RESULTS.get(str(rid), {}).items():
+        # 既存のスコア欠損("-")があれば検証済みスコアで上書き補完
+        if k not in actuals or actuals[k].get("hs") == "-":
+            actuals[k] = dict(v)
 
-    finished, dates_needed = {}, []
-    for g in official_games:
-        try:
-            kh, km = [int(x) for x in (g[6] if len(g) > 6 and g[6] else "14:00").split(":")]
-        except Exception:
-            kh, km = 14, 0
-        if now_jst >= datetime.datetime(g[1].year, g[1].month, g[1].day, kh, km, tzinfo=datetime.timezone(datetime.timedelta(hours=9))) + datetime.timedelta(minutes=105):
-            finished[g[0]] = (g[4], g[5])
-            dates_needed.append(g[1])
-    if not finished or all(str(f) in actuals for f in finished):
+    if not official_games:
+        return actuals
+    expected_len = len(official_games)
+    all_frames = {str(g[0]) for g in official_games}
+
+    # 全枠のスコアが確定済みなら通信不要
+    if all(f in actuals and actuals[f].get("hs") != "-" for f in all_frames):
         return actuals
 
-    min_d, max_d, yr = min(dates_needed).strftime("%Y-%m-%d"), max(dates_needed).strftime("%Y-%m-%d"), min(dates_needed).year
-    urls = [
-        ("toto", "https://store.toto-dream.com/dcs/subos/screen/pi04/spin011/PGSPIN01101LnkHoldCntLotResultLsttoto.form?holdCntId={}".format(rid)),
-        ("toto", "https://sp.toto-dream.com/dcs/subos/screen/si04/ssin007/PGSSIN00701FwdLotDetailRslttoto.form?holdCntId={}&commodityId=01&meetingFiscalYear={}".format(rid, yr)),
-        ("toto", "https://sp.toto-dream.com/dcs/subos/screen/si04/ssin007/PGSSIN00701FwdLotDetailRslttoto.form?holdCntId={}&commodityId=06&meetingFiscalYear={}".format(rid, yr)),
-        ("jl", "https://www.jleague.jp/j1/match/search-list/?startdate={}&enddate={}&period=custom".format(min_d, max_d)),
-        ("jl", "https://www.jleague.jp/j2/match/search-list/?startdate={}&enddate={}&period=custom".format(min_d, max_d)),
-        ("jl", "https://www.jleague.jp/j3/match/search-list/?startdate={}&enddate={}&period=custom".format(min_d, max_d)),
+    # 試合開始日（最古の試合日）が本日以前であれば結果ページを必ず確認する
+    min_match_date = min(g[1] for g in official_games)
+    if now_jst.date() < min_match_date:
+        return actuals
+
+    dates_needed = [g[1] for g in official_games if g[1] <= now_jst.date()]
+    min_d = min(dates_needed).strftime("%Y-%m-%d")
+    max_d = max(dates_needed).strftime("%Y-%m-%d")
+    yr = min(dates_needed).year
+
+    # 1) toto公式・BIG公式・楽天totoの結果ページを枠番号＋スコアセルで厳密パース（海外戦・略称完全対応）
+    official_result_urls = [
+        "https://store.toto-dream.com/dcs/subos/screen/pi04/spin011/PGSPIN01101LnkHoldCntLotResultLsttoto.form?holdCntId={}".format(rid),
+        "https://sp.toto-dream.com/dcs/subos/screen/si04/ssin007/PGSSIN00701FwdLotDetailRslttoto.form?holdCntId={}&commodityId={}&meetingFiscalYear={}".format(rid, "06" if expected_len == 5 else "01", yr),
+        "https://store.toto-dream.com/dcs/subos/screen/pi05/spin014/PGSPIN01401LnkHoldCntLotResultLstBIG.form?holdCntId={}".format(rid),
+        "https://toto.rakuten.co.jp/toto/result/{}/".format(rid),
     ]
-    for kind, u in urls:
-        if all(str(f) in actuals for f in finished):
+    for u in official_result_urls:
+        if all(f in actuals and actuals[f].get("hs") != "-" for f in all_frames):
             break
         html = fetch_url(u, 12)
         if not html:
             continue
-        soup = BeautifulSoup(html, "html.parser")
-        if kind == "toto" and not verify_page_round_id(soup, rid):
-            continue
-        for tr in soup.find_all("tr"):
-            txt = unicodedata.normalize("NFKC", tr.get_text(" ", strip=True))
-            if not (6 <= len(txt) <= 240):
+        parsed = parse_official_result_page(html, rid, expected_len=expected_len)
+        for fk, fv in parsed.items():
+            if fk in all_frames:
+                if fk not in actuals or (actuals[fk].get("hs") == "-" and fv.get("hs") != "-"):
+                    actuals[fk] = fv
+
+    if all(f in actuals and actuals[f].get("hs") != "-" for f in all_frames):
+        return actuals
+
+    # 2) Jリーグ公式日程ページからの速報補完（Jリーグ戦のみ）
+    finished = {g[0]: (g[4], g[5]) for g in official_games if str(g[0]) not in actuals or actuals[str(g[0])].get("hs") == "-"}
+    if any(hn in stats or an in stats for hn, an in finished.values()):
+        for div in ["j1", "j2", "j3"]:
+            if not finished:
+                break
+            html = fetch_url("https://www.jleague.jp/{}/match/search-list/?startdate={}&enddate={}&period=custom".format(div, min_d, max_d), 12)
+            if not html:
                 continue
-            teams = extract_two_teams_from_tr(tr, stats)
-            if len(teams) != 2:
-                continue
-            thk, tak = canonical_team_key(teams[0]), canonical_team_key(teams[1])
-            for f_idx, (hn, an) in finished.items():
-                if str(f_idx) not in actuals and thk == canonical_team_key(hn) and tak == canonical_team_key(an):
-                    sc = extract_score_from_row_text(txt)
-                    if sc:
-                        actuals[str(f_idx)] = sc
+            soup = BeautifulSoup(html, "html.parser")
+            for tr in soup.find_all("tr"):
+                txt = unicodedata.normalize("NFKC", tr.get_text(" ", strip=True))
+                if not (6 <= len(txt) <= 240):
+                    continue
+                teams = extract_two_teams_from_tr(tr, stats)
+                if len(teams) != 2:
+                    continue
+                thk, tak = canonical_team_key(teams[0]), canonical_team_key(teams[1])
+                for f_idx, (hn, an) in list(finished.items()):
+                    if thk == canonical_team_key(hn) and tak == canonical_team_key(an):
+                        sc = extract_score_from_row_text(txt)
+                        if sc:
+                            actuals[str(f_idx)] = sc
+                            del finished[f_idx]
     return actuals
 
 
@@ -916,7 +1077,7 @@ def main():
     out_data = {
         "current_round": cur_rk,
         "last_updated": now_jst.strftime("%Y-%m-%d %H:%M JST"),
-        "model_params": {"home_adv": DEFAULT_HOME_ADV, "version": "v6_4_table_fixed"},
+        "model_params": {"home_adv": DEFAULT_HOME_ADV, "version": "v6_5_results_fixed"},
         "club_stats": st,
         "rounds": rounds
     }
