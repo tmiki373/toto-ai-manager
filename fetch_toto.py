@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 DATA_FILE = "data.json"
 HTML_FILE = "index.html"
-DEFAULT_HOME_ADV = 1.11  # v7.0 カード取得刷新（img-alt/rowspan/table内見出し完全対応）＋リアルタイム速報エンジン
+DEFAULT_HOME_ADV = 1.11  # v7.2 速報パーサー修正（J1/J2/J3誤読・アディショナルタイム45+3分誤読・販売終了誤認を解消）
 
 STADIUM_COORDS = {
     "札幌": (43.015, 141.410), "八戸": (40.535, 141.464), "仙台": (38.319, 140.881),
@@ -72,6 +72,12 @@ TEAM_EN_TOKENS = {
     "広島": ["sanfrecce", "hiroshima"], "福岡": ["avispa", "fukuoka"], "札幌": ["consadole", "sapporo"],
     "鳥栖": ["sagan", "tosu"], "磐田": ["jubilo", "iwata"], "千葉": ["jef", "chiba"],
     "水戸": ["mito", "hollyhock"], "長崎": ["v-varen", "nagasaki"], "仙台": ["vegalta", "sendai"],
+    "いわき": ["iwaki"], "徳島": ["tokushima", "vortis"], "山形": ["montedio", "yamagata"],
+    "八戸": ["vanraure", "hachinohe"], "大宮": ["omiya", "ardija"], "今治": ["imabari"],
+    "甲府": ["ventforet", "kofu"], "富山": ["kataller", "toyama"], "藤枝": ["fujieda"],
+    "大分": ["oita", "trinita"], "宮崎": ["tegevajaro", "miyazaki"], "秋田": ["blaublitz", "akita"],
+    "栃木C": ["tochigi city"], "栃木SC": ["tochigi sc"], "山口": ["renofa", "yamaguchi"],
+    "愛媛": ["ehime"], "熊本": ["roasso", "kumamoto"], "鹿児島": ["kagoshima"], "琉球": ["ryukyu"],
     # プレミアリーグ
     "アーセナル": ["arsenal"], "リヴァプール": ["liverpool"], "リバプール": ["liverpool"],
     "マンチェスターC": ["manchester city", "man city"], "マンC": ["manchester city", "man city"],
@@ -976,9 +982,13 @@ def fetch_jleague_live_schedule_and_lineups(official_games, stats, now_jst):
     return info_map
 
 
-def extract_live_or_final_score_from_text(row_txt):
+def extract_live_or_final_score_from_text(row_txt, hn="", an=""):
     """
-    Jリーグ速報・結果行から試合中スコア(live/ht)および確定スコア(final/cancelled)をステータス付きで抽出する。
+    Jリーグ公式(/game/, search-list)・スポーツナビ速報行から試合中(live/ht)および確定(final/cancelled)スコアを抽出する。
+    対応フォーマット:
+      1) Jリーグ公式: "清水エスパルス 清水 3 後半 45+3分 2 ヴィッセル神戸 神戸"
+      2) スポーツナビ: "J1 試合終了 清水 3 神戸 2" / "後半49分 G大阪 1 東京V 0"
+      3) ハイフン区切り: "C大阪 1-2 町田 試合終了"
     """
     norm_txt = unicodedata.normalize("NFKC", row_txt or "")
     if any(kw in norm_txt for kw in ("試合中止", "開催中止", "不成立")):
@@ -986,29 +996,32 @@ def extract_live_or_final_score_from_text(row_txt):
 
     status = None
     clock = ""
-    if any(kw in norm_txt for kw in ("試合終了", "終了")):
+    # 「販売終了」「受付終了」「配信終了」等の誤認を防止
+    if "試合終了" in norm_txt or re.search(r"(?<![販売受付配信申込公開])終了", norm_txt):
         status, clock = "final", "試合終了"
     elif "ハーフタイム" in norm_txt or re.search(r"\bHT\b", norm_txt):
         status, clock = "ht", "HT"
     else:
-        m_half = re.search(r"(前半|後半|延長前|延長後)\s*(\d{1,2}\+?分?)?", norm_txt)
+        m_half = re.search(r"(前半|後半|延長前|延長後)\s*(\d{1,2}(?:\+\d{1,2}|\+)?\s*分?)?", norm_txt)
         if m_half:
             status = "live"
-            clock = (m_half.group(1) + (m_half.group(2) or "")).strip()
+            clock = re.sub(r"\s+", "", m_half.group(1) + (m_half.group(2) or ""))
         elif any(kw in norm_txt for kw in ("LIVE", "試合中", "速報")):
             status, clock = "live", "試合中"
 
     if not status:
         return None
 
-    # 括弧内の前半スコア表記や日付・時刻・投票率を除去してから合計スコアを抽出
+    # 括弧内の前半/PKスコア・日付・時刻・節・リーグ名(J1/J2/J3)・投票率を除去
     cleaned = re.sub(r"[\(（](?:前半|後半|PK)[^\)）]{0,16}[\)）]", " ", norm_txt)
-    cleaned = re.sub(r"\d{4}[年/-]\d{1,2}[月/-]\d{1,2}日?|\d{1,2}[月/]\d{1,2}日?|\b(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])\b|\b[012]?\d:[0-5]\d(?:\s*KO)?\b|\d+(?:\.\d+)?\s*[%％]", " ", cleaned)
+    cleaned = re.sub(r"\b[Jj][1-3]\b|\bU-?\d{2}\b|\d{4}[年/-]\d{1,2}[月/-]\d{1,2}日?|\d{1,2}[月/]\d{1,2}日?|第\s*\d{1,2}\s*節|\b(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])\b|\b[012]?\d:[0-5]\d(?:\s*KO)?\b|\d+(?:\.\d+)?\s*[%％]", " ", cleaned)
     cleaned = re.sub(r"^(?:第\s*)?0?(?:[1-9]|1[0-3])(?:\s*枠)?\b", " ", cleaned.strip())
 
+    # パターンA: Jリーグ公式 ("3 後半 45+3分 2" / "1 試合終了 2") またはハイフン ("1 - 2")
+    clock_pat = r"(?:試合終了|終了|ハーフタイム|HT|(?:前半|後半|延長前|延長後)(?:\s*\d{1,2}(?:\+\d{1,2}|\+)?\s*分?)?|LIVE)"
     for pat in [
-        r"(?<![\d.])([0-9]|1[0-5])\s*(?:試合終了|終了|ハーフタイム|HT|前半\d{0,2}分?|後半\d{0,2}分?|LIVE)\s*([0-9]|1[0-5])(?![\d.])",
-        r"(?<![\d.])([0-9]|1[0-5])\s*[-－ー〜~対]\s*([0-9]|1[0-5])(?![\d.])",
+        r"(?<![A-Za-z\d.])([0-9]|1[0-5])\s*" + clock_pat + r"\s*([0-9]|1[0-5])(?![A-Za-z\d.])",
+        r"(?<![A-Za-z\d.])([0-9]|1[0-5])\s*[-－ー〜~対]\s*([0-9]|1[0-5])(?![A-Za-z\d.])",
     ]:
         m = re.search(pat, cleaned)
         if m:
@@ -1018,6 +1031,26 @@ def extract_live_or_final_score_from_text(row_txt):
                 "res": "1" if hs > as_ else ("0" if hs == as_ else "2"),
                 "status": status, "clock": clock
             }
+
+    # パターンB: スポーツナビ形式 ("試合終了 清水 3 神戸 2" / "後半49分 G大阪 1 東京V 0")
+    no_clock = re.sub(clock_pat, " ", cleaned)
+    if hn and an:
+        m_sp = re.search(r"(?<![A-Za-z\d.])([0-9]|1[0-5])(?![A-Za-z\d.])\s+\S+\s+(?<![A-Za-z\d.])([0-9]|1[0-5])(?![A-Za-z\d.])", no_clock)
+        if m_sp:
+            hs, as_ = int(m_sp.group(1)), int(m_sp.group(2))
+            return {
+                "hs": hs, "as": as_,
+                "res": "1" if hs > as_ else ("0" if hs == as_ else "2"),
+                "status": status, "clock": clock
+            }
+    nums = [int(x) for x in re.findall(r"(?<![A-Za-z\d.])([0-9]|1[0-5])(?![A-Za-z\d.])", no_clock)]
+    if len(nums) == 2:
+        hs, as_ = nums[0], nums[1]
+        return {
+            "hs": hs, "as": as_,
+            "res": "1" if hs > as_ else ("0" if hs == as_ else "2"),
+            "status": status, "clock": clock
+        }
     return None
 
 
@@ -1063,7 +1096,7 @@ def fetch_espn_live_scores(official_games, is_overseas, now_jst, actuals):
     if not date_strs:
         return
     date_param = "{}-{}".format(date_strs[0], date_strs[-1]) if len(date_strs) > 1 else date_strs[0]
-    leagues = ESPN_OVERSEAS_LEAGUES if is_overseas else ["jpn.1"]
+    leagues = ESPN_OVERSEAS_LEAGUES if is_overseas else ["jpn.1", "jpn.2"]
 
     for lg in leagues:
         if not pending:
@@ -1299,7 +1332,7 @@ def fetch_actual_results_for_round(rid, official_games, stats, now_jst, prev_act
         if all(is_result_entry_final(actuals.get(f), date_map.get(f, ""), now_jst.date()) for f in all_frames):
             return actuals
 
-        # 2) Jリーグ公式日程ページからのリアルタイム速報＆確定結果（tr/li/div/section全対応）
+        # 2) Jリーグ公式(/game/・search-list) ＋ スポーツナビ速報からのリアルタイム速報＆確定結果
         is_ov = is_overseas_round_games(official_games, stats)
         pending_jl = {
             g[0]: (g[4], g[5])
@@ -1307,18 +1340,25 @@ def fetch_actual_results_for_round(rid, official_games, stats, now_jst, prev_act
             if g[1] <= now_jst.date() and not is_result_entry_final(actuals.get(str(g[0])), g[2], now_jst.date())
         }
         if pending_jl and not is_ov:
+            jl_live_urls = []
+            for div in ["j1", "j2", "j3"]:
+                jl_live_urls.append("https://www.jleague.jp/{}/game/".format(div))
+                jl_live_urls.append("https://soccer.yahoo.co.jp/jleague/category/{}/schedule/".format(div))
             for div in ["j1", "j2", "j3", "leaguecup"]:
+                jl_live_urls.append("https://www.jleague.jp/{}/match/search-list/?startdate={}&enddate={}&period=custom".format(div, min_d, max_d))
+
+            for jl_u in jl_live_urls:
                 if not pending_jl:
                     break
-                html = fetch_url("https://www.jleague.jp/{}/match/search-list/?startdate={}&enddate={}&period=custom".format(div, min_d, max_d), 12)
+                html = fetch_url(jl_u, 10)
                 if not html:
                     continue
                 soup = BeautifulSoup(html, "html.parser")
-                for blk in soup.find_all(["tr", "li", "div", "section"]):
+                for blk in soup.find_all(["tr", "li", "div", "section", "a"]):
                     if blk.name == "tr" and blk.find("table") is not None:
                         continue
                     txt = unicodedata.normalize("NFKC", blk.get_text(" ", strip=True))
-                    if not (6 <= len(txt) <= 280):
+                    if not (6 <= len(txt) <= 260):
                         continue
                     teams = extract_two_teams_from_tr(blk, stats) if blk.name == "tr" else extract_two_teams_in_order(txt, stats)
                     if len(teams) != 2:
@@ -1326,7 +1366,7 @@ def fetch_actual_results_for_round(rid, official_games, stats, now_jst, prev_act
                     thk, tak = canonical_team_key(teams[0]), canonical_team_key(teams[1])
                     for f_idx, (hn, an) in list(pending_jl.items()):
                         if thk == canonical_team_key(hn) and tak == canonical_team_key(an):
-                            sc = extract_live_or_final_score_from_text(txt)
+                            sc = extract_live_or_final_score_from_text(txt, hn, an)
                             if sc:
                                 actuals[str(f_idx)] = sc
                                 if sc["status"] in ("final", "cancelled"):
@@ -1735,7 +1775,7 @@ def main():
     out_data = {
         "current_round": cur_rk,
         "last_updated": now_jst.strftime("%Y-%m-%d %H:%M JST"),
-        "model_params": {"home_adv": DEFAULT_HOME_ADV, "version": "v7_0_live"},
+        "model_params": {"home_adv": DEFAULT_HOME_ADV, "version": "v7_2_live_verified"},
         "club_stats": st,
         "rounds": rounds
     }
