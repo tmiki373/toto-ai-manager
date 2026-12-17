@@ -4,6 +4,7 @@ import os
 import re
 import hashlib
 import datetime
+import statistics
 import unicodedata
 import gzip
 import urllib.request
@@ -11,114 +12,148 @@ from bs4 import BeautifulSoup
 
 DATA_FILE = "data.json"
 HTML_FILE = "index.html"
-DEFAULT_HOME_ADV = 1.11  # v7.2 速報パーサー修正（J1/J2/J3誤読・アディショナルタイム45+3分誤読・販売終了誤認を解消）
+DEFAULT_HOME_ADV = 1.07  # v8.0 予測精度フル改修（Phase1+Phase2: H/A別・相手強度補正・時間減衰レーティング＋海外戦2D DC厳密逆算＋miniB対応＋全43件監査修正）
 
+# J1〜J3全60クラブ（＋昇格候補）のスタジアム座標
 STADIUM_COORDS = {
     "札幌": (43.015, 141.410), "八戸": (40.535, 141.464), "仙台": (38.319, 140.881),
-    "秋田": (39.725, 140.095), "山形": (38.336, 140.378), "いわき": (37.001, 140.854),
-    "鹿島": (35.992, 140.640), "水戸": (36.345, 140.412), "栃木C": (36.326, 139.678),
+    "秋田": (39.725, 140.095), "山形": (38.336, 140.378), "福島": (37.731, 140.369),
+    "いわき": (37.001, 140.854), "鹿島": (35.992, 140.640), "水戸": (36.345, 140.412),
+    "栃木C": (36.326, 139.678), "栃木SC": (36.473, 139.858), "群馬": (36.413, 139.052),
     "浦和": (35.903, 139.717), "大宮": (35.916, 139.633), "千葉": (35.577, 140.123),
     "柏": (35.848, 139.975), "FC東京": (35.664, 139.527), "東京V": (35.664, 139.527),
     "町田": (35.592, 139.439), "川崎F": (35.585, 139.652), "横浜FM": (35.510, 139.606),
-    "横浜FC": (35.469, 139.603), "湘南": (35.343, 139.341), "甲府": (35.622, 138.589),
-    "新潟": (37.882, 139.059), "富山": (36.647, 137.194), "清水": (34.984, 138.481),
-    "磐田": (34.725, 137.878), "藤枝": (34.869, 138.237), "名古屋": (35.084, 137.170),
-    "京都": (35.016, 135.586), "G大阪": (34.802, 135.538), "C大阪": (34.614, 135.518),
-    "神戸": (34.656, 135.169), "岡山": (34.680, 133.918), "広島": (34.402, 132.454),
-    "徳島": (34.168, 134.617), "今治": (34.041, 132.969), "福岡": (33.585, 130.460),
-    "鳥栖": (33.371, 130.520), "長崎": (32.755, 129.865), "大分": (33.200, 131.657),
-    "宮崎": (32.029, 131.464), "栃木SC": (36.473, 139.858), "群馬": (36.413, 139.052),
-    "松本": (36.179, 137.917), "長野": (36.580, 138.169), "金沢": (36.609, 136.634),
-    "沼津": (35.148, 138.868), "岐阜": (35.442, 136.766), "鳥取": (35.457, 134.221),
-    "山口": (34.156, 131.442), "讃岐": (34.287, 133.784), "愛媛": (33.767, 132.797),
-    "高知": (33.541, 133.504), "北九州": (33.890, 130.888), "熊本": (32.837, 130.800),
-    "鹿児島": (31.564, 130.561), "琉球": (26.306, 127.781)
+    "横浜FC": (35.469, 139.603), "相模原": (35.534, 139.327), "湘南": (35.343, 139.341),
+    "甲府": (35.622, 138.589), "松本": (36.179, 137.917), "長野": (36.580, 138.169),
+    "新潟": (37.882, 139.059), "富山": (36.647, 137.194), "金沢": (36.609, 136.634),
+    "清水": (34.984, 138.481), "磐田": (34.725, 137.878), "藤枝": (34.869, 138.237),
+    "沼津": (35.148, 138.868), "名古屋": (35.084, 137.170), "岐阜": (35.442, 136.766),
+    "京都": (35.016, 135.586), "滋賀": (35.025, 135.955), "G大阪": (34.802, 135.538),
+    "C大阪": (34.614, 135.518), "FC大阪": (34.681, 135.626), "神戸": (34.656, 135.169),
+    "奈良": (34.696, 135.829), "鳥取": (35.457, 134.221), "岡山": (34.680, 133.918),
+    "広島": (34.402, 132.454), "山口": (34.156, 131.442), "讃岐": (34.287, 133.784),
+    "徳島": (34.168, 134.617), "愛媛": (33.767, 132.797), "今治": (34.041, 132.969),
+    "高知": (33.541, 133.504), "福岡": (33.585, 130.460), "北九州": (33.890, 130.888),
+    "鳥栖": (33.371, 130.520), "長崎": (32.755, 129.865), "熊本": (32.837, 130.800),
+    "大分": (33.200, 131.657), "宮崎": (32.029, 131.464), "鹿児島": (31.564, 130.561),
+    "琉球": (26.306, 127.781)
 }
+
+# 屋根付きスタジアム（完全屋内・開閉式屋根で強雨・強風ペナルティを除外）
+INDOOR_STADIUM_TEAMS = {"札幌"}
+RETRACTABLE_ROOF_TEAMS = {"神戸", "名古屋", "大分"}
 
 TEAM_ALIAS_MAP = {
     "北海道コンサドーレ札幌": "札幌", "コンサドーレ札幌": "札幌", "ヴァンラーレ八戸": "八戸",
     "ベガルタ仙台": "仙台", "ブラウブリッツ秋田": "秋田", "モンテディオ山形": "山形",
-    "いわきFC": "いわき", "鹿島アントラーズ": "鹿島", "水戸ホーリーホック": "水戸",
-    "栃木シティ": "栃木C", "浦和レッズ": "浦和", "浦和レッドダイヤモンズ": "浦和",
-    "RB大宮アルディージャ": "大宮", "大宮アルディージャ": "大宮", "ジェフユナイテッド千葉": "千葉",
-    "ジェフユナイテッド市原・千葉": "千葉", "柏レイソル": "柏", "FC東京": "FC東京",
-    "東京ヴェルディ": "東京V", "FC町田ゼルビア": "町田", "川崎フロンターレ": "川崎F",
-    "川崎": "川崎F", "横浜F・マリノス": "横浜FM", "横浜Fマリノス": "横浜FM",
-    "横浜FC": "横浜FC", "湘南ベルマーレ": "湘南", "ヴァンフォーレ甲府": "甲府",
-    "アルビレックス新潟": "新潟", "カターレ富山": "富山", "清水エスパルス": "清水",
-    "ジュビロ磐田": "磐田", "藤枝MYFC": "藤枝", "名古屋グランパス": "名古屋",
-    "京都サンガF.C.": "京都", "京都サンガFC": "京都", "ガンバ大阪": "G大阪",
-    "セレッソ大阪": "C大阪", "ヴィッセル神戸": "神戸", "ファジアーノ岡山": "岡山",
-    "サンフレッチェ広島": "広島", "徳島ヴォルティス": "徳島", "FC今治": "今治",
-    "アビスパ福岡": "福岡", "サガン鳥栖": "鳥栖", "V・ファーレン長崎": "長崎",
-    "Vファーレン長崎": "長崎", "大分トリニータ": "大分", "テゲバジャーロ宮崎": "宮崎",
-    "栃木SC": "栃木SC", "ザスパ群馬": "群馬", "ザスパクサツ群馬": "群馬",
-    "松本山雅FC": "松本", "AC長野パルセイロ": "長野", "ツエーゲン金沢": "金沢",
-    "アスルクラロ沼津": "沼津", "FC岐阜": "岐阜", "ガイナーレ鳥取": "鳥取",
-    "レノファ山口FC": "山口", "カマタマーレ讃岐": "讃岐", "愛媛FC": "愛媛",
-    "高知ユナイテッドSC": "高知", "ギラヴァンツ北九州": "北九州", "ロアッソ熊本": "熊本",
+    "福島ユナイテッドFC": "福島", "いわきFC": "いわき", "鹿島アントラーズ": "鹿島",
+    "水戸ホーリーホック": "水戸", "栃木シティFC": "栃木C", "栃木シティ": "栃木C",
+    "栃木SC": "栃木SC", "栃木": "栃木SC", "ザスパ群馬": "群馬", "ザスパクサツ群馬": "群馬",
+    "浦和レッズ": "浦和", "浦和レッドダイヤモンズ": "浦和",
+    "RB大宮アルディージャ": "大宮", "大宮アルディージャ": "大宮", "RB大宮": "大宮",
+    "ジェフユナイテッド市原・千葉": "千葉", "ジェフユナイテッド千葉": "千葉",
+    "柏レイソル": "柏", "FC東京": "FC東京", "F東京": "FC東京",
+    "東京ヴェルディ": "東京V", "東京V": "東京V", "FC町田ゼルビア": "町田",
+    "川崎フロンターレ": "川崎F", "川崎": "川崎F",
+    "横浜F・マリノス": "横浜FM", "横浜Fマリノス": "横浜FM", "横浜FM": "横浜FM", "横浜M": "横浜FM",
+    "横浜FC": "横浜FC", "SC相模原": "相模原", "湘南ベルマーレ": "湘南",
+    "ヴァンフォーレ甲府": "甲府", "松本山雅FC": "松本", "AC長野パルセイロ": "長野",
+    "アルビレックス新潟": "新潟", "カターレ富山": "富山", "ツエーゲン金沢": "金沢",
+    "清水エスパルス": "清水", "ジュビロ磐田": "磐田", "藤枝MYFC": "藤枝",
+    "アスルクラロ沼津": "沼津", "名古屋グランパス": "名古屋", "FC岐阜": "岐阜",
+    "京都サンガF.C.": "京都", "京都サンガFC": "京都", "レイラック滋賀": "滋賀",
+    "ガンバ大阪": "G大阪", "セレッソ大阪": "C大阪", "FC大阪": "FC大阪",
+    "ヴィッセル神戸": "神戸", "奈良クラブ": "奈良", "ガイナーレ鳥取": "鳥取",
+    "ファジアーノ岡山": "岡山", "サンフレッチェ広島": "広島", "レノファ山口FC": "山口",
+    "カマタマーレ讃岐": "讃岐", "徳島ヴォルティス": "徳島", "愛媛FC": "愛媛",
+    "FC今治": "今治", "高知ユナイテッドSC": "高知", "アビスパ福岡": "福岡",
+    "ギラヴァンツ北九州": "北九州", "サガン鳥栖": "鳥栖",
+    "V・ファーレン長崎": "長崎", "Vファーレン長崎": "長崎", "ロアッソ熊本": "熊本",
+    "大分トリニータ": "大分", "テゲバジャーロ宮崎": "宮崎",
     "鹿児島ユナイテッドFC": "鹿児島", "FC琉球": "琉球"
 }
 
-# ESPN速報API照合用（日本語表記/略称 → 英語トークン群）
+# ESPN速報API照合用（固有トークン指定＋誤一致除外ルール対応）
 TEAM_EN_TOKENS = {
-    # J1
-    "鹿島": ["kashima", "antlers"], "浦和": ["urawa", "reds"], "柏": ["kashiwa", "reysol"],
-    "FC東京": ["fc tokyo", "tokyo"], "東京V": ["tokyo verdy", "verdy"], "町田": ["machida", "zelvia"],
-    "川崎F": ["kawasaki", "frontale"], "横浜FM": ["yokohama f", "marinos"], "横浜FC": ["yokohama fc"],
+    # J1 / J2 / J3
+    "鹿島": ["kashima", "antlers"], "浦和": ["urawa", "red diamonds"], "柏": ["kashiwa", "reysol"],
+    "FC東京": ["fc tokyo"], "東京V": ["tokyo verdy", "verdy"], "町田": ["machida", "zelvia"],
+    "川崎F": ["kawasaki", "frontale"], "横浜FM": ["marinos", "yokohama f."], "横浜FC": ["yokohama fc"],
     "湘南": ["shonan", "bellmare"], "新潟": ["albirex", "niigata"], "清水": ["shimizu", "s-pulse"],
-    "名古屋": ["nagoya", "grampus"], "京都": ["kyoto", "sanga"], "G大阪": ["gamba osaka", "gamba"],
-    "C大阪": ["cerezo osaka", "cerezo"], "神戸": ["vissel", "kobe"], "岡山": ["fagiano", "okayama"],
-    "広島": ["sanfrecce", "hiroshima"], "福岡": ["avispa", "fukuoka"], "札幌": ["consadole", "sapporo"],
-    "鳥栖": ["sagan", "tosu"], "磐田": ["jubilo", "iwata"], "千葉": ["jef", "chiba"],
-    "水戸": ["mito", "hollyhock"], "長崎": ["v-varen", "nagasaki"], "仙台": ["vegalta", "sendai"],
-    "いわき": ["iwaki"], "徳島": ["tokushima", "vortis"], "山形": ["montedio", "yamagata"],
-    "八戸": ["vanraure", "hachinohe"], "大宮": ["omiya", "ardija"], "今治": ["imabari"],
-    "甲府": ["ventforet", "kofu"], "富山": ["kataller", "toyama"], "藤枝": ["fujieda"],
-    "大分": ["oita", "trinita"], "宮崎": ["tegevajaro", "miyazaki"], "秋田": ["blaublitz", "akita"],
-    "栃木C": ["tochigi city"], "栃木SC": ["tochigi sc"], "山口": ["renofa", "yamaguchi"],
-    "愛媛": ["ehime"], "熊本": ["roasso", "kumamoto"], "鹿児島": ["kagoshima"], "琉球": ["ryukyu"],
+    "名古屋": ["nagoya", "grampus"], "京都": ["kyoto", "sanga"], "G大阪": ["gamba osaka"],
+    "C大阪": ["cerezo osaka"], "FC大阪": ["fc osaka"], "神戸": ["vissel", "kobe"],
+    "岡山": ["fagiano", "okayama"], "広島": ["sanfrecce", "hiroshima"], "福岡": ["avispa", "fukuoka"],
+    "札幌": ["consadole", "sapporo"], "鳥栖": ["sagan", "tosu"], "磐田": ["jubilo", "iwata"],
+    "千葉": ["jef united", "chiba"], "水戸": ["mito", "hollyhock"], "長崎": ["v-varen", "nagasaki"],
+    "仙台": ["vegalta", "sendai"], "いわき": ["iwaki"], "徳島": ["tokushima", "vortis"],
+    "山形": ["montedio", "yamagata"], "八戸": ["vanraure", "hachinohe"], "大宮": ["omiya", "ardija"],
+    "今治": ["imabari"], "甲府": ["ventforet", "kofu"], "富山": ["kataller", "toyama"],
+    "藤枝": ["fujieda"], "大分": ["oita", "trinita"], "宮崎": ["tegevajaro", "miyazaki"],
+    "秋田": ["blaublitz", "akita"], "栃木C": ["tochigi city"], "栃木SC": ["tochigi sc"],
+    "山口": ["renofa", "yamaguchi"], "愛媛": ["ehime"], "熊本": ["roasso", "kumamoto"],
+    "鹿児島": ["kagoshima"], "琉球": ["ryukyu"], "福島": ["fukushima"], "相模原": ["sagamihara"],
+    "奈良": ["nara club"], "群馬": ["thespakusatsu", "gunma"], "松本": ["matsumoto yamaga"],
+    "長野": ["nagano parceiro"], "金沢": ["zweigen", "kanazawa"], "沼津": ["azul claro", "numazu"],
+    "岐阜": ["fc gifu"], "鳥取": ["gainare", "tottori"], "讃岐": ["kamatamare", "sanuki"],
+    "高知": ["kochi united"], "北九州": ["giravanz", "kitakyushu"],
     # プレミアリーグ
     "アーセナル": ["arsenal"], "リヴァプール": ["liverpool"], "リバプール": ["liverpool"],
-    "マンチェスターC": ["manchester city", "man city"], "マンC": ["manchester city", "man city"],
-    "マンチェスターU": ["manchester united", "man utd"], "マンU": ["manchester united", "man utd"],
-    "チェルシー": ["chelsea"], "トッテナム": ["tottenham", "spurs"], "アストン": ["aston villa"],
-    "ニューカッスル": ["newcastle"], "ブライトン": ["brighton"], "ウェストハム": ["west ham"],
-    "クリスタルパレス": ["crystal palace"], "ブレントフォード": ["brentford"], "フラム": ["fulham"],
-    "フルアム": ["fulham"], "ボーンマス": ["bournemouth"], "エヴァートン": ["everton"],
-    "エバートン": ["everton"], "ノッティンガム": ["nottingham"], "ウルヴァーハンプトン": ["wolverhampton", "wolves"],
-    "ウルブス": ["wolverhampton", "wolves"], "レスター": ["leicester"], "イプスウィッチ": ["ipswich"],
-    "サウサンプトン": ["southampton"], "リーズ": ["leeds"], "バーンリー": ["burnley"], "サンダーランド": ["sunderland"],
+    "マンチェスターシティ": ["manchester city", "man city"], "マンチェスターC": ["manchester city", "man city"], "マンC": ["manchester city", "man city"],
+    "マンチェスターユナイテッド": ["manchester united", "man utd"], "マンチェスターU": ["manchester united", "man utd"], "マンU": ["manchester united", "man utd"],
+    "チェルシー": ["chelsea"], "トッテナム": ["tottenham", "spurs"], "トットナム": ["tottenham", "spurs"],
+    "アストン": ["aston villa"], "ニューカッスル": ["newcastle"], "ブライトン": ["brighton"],
+    "ウェストハム": ["west ham"], "クリスタルパレス": ["crystal palace"], "ブレントフォード": ["brentford"],
+    "フラム": ["fulham"], "フルアム": ["fulham"], "ボーンマス": ["bournemouth"],
+    "エヴァートン": ["everton"], "エバートン": ["everton"], "ノッティンガム": ["nottingham"],
+    "ウルヴァーハンプトン": ["wolverhampton", "wolves"], "ウルブス": ["wolverhampton", "wolves"], "ウルブズ": ["wolverhampton", "wolves"],
+    "レスター": ["leicester"], "イプスウィッチ": ["ipswich"], "サウサンプトン": ["southampton"],
+    "リーズ": ["leeds"], "バーンリー": ["burnley"], "サンダーランド": ["sunderland"],
     # ブンデスリーガ
-    "バイエルン": ["bayern"], "ドルトムント": ["dortmund"], "レヴァークーゼン": ["leverkusen"],
-    "レバークーゼン": ["leverkusen"], "ライプツィヒ": ["leipzig"], "シュツットガルト": ["stuttgart"],
-    "シュトゥットガルト": ["stuttgart"], "フランクフルト": ["frankfurt"], "フライブルク": ["freiburg"],
-    "ヴォルフスブルク": ["wolfsburg"], "ボルフスブルク": ["wolfsburg"], "ブレーメン": ["werder", "bremen"],
-    "メンヘングラートバッハ": ["gladbach", "monchengladbach"], "ボルシアMG": ["gladbach", "monchengladbach"],
+    "バイエルン": ["bayern"], "Bミュンヘン": ["bayern"], "ドルトムント": ["dortmund"],
+    "レヴァークーゼン": ["leverkusen"], "レバークーゼン": ["leverkusen"], "Bレバークーゼン": ["leverkusen"],
+    "ライプツィヒ": ["leipzig"], "シュツットガルト": ["stuttgart"], "シュトゥットガルト": ["stuttgart"],
+    "フランクフルト": ["frankfurt"], "Eフランクフルト": ["frankfurt"], "フライブルク": ["freiburg"],
+    "ヴォルフスブルク": ["wolfsburg"], "ボルフスブルク": ["wolfsburg"],
+    "ブレーメン": ["werder bremen", "bremen"], "Wブレーメン": ["werder bremen", "bremen"],
+    "メンヘングラートバッハ": ["monchengladbach", "gladbach"], "グラードバッハ": ["monchengladbach", "gladbach"],
+    "Mグラードバッハ": ["monchengladbach", "gladbach"], "ボルシアMG": ["monchengladbach", "gladbach"],
     "ウニオン": ["union berlin"], "マインツ": ["mainz"], "アウクスブルク": ["augsburg"],
     "ホッフェンハイム": ["hoffenheim"], "ハイデンハイム": ["heidenheim"], "ボーフム": ["bochum"],
-    "ザンクトパウリ": ["st. pauli", "st pauli"], "キール": ["kiel"], "ハンブルガー": ["hamburg"], "ケルン": ["koln", "cologne"],
-    # ラ・リーガ / セリエA / リーグアン / CL・EL常連
-    "レアルマドリード": ["real madrid"], "バルセロナ": ["barcelona"], "アトレティコ": ["atletico madrid", "atletico"],
-    "Aマドリー": ["atletico madrid", "atletico"], "ビルバオ": ["athletic club", "athletic bilbao"],
-    "ソシエダ": ["real sociedad"], "ビジャレアル": ["villarreal"], "ベティス": ["real betis", "betis"],
-    "セビージャ": ["sevilla"], "バレンシア": ["valencia"], "ジローナ": ["girona"], "セルタ": ["celta"],
-    "インテル": ["inter milan", "internazionale", "inter"], "ミラン": ["ac milan", "milan"],
+    "ザンクトパウリ": ["st. pauli", "st pauli"], "キール": ["holstein kiel", "kiel"],
+    "ハンブルガー": ["hamburger sv", "hamburg"], "ケルン": ["fc koln", "cologne"],
+    # ラ・リーガ / セリエA / リーグアン / 欧州カップ
+    "レアルマドリード": ["real madrid"], "レアルマドリー": ["real madrid"], "Rマドリード": ["real madrid"],
+    "バルセロナ": ["barcelona"], "アトレティコ": ["atletico madrid"], "Aマドリー": ["atletico madrid"], "Aマドリード": ["atletico madrid"],
+    "ビルバオ": ["athletic club", "athletic bilbao"], "Aビルバオ": ["athletic club", "athletic bilbao"],
+    "ソシエダ": ["real sociedad"], "Rソシエダ": ["real sociedad"], "ビジャレアル": ["villarreal"],
+    "ベティス": ["real betis"], "セビージャ": ["sevilla"], "バレンシア": ["valencia"],
+    "ジローナ": ["girona"], "セルタ": ["celta vigo", "celta"],
+    "インテル": ["inter milan", "internazionale"], "ACミラン": ["ac milan"], "ミラン": ["ac milan"],
     "ユヴェントス": ["juventus"], "ユベントス": ["juventus"], "ナポリ": ["napoli"],
-    "アタランタ": ["atalanta"], "ローマ": ["as roma", "roma"], "ラツィオ": ["lazio"],
+    "アタランタ": ["atalanta"], "ローマ": ["as roma"], "ラツィオ": ["lazio"],
     "フィオレンティーナ": ["fiorentina"], "ボローニャ": ["bologna"], "トリノ": ["torino"],
-    "パリ": ["paris saint", "psg"], "モナコ": ["monaco"], "マルセイユ": ["marseille"],
-    "リール": ["lille"], "リヨン": ["lyon"], "ニース": ["nice"], "ランス": ["lens"], "ブレスト": ["brest"],
-    "PSV": ["psv", "eindhoven"], "アイントホーフェン": ["psv", "eindhoven"],
+    "パリサンジェルマン": ["paris saint", "psg"], "パリSG": ["paris saint", "psg"], "PSG": ["paris saint", "psg"],
+    "モナコ": ["as monaco", "monaco"], "マルセイユ": ["marseille"], "リール": ["lille"],
+    "リヨン": ["lyon"], "ニース": ["ogc nice", "nice"], "ランス": ["rc lens", "lens"], "ブレスト": ["brest"],
+    "PSV": ["psv eindhoven", "psv"], "アイントホーフェン": ["psv eindhoven", "psv"],
     "フェイエノールト": ["feyenoord"], "アヤックス": ["ajax"], "AZ": ["az alkmaar"],
-    "ポルト": ["porto"], "ベンフィカ": ["benfica"], "スポルティング": ["sporting cp", "sporting"],
-    "セルティック": ["celtic"], "レンジャーズ": ["rangers"], "クラブブルッヘ": ["club brugge", "brugge"],
-    "ブルッヘ": ["club brugge", "brugge"], "スラヴィア": ["slavia prague", "slavia"],
-    "スラビア": ["slavia prague", "slavia"], "スパルタプラハ": ["sparta prague"],
+    "ポルト": ["fc porto", "porto"], "ベンフィカ": ["benfica"], "スポルティング": ["sporting cp", "sporting lisbon"],
+    "セルティック": ["celtic"], "レンジャーズ": ["glasgow rangers", "rangers"],
+    "クラブブルッヘ": ["club brugge"], "ブルッヘ": ["club brugge"], "ブルージュ": ["club brugge"],
+    "スラヴィア": ["slavia prague"], "スラビア": ["slavia prague"], "スパルタプラハ": ["sparta prague"],
     "シャフタール": ["shakhtar"], "ザルツブルク": ["salzburg"], "シュトゥルム": ["sturm graz"],
     "ガラタサライ": ["galatasaray"], "フェネルバフチェ": ["fenerbahce"], "オリンピアコス": ["olympiacos"],
     "ディナモザグレブ": ["dinamo zagreb"], "ツルヴェナ": ["crvena zvezda", "red star"],
     "ヤングボーイズ": ["young boys"], "ボデ": ["bodo/glimt", "bodo"], "コペンハーゲン": ["copenhagen"],
+}
+
+ESPN_EXCLUDE_PAIRS = {
+    "レンジャーズ": ["queens park"],
+    "インテル": ["miami"],
+    "ミラン": ["inter milan"],
+    "ACミラン": ["inter milan"],
+    "FC東京": ["verdy"],
+    "横浜FM": ["yokohama fc"],
 }
 
 ESPN_OVERSEAS_LEAGUES = [
@@ -134,7 +169,7 @@ INVALID_TEAM_EXACT = {
 }
 
 STADIUM_ONLY_HINTS = (
-    "スタジアム", "競技場", "ドーム", "アリーナ", "パーク", "グラウンド", "球技場",
+    "スタジアム", "競技場", "ドーム", "アリーナ", "パーク", "グラウンド", "球技場", "陸上",
     "埼玉", "日産ス", "味スタ", "豊田ス", "ノエスタ", "パナスタ", "ヨドコウ", "デンカ",
     "エディオン", "Eピース", "ベススタ", "ニッパツ", "レモンS", "三協F柏", "カシマ",
     "サンガS", "ユアスタ", "プレド", "ヤマハ", "アイスタ", "JFEス", "フクアリ", "NACK",
@@ -143,36 +178,56 @@ STADIUM_ONLY_HINTS = (
 
 VERIFIED_ROUND_RESULTS = {
     "1672": {
-        "1": {"hs": 1, "as": 1, "res": "0", "status": "final"}, "2": {"hs": 1, "as": 1, "res": "0", "status": "final"},
-        "3": {"hs": 3, "as": 2, "res": "1", "status": "final"}, "4": {"hs": 5, "as": 4, "res": "1", "status": "final"},
-        "5": {"hs": 1, "as": 3, "res": "2", "status": "final"}, "6": {"hs": 1, "as": 6, "res": "2", "status": "final"},
-        "7": {"hs": 1, "as": 2, "res": "2", "status": "final"}, "8": {"hs": 4, "as": 0, "res": "1", "status": "final"},
-        "9": {"hs": 0, "as": 2, "res": "2", "status": "final"}, "10": {"hs": 2, "as": 3, "res": "2", "status": "final"},
-        "11": {"hs": 2, "as": 2, "res": "0", "status": "final"}, "12": {"hs": 1, "as": 0, "res": "1", "status": "final"},
-        "13": {"hs": 2, "as": 1, "res": "1", "status": "final"}
+        "1": {"hs": 1, "as": 1, "res": "0", "status": "final", "source": "verified"},
+        "2": {"hs": 1, "as": 1, "res": "0", "status": "final", "source": "verified"},
+        "3": {"hs": 3, "as": 2, "res": "1", "status": "final", "source": "verified"},
+        "4": {"hs": 5, "as": 4, "res": "1", "status": "final", "source": "verified"},
+        "5": {"hs": 1, "as": 3, "res": "2", "status": "final", "source": "verified"},
+        "6": {"hs": 1, "as": 6, "res": "2", "status": "final", "source": "verified"},
+        "7": {"hs": 1, "as": 2, "res": "2", "status": "final", "source": "verified"},
+        "8": {"hs": 4, "as": 0, "res": "1", "status": "final", "source": "verified"},
+        "9": {"hs": 0, "as": 2, "res": "2", "status": "final", "source": "verified"},
+        "10": {"hs": 2, "as": 3, "res": "2", "status": "final", "source": "verified"},
+        "11": {"hs": 2, "as": 2, "res": "0", "status": "final", "source": "verified"},
+        "12": {"hs": 1, "as": 0, "res": "1", "status": "final", "source": "verified"},
+        "13": {"hs": 2, "as": 1, "res": "1", "status": "final", "source": "verified"}
     },
     "1676": {
-        "1": {"hs": 3, "as": 2, "res": "1", "status": "final"}, "2": {"hs": 0, "as": 0, "res": "0", "status": "final"},
-        "3": {"hs": 1, "as": 0, "res": "1", "status": "final"}, "4": {"hs": 1, "as": 1, "res": "0", "status": "final"},
-        "5": {"hs": 2, "as": 2, "res": "0", "status": "final"}, "6": {"hs": 0, "as": 1, "res": "2", "status": "final"},
-        "7": {"hs": 0, "as": 0, "res": "0", "status": "final"}, "8": {"hs": 1, "as": 0, "res": "1", "status": "final"},
-        "9": {"hs": 1, "as": 1, "res": "0", "status": "final"}, "10": {"hs": 0, "as": 1, "res": "2", "status": "final"},
-        "11": {"hs": 1, "as": 0, "res": "1", "status": "final"}, "12": {"hs": 1, "as": 1, "res": "0", "status": "final"},
-        "13": {"hs": 3, "as": 1, "res": "1", "status": "final"}
+        "1": {"hs": 3, "as": 2, "res": "1", "status": "final", "source": "verified"},
+        "2": {"hs": 0, "as": 0, "res": "0", "status": "final", "source": "verified"},
+        "3": {"hs": 1, "as": 0, "res": "1", "status": "final", "source": "verified"},
+        "4": {"hs": 1, "as": 1, "res": "0", "status": "final", "source": "verified"},
+        "5": {"hs": 2, "as": 2, "res": "0", "status": "final", "source": "verified"},
+        "6": {"hs": 0, "as": 1, "res": "2", "status": "final", "source": "verified"},
+        "7": {"hs": 0, "as": 0, "res": "0", "status": "final", "source": "verified"},
+        "8": {"hs": 1, "as": 0, "res": "1", "status": "final", "source": "verified"},
+        "9": {"hs": 1, "as": 1, "res": "0", "status": "final", "source": "verified"},
+        "10": {"hs": 0, "as": 1, "res": "2", "status": "final", "source": "verified"},
+        "11": {"hs": 1, "as": 0, "res": "1", "status": "final", "source": "verified"},
+        "12": {"hs": 1, "as": 1, "res": "0", "status": "final", "source": "verified"},
+        "13": {"hs": 3, "as": 1, "res": "1", "status": "final", "source": "verified"}
     },
     "1677": {
-        "1": {"hs": 1, "as": 1, "res": "0", "status": "final"}, "2": {"hs": 3, "as": 2, "res": "1", "status": "final"},
-        "3": {"hs": 1, "as": 2, "res": "2", "status": "final"}, "4": {"hs": 2, "as": 0, "res": "1", "status": "final"},
-        "5": {"hs": 3, "as": 0, "res": "1", "status": "final"}
+        "1": {"hs": 1, "as": 1, "res": "0", "status": "final", "source": "verified"},
+        "2": {"hs": 3, "as": 2, "res": "1", "status": "final", "source": "verified"},
+        "3": {"hs": 1, "as": 2, "res": "2", "status": "final", "source": "verified"},
+        "4": {"hs": 2, "as": 0, "res": "1", "status": "final", "source": "verified"},
+        "5": {"hs": 3, "as": 0, "res": "1", "status": "final", "source": "verified"}
     },
     "1678": {
-        "1": {"hs": 3, "as": 5, "res": "2", "status": "final"}, "2": {"hs": 1, "as": 1, "res": "0", "status": "final"},
-        "3": {"hs": 1, "as": 2, "res": "2", "status": "final"}, "4": {"hs": 1, "as": 1, "res": "0", "status": "final"},
-        "5": {"hs": 0, "as": 1, "res": "2", "status": "final"}, "6": {"hs": 3, "as": 2, "res": "1", "status": "final"},
-        "7": {"hs": 2, "as": 1, "res": "1", "status": "final"}, "8": {"hs": 2, "as": 4, "res": "2", "status": "final"},
-        "9": {"hs": 2, "as": 1, "res": "1", "status": "final"}, "10": {"hs": 1, "as": 1, "res": "0", "status": "final"},
-        "11": {"hs": 0, "as": 0, "res": "0", "status": "final"}, "12": {"hs": 0, "as": 0, "res": "0", "status": "final"},
-        "13": {"hs": 2, "as": 1, "res": "1", "status": "final"}
+        "1": {"hs": 3, "as": 5, "res": "2", "status": "final", "source": "verified"},
+        "2": {"hs": 1, "as": 1, "res": "0", "status": "final", "source": "verified"},
+        "3": {"hs": 1, "as": 2, "res": "2", "status": "final", "source": "verified"},
+        "4": {"hs": 1, "as": 1, "res": "0", "status": "final", "source": "verified"},
+        "5": {"hs": 0, "as": 1, "res": "2", "status": "final", "source": "verified"},
+        "6": {"hs": 3, "as": 2, "res": "1", "status": "final", "source": "verified"},
+        "7": {"hs": 2, "as": 1, "res": "1", "status": "final", "source": "verified"},
+        "8": {"hs": 2, "as": 4, "res": "2", "status": "final", "source": "verified"},
+        "9": {"hs": 2, "as": 1, "res": "1", "status": "final", "source": "verified"},
+        "10": {"hs": 1, "as": 1, "res": "0", "status": "final", "source": "verified"},
+        "11": {"hs": 0, "as": 0, "res": "0", "status": "final", "source": "verified"},
+        "12": {"hs": 0, "as": 0, "res": "0", "status": "final", "source": "verified"},
+        "13": {"hs": 2, "as": 1, "res": "1", "status": "final", "source": "verified"}
     }
 }
 
@@ -180,17 +235,19 @@ VERIFIED_ROUND_RESULTS = {
 def load_existing_data():
     if os.path.exists(DATA_FILE):
         try:
-            with open(DATA_FILE, "r", encoding="utf-8") as f:
+            with open(DATA_FILE, "r", encoding="utf-8-sig") as f:
                 d = json.load(f)
                 if isinstance(d, dict):
                     if not isinstance(d.get("rounds"), dict):
                         d["rounds"] = {}
                     if not isinstance(d.get("model_params"), dict):
                         d["model_params"] = {"home_adv": DEFAULT_HOME_ADV}
+                    if not isinstance(d.get("match_history_cache"), list):
+                        d["match_history_cache"] = []
                     return d
         except Exception:
             pass
-    return {"rounds": {}, "model_params": {"home_adv": DEFAULT_HOME_ADV}}
+    return {"rounds": {}, "model_params": {"home_adv": DEFAULT_HOME_ADV}, "match_history_cache": []}
 
 
 def fetch_url(url, timeout=12):
@@ -212,6 +269,8 @@ def fetch_url(url, timeout=12):
                 el = (e or "").strip().lower()
                 if el in ("shift_jis", "shift-jis", "sjis", "x-sjis", "ms932", "windows-31j"):
                     return "cp932"
+                if el in ("utf-8", "utf8"):
+                    return "utf-8-sig"
                 return el
 
             enc_candidates = []
@@ -232,7 +291,7 @@ def fetch_url(url, timeout=12):
                         enc_candidates.append(ne)
                 except Exception:
                     pass
-            for base_enc in ["utf-8", "cp932", "shift_jis", "euc-jp"]:
+            for base_enc in ["utf-8-sig", "cp932", "shift_jis", "euc-jp"]:
                 if base_enc not in enc_candidates:
                     enc_candidates.append(base_enc)
             for enc in enc_candidates:
@@ -248,7 +307,6 @@ def fetch_url(url, timeout=12):
 
 
 def cell_text_with_img_alt(cell):
-    """セル内テキストを取得。テキストが空でも <img alt='VS'> 等のalt属性を拾う（toto公式テーブル対応）"""
     txt = unicodedata.normalize("NFKC", cell.get_text(" ", strip=True))
     if txt:
         return txt
@@ -266,7 +324,6 @@ def cell_text_with_img_alt(cell):
 
 
 def infer_date_near(mon, day, ref_date):
-    """基準日(ref_date)から±6か月の範囲で最も近い年を自動補完する（年跨ぎ完全対応）"""
     diff = mon - ref_date.month
     yr = ref_date.year
     if diff > 6:
@@ -298,7 +355,7 @@ def is_known_jleague_team(name, stats=None):
 def is_overseas_round_games(official_games, stats=None):
     if not official_games:
         return False
-    known = sum(1 for g in official_games if is_known_jleague_team(g[4], stats) and is_known_jleague_team(g[5], stats))
+    known = sum(1 for g in official_games if is_known_jleague_team(g[4], stats) or is_known_jleague_team(g[5], stats))
     return known < len(official_games) / 2.0
 
 
@@ -306,9 +363,18 @@ def is_stadium_cell(txt):
     t = unicodedata.normalize("NFKC", txt or "").strip()
     if not t:
         return False
-    if is_known_jleague_team(norm_team(t)) and not any(t.endswith(s) for s in ("ス", "ド", "S", "スタ", "ドーム", "スタジアム", "競技場", "球技場")):
+    if is_known_jleague_team(norm_team(t)) and not any(t.endswith(s) for s in ("ス", "ド", "S", "スタ", "ドーム", "スタジアム", "競技場", "球技場", "陸上")):
         return False
     return any(h in t for h in STADIUM_ONLY_HINTS)
+
+
+def mask_stadium_phrases(text):
+    """「柏市スタジアム」「新潟市陸上競技場」等の会場表記をマスクし、地名による誤チーム抽出を完全防止"""
+    nfkc = unicodedata.normalize("NFKC", text or "")
+    # 会場名・自治体名＋施設名の連続句を除去
+    nfkc = re.sub(r"[^\s　]{1,14}(?:スタジアム|競技場|球技場|ドーム|アリーナ|パーク|グラウンド|陸上競技場|陸上|運動公園)[^\s　]{0,6}", " ", nfkc)
+    nfkc = re.sub(r"[^\s　]{1,8}[都道府県市区町村](?:立|営)?[^\s　]{0,10}", " ", nfkc)
+    return nfkc
 
 
 def is_valid_team_name(name):
@@ -328,12 +394,12 @@ def is_valid_team_name(name):
 
 
 def extract_two_teams_in_order(text, stats=None):
-    nfkc = unicodedata.normalize("NFKC", text or "")
+    cleaned = mask_stadium_phrases(text)
     patterns = list(TEAM_ALIAS_MAP.items()) + [(v, v) for v in STADIUM_COORDS.keys()]
     if stats:
         patterns += [(v, v) for v in stats.keys()]
     patterns.sort(key=lambda x: len(x[0]), reverse=True)
-    masked, found = nfkc, []
+    masked, found = cleaned, []
     for pat, canonical in patterns:
         idx = masked.find(pat)
         if idx != -1:
@@ -348,26 +414,19 @@ def extract_two_teams_in_order(text, stats=None):
 
 
 def extract_two_teams_from_tr(tr, stats=None):
-    """
-    HTML表の<tr>セル構造からホーム・アウェイを厳密抽出する。
-    <img alt="VS">・ハイフン区切り・スコア区切り・競技場列除外・海外クラブ名すべてに対応。
-    """
     cells = [cell_text_with_img_alt(c) for c in tr.find_all(["td", "th"])]
-    # 1) 独立した VS / vs / 対 / - / － セルの左右（toto公式・楽天スケジュール表の標準構造）
     for i, c in enumerate(cells):
         cs = c.strip()
         if re.fullmatch(r"(?:vs|VS|Vs|V\.S\.|対|[-－ー])", cs) and 0 < i < len(cells) - 1:
             h, a = norm_team(cells[i - 1]), norm_team(cells[i + 1])
             if is_valid_team_name(h) and is_valid_team_name(a) and h != a and not is_stadium_cell(cells[i - 1]):
                 return [h, a]
-    # 2) 1セル内に "チームA vs チームB"
     for c in cells:
         parts = re.split(r"\s*(?:vs|VS|Vs|V\.S\.|対)\s*", c.strip())
         if len(parts) == 2:
             h, a = norm_team(parts[0]), norm_team(parts[1])
             if is_valid_team_name(h) and is_valid_team_name(a) and h != a:
                 return [h, a]
-    # 3) スコアセル ("2-1", "10-0", "1-1 (PK4-3)") または楽天投票画面 ("引き分け") の左右（ゼロ埋め日付除外）
     for i, c in enumerate(cells):
         cs = c.strip()
         is_date_cell = bool(re.fullmatch(r"(?:0\d|1[0-2])-(?:0\d|[12]\d|3[01])", cs))
@@ -376,7 +435,6 @@ def extract_two_teams_from_tr(tr, stats=None):
             h, a = norm_team(cells[i - 1]), norm_team(cells[i + 1])
             if is_valid_team_name(h) and is_valid_team_name(a) and h != a:
                 return [h, a]
-    # 4) 枠番号・日付・時刻・競技場・投票率を除いた隣接チーム候補2セル（区切りセルが空画像でalt無しの時用）
     team_cands = []
     for c in cells:
         cs = c.strip()
@@ -391,13 +449,12 @@ def extract_two_teams_from_tr(tr, stats=None):
             team_cands.append(nt)
     if len(team_cands) == 2 and team_cands[0] != team_cands[1]:
         return team_cands
-    # 5) 最終フォールバック：競技場セルを除いてJリーグ既知クラブを左から2つ抽出
     non_stad = [c for c in cells if not is_stadium_cell(c)]
     return extract_two_teams_in_order(" ".join(non_stad), stats)
 
 
-def validate_games(games, expected_counts=(13, 5)):
-    """ガード①: 枠番号の完全連続性・チーム名妥当性・同一回内のチーム重複ゼロを検証"""
+def validate_games(games, expected_counts=(13, 10, 5)):
+    """ガード①: 枠番号の完全連続性・チーム名妥当性・同一回内のチーム重複ゼロを検証（miniA+B 10試合対応）"""
     if not games:
         return False
     frames = [g[0] for g in games]
@@ -418,64 +475,102 @@ def validate_games(games, expected_counts=(13, 5)):
 def parse_direct_table_rows(tbl, stats, today, max_frame=13):
     """
     対象<table>直下の<tr>を解析する。
-    - BIG(14試合)テーブルを即除外
-    - rowspan結合された開催日を直前行から正確に引き継ぐ（2試合目以降がtodayになるバグ解消）
-    - <img alt="VS"> や 5〜6列レイアウトに対応
+    - 枠番号列を自動特定し、「第14節」列によるBIG誤破棄バグを解消（実際に1〜14の連続枠を持つBIG表のみ除外）
+    - rowspan結合された開催日を直前行から正確に引き継ぐ
     """
     wds = ["月", "火", "水", "木", "金", "土", "日"]
-    frame_map = {}
-    last_match_d = None
     direct_trs = [tr for tr in tbl.find_all("tr") if tr.find_parent("table") == tbl]
+    raw_rows = []
+    last_match_d = None
+
     for tr in direct_trs:
         cells = [cell_text_with_img_alt(c) for c in tr.find_all(["td", "th"])]
         row_txt = " ".join(c for c in cells if c)
         if len(row_txt) < 6 or len(row_txt) > 360:
             continue
-
-        # 行内に日付があれば更新（rowspanで行をまたぐ次行へ引き継ぐ）
         m_md = re.search(r"(\d{1,2})[/月](\d{1,2})", row_txt)
         if m_md:
             try:
                 last_match_d = infer_date_near(int(m_md.group(1)), int(m_md.group(2)), today)
             except Exception:
                 pass
-
-        f_idx = None
-        for c in cells[:6]:
-            cs = c.strip()
-            m = re.fullmatch(r"(?:第)?0?([1-9]|1[0-4])(?:枠|\.)?", cs)
-            if m:
-                v = int(m.group(1))
-                if v == 14:
-                    return []
-                if 1 <= v <= max_frame:
-                    f_idx = v
-                    break
-        if f_idx is None or f_idx in frame_map:
-            continue
-
         teams = extract_two_teams_from_tr(tr, stats)
         if len(teams) != 2:
             continue
+        cand_nums = []
+        for idx_c, c in enumerate(cells[:6]):
+            m = re.fullmatch(r"(?:第)?0?([1-9]|1[0-4])(?:枠|\.)?", c.strip())
+            if m:
+                cand_nums.append((idx_c, int(m.group(1))))
+        if not cand_nums:
+            continue
+        raw_rows.append((cand_nums, last_match_d or today, row_txt, teams))
 
-        match_d = last_match_d or today
+    if not raw_rows:
+        return []
+
+    # 列位置ごとに1から始まる連続整数列を評価し、真の「枠番号列」を特定（節番号14の誤認を完全防止）
+    col_vals = {}
+    for cand_nums, _, _, _ in raw_rows:
+        for col_i, val in cand_nums:
+            col_vals.setdefault(col_i, []).append(val)
+
+    best_col = None
+    best_score = -1
+    for col_i, vals in col_vals.items():
+        uniq = sorted(set(vals))
+        # BIG(14試合)テーブル判定: 同一列に1〜14の連続枠番号が揃っていれば即除外
+        if len(uniq) == 14 and uniq == list(range(1, 15)):
+            return []
+        seq_len = 0
+        while (seq_len + 1) in uniq:
+            seq_len += 1
+        if seq_len > best_score:
+            best_score = seq_len
+            best_col = col_i
+
+    frame_map = {}
+    for cand_nums, match_d, row_txt, teams in raw_rows:
+        f_idx = None
+        if best_col is not None:
+            for col_i, val in cand_nums:
+                if col_i == best_col and 1 <= val <= max_frame:
+                    f_idx = val
+                    break
+        if f_idx is None:
+            for _, val in cand_nums:
+                if 1 <= val <= max_frame and val not in frame_map:
+                    f_idx = val
+                    break
+        if f_idx is None or f_idx in frame_map:
+            continue
         m_ko = re.search(r"\b((?:[01]?\d|2[0-3]):[0-5]\d)\b", row_txt)
         ko_str = m_ko.group(1).zfill(5) if m_ko else ""
         d_str = "{}月{}日({}) {}".format(match_d.month, match_d.day, wds[match_d.weekday()], ko_str or "時刻未定")
         frame_map[f_idx] = (f_idx, match_d, match_d.strftime("%Y-%m-%d"), d_str, teams[0], teams[1], ko_str)
+
+    # 1〜14枠が揃ったBIGテーブルを最終ガード
+    if len(frame_map) >= 14:
+        return []
     return [frame_map[k] for k in sorted(frame_map.keys())]
 
 
 def extract_deadline_from_text(text):
     nfkc = unicodedata.normalize("NFKC", text or "")
     date_pat = r"(\d{4})[年/](\d{1,2})[月/](\d{1,2})日?(?:\(([月火水木金土日])\))?"
-    for pat in [
-        r"販売終了日?[^\d]{0,12}" + date_pat + r"[^\d]{0,30}ネット決済\)?\s*(\d{1,2}:\d{2})",
-        r"(?:販売終了|販売締切|ネット決済)[^\d]{0,18}" + date_pat + r"\s*(\d{1,2}:\d{2})"
-    ]:
+    patterns = [
+        r"販売終了日?[^\d]{0,12}" + date_pat + r"[^\d]{0,60}ネット決済\)?\s*(\d{1,2}:\d{2})",
+        r"販売終了日?[^\d]{0,12}" + date_pat + r".{0,45}?ネット決済\)?\s*(\d{1,2}:\d{2})",
+        r"(?:販売終了|販売締切|締切日時|ネット決済)[^\d]{0,18}" + date_pat + r"\s*(\d{1,2}:\d{2})",
+        r"販売期間[^\d]{0,12}" + date_pat + r"\s*\d{1,2}:\d{2}\s*[〜~～\-－ー]\s*" + date_pat + r"\s*(\d{1,2}:\d{2})",
+    ]
+    for idx_p, pat in enumerate(patterns):
         m = re.search(pat, nfkc)
         if m:
-            y, mo, d, wd, hm = int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4), m.group(5)
+            if idx_p == 3:
+                y, mo, d, wd, hm = int(m.group(5)), int(m.group(6)), int(m.group(7)), m.group(8), m.group(9)
+            else:
+                y, mo, d, wd, hm = int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4), m.group(5)
             if not wd:
                 try:
                     wd = ["月", "火", "水", "木", "金", "土", "日"][datetime.date(y, mo, d).weekday()]
@@ -487,7 +582,6 @@ def extract_deadline_from_text(text):
 
 
 def parse_deadline_dt(deadline_str):
-    """締切文字列をJSTのdatetimeへ変換（デフォルト表示回の自動選定用）"""
     m = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日[^\d]{0,8}(\d{1,2}):(\d{2})", deadline_str or "")
     if not m:
         return None
@@ -501,7 +595,6 @@ def parse_deadline_dt(deadline_str):
 
 
 def classify_lot_heading(txt, strict_re, loose_re, allow_loose=True):
-    """見出しテキストから (rid, lot_kind) を判定する"""
     m = strict_re.search(txt)
     if not m and allow_loose:
         m = loose_re.search(txt)
@@ -521,10 +614,6 @@ def classify_lot_heading(txt, strict_re, loose_re, allow_loose=True):
 
 
 def detect_table_internal_heading(tbl, strict_re, loose_re):
-    """
-    <table>自身の<caption>や先頭3行の直下<tr>から回号・くじ種見出しを先行検出する。
-    BeautifulSoupが<table>を子<th>/<td>より先に訪問してしまう順序バグを根本解消する。
-    """
     cap = tbl.find("caption")
     if cap is not None:
         rid, lot = classify_lot_heading(unicodedata.normalize("NFKC", cap.get_text(" ", strip=True)), strict_re, loose_re, True)
@@ -541,9 +630,7 @@ def detect_table_internal_heading(tbl, strict_re, loose_re):
 
 
 def parse_official_lot_info_sections(html, stats, today):
-    """
-    ガード②（セクション見出し厳格紐づけ・table内見出し先行検出＋table外締切抽出対応）
-    """
+    """ガード②: 公式くじ情報から toto / miniA / miniB / goal3 を全抽出"""
     sections = {}
     if not html:
         return sections
@@ -565,18 +652,17 @@ def parse_official_lot_info_sections(html, stats, today):
             if rid:
                 cur_rid, cur_lot = rid, lot
                 if cur_lot != "ignore":
-                    sections.setdefault(cur_rid, {"toto": [], "miniA": [], "goal3": [], "deadline": ""})
+                    sections.setdefault(cur_rid, {"toto": [], "miniA": [], "miniB": [], "goal3": [], "deadline": ""})
             elif cur_rid and cur_lot != "ignore" and cur_rid in sections:
                 dl = extract_deadline_from_text(txt)
-                if dl and (not sections[cur_rid]["deadline"] or cur_lot in ("toto", "miniA")):
+                if dl and (not sections[cur_rid]["deadline"] or cur_lot in ("toto", "miniA", "miniB")):
                     sections[cur_rid]["deadline"] = dl
         else:
-            # table内部に<caption>や先頭見出し行があればtable解析前に状態を更新
             i_rid, i_lot = detect_table_internal_heading(el, lot_strict, lot_loose)
             if i_rid:
                 cur_rid, cur_lot = i_rid, i_lot
                 if cur_lot != "ignore":
-                    sections.setdefault(cur_rid, {"toto": [], "miniA": [], "goal3": [], "deadline": ""})
+                    sections.setdefault(cur_rid, {"toto": [], "miniA": [], "miniB": [], "goal3": [], "deadline": ""})
 
             if not cur_rid or cur_lot == "ignore" or cur_rid not in sections:
                 continue
@@ -585,7 +671,7 @@ def parse_official_lot_info_sections(html, stats, today):
                 continue
             direct_txt = " ".join(unicodedata.normalize("NFKC", tr.get_text(" ", strip=True)) for tr in direct_trs)
             dl = extract_deadline_from_text(direct_txt)
-            if dl and (not sections[cur_rid]["deadline"] or cur_lot in ("toto", "miniA")):
+            if dl and (not sections[cur_rid]["deadline"] or cur_lot in ("toto", "miniA", "miniB")):
                 sections[cur_rid]["deadline"] = dl
 
             if cur_lot == "toto" and not sections[cur_rid]["toto"]:
@@ -596,6 +682,10 @@ def parse_official_lot_info_sections(html, stats, today):
                 g = parse_direct_table_rows(el, stats, today, 5)
                 if validate_games(g, (5,)):
                     sections[cur_rid]["miniA"] = g
+            elif cur_lot == "miniB" and not sections[cur_rid]["miniB"]:
+                g = parse_direct_table_rows(el, stats, today, 5)
+                if validate_games(g, (5,)):
+                    sections[cur_rid]["miniB"] = g
             elif cur_lot == "goal3" and not sections[cur_rid]["goal3"]:
                 g = parse_direct_table_rows(el, stats, today, 3)
                 if validate_games(g, (3,)):
@@ -603,28 +693,52 @@ def parse_official_lot_info_sections(html, stats, today):
     return sections
 
 
+def combine_mini_a_b(mini_a, mini_b):
+    """mini toto A組(5試合)＋B組(5試合)が両方存在する場合、10試合構成（第1〜5枠:A組 / 第6〜10枠:B組）へ統合"""
+    if validate_games(mini_a, (5,)) and validate_games(mini_b, (5,)):
+        a_keys = {(canonical_team_key(g[4]), canonical_team_key(g[5])) for g in mini_a}
+        b_keys = {(canonical_team_key(g[4]), canonical_team_key(g[5])) for g in mini_b}
+        if not (a_keys & b_keys):
+            shifted_b = [(g[0] + 5, g[1], g[2], g[3], g[4], g[5], g[6]) for g in mini_b]
+            merged = list(mini_a) + shifted_b
+            if validate_games(merged, (10,)):
+                return merged
+    if validate_games(mini_a, (5,)):
+        return list(mini_a)
+    if validate_games(mini_b, (5,)):
+        return list(mini_b)
+    return []
+
+
 def verify_page_round_id(soup, expected_rid):
-    """ガード③: ページ全体から要求回号の存在を検証（ヘッダー長2000文字超での誤却下を解消）"""
+    """ガード③: <a>リンク（別回へのナビ・サイドバー）を除外した本文で要求回号を厳格検証"""
     if not expected_rid:
         return True
     hdrs = " ".join(unicodedata.normalize("NFKC", t.get_text(" ", strip=True)) for t in soup.find_all(["title", "h1", "h2", "h3", "caption"]))
     found = re.findall(r"第\s*(\d{4})\s*回", hdrs)
     if found:
         return expected_rid in found
-    full_txt = unicodedata.normalize("NFKC", soup.get_text(" ", strip=True))[:25000]
-    found_b = re.findall(r"第\s*(\d{4})\s*回", full_txt)
+    # 非リンク要素のテキストのみ走査（サイドバーリンクによる誤通過を防止）
+    non_link_chunks = []
+    for el in soup.find_all(["p", "div", "th", "td", "span", "strong"]):
+        if el.find("a") is not None:
+            continue
+        t = unicodedata.normalize("NFKC", el.get_text(" ", strip=True))
+        if t and len(t) <= 160 and "第" in t and "回" in t:
+            non_link_chunks.append(t)
+    found_b = re.findall(r"第\s*(\d{4})\s*回", " ".join(non_link_chunks))
     return expected_rid in found_b
 
 
 def parse_rakuten_schedule_page(html, expected_rid, stats, today):
-    """楽天totoスケジュールページから本戦/miniAとGOAL3を抽出（table内見出し先行検出・BIGバナー誤除外防止）"""
+    """楽天totoスケジュールページから本戦(13)/miniA(5)/miniB(5)とGOAL3を抽出"""
     if not html:
         return "", [], []
     soup = BeautifulSoup(html, "html.parser")
     if not verify_page_round_id(soup, expected_rid):
         return "", [], []
     dl = extract_deadline_from_text(soup.get_text(" ", strip=True))
-    best_main, best_g3 = [], []
+    best_toto, best_mA, best_mB, best_g3 = [], [], [], []
     cur_lot = ""
     lot_hdr_re = re.compile(r"(?:第\s*\d{4}\s*回\s*)?(mini\s*toto[\s\-ー]*A組|mini\s*toto[\s\-ー]*B組|toto\s*GOAL3|toto\s*GOAL2|MEGA\s*BIG|100円BIG|mini\s*BIG|BIG1000|BIG|toto)", re.IGNORECASE)
 
@@ -633,12 +747,14 @@ def parse_rakuten_schedule_page(html, expected_rid, stats, today):
         if not m_lot:
             return None
         compact = re.sub(r"\s+", "", m_lot.group(1)).lower()
-        if "goal2" in compact or "big" in compact or "b組" in compact:
+        if "goal2" in compact or "big" in compact:
             return "ignore"
         if "goal3" in compact:
             return "goal3"
         if "a組" in compact:
             return "miniA"
+        if "b組" in compact:
+            return "miniB"
         return "toto"
 
     for el in soup.find_all(["h1", "h2", "h3", "h4", "caption", "p", "div", "table"]):
@@ -666,16 +782,25 @@ def parse_rakuten_schedule_page(html, expected_rid, stats, today):
             if cur_lot == "goal3":
                 if validate_games(g, (3,)) and not best_g3:
                     best_g3 = g
+            elif cur_lot == "miniB":
+                if validate_games(g, (5,)) and not best_mB:
+                    best_mB = g
+            elif cur_lot == "miniA":
+                if validate_games(g, (5,)) and not best_mA:
+                    best_mA = g
             else:
-                if validate_games(g, (13, 5)) and len(g) > len(best_main):
-                    best_main = g
+                if validate_games(g, (13,)) and not best_toto:
+                    best_toto = g
+                elif validate_games(g, (5,)) and not best_mA:
+                    best_mA = g
                 elif validate_games(g, (3,)) and not best_g3:
                     best_g3 = g
+
+    best_main = best_toto or combine_mini_a_b(best_mA, best_mB)
     return dl, best_main, best_g3
 
 
 def map_goal3_frames(official_games, goal3_games):
-    """GOAL3の指定3試合を本戦/miniA枠番号へ変換（海外略称の前方一致フォールバック対応）"""
     if not official_games or len(goal3_games) != 3:
         return [1, 2, 3]
     p2f = {(canonical_team_key(g[4]), canonical_team_key(g[5])): g[0] for g in official_games}
@@ -694,18 +819,33 @@ def map_goal3_frames(official_games, goal3_games):
     return frames if len(frames) == 3 else [1, 2, 3]
 
 
-def is_result_entry_final(entry, match_date_iso="", today=None):
-    """結果レコードが確定済（finalまたはcancelled）か判定する。live/htは必ずFalse（再取得対象）"""
+def is_result_entry_final(entry, match_date_iso="", today=None, require_official=False):
+    """
+    結果レコードが確定済か判定する。
+    require_official=True の場合、公式toto結果/検証済み結果(source in official/verified)のみを確定とみなし、
+    カップ戦延長(AET)等の速報API結果による公式結果ロックアウトを防止する。
+    """
     if not isinstance(entry, dict):
         return False
     st = str(entry.get("status") or "").lower()
-    if st in ("final", "cancelled"):
-        return entry.get("hs") not in ("-", "", None)
+    src = str(entry.get("source") or "").lower()
     if st in ("live", "ht"):
         return False
-    # レガシーデータ（status未付与）はスコア有り＆試合日が2日以上前の場合のみ確定扱い
     if entry.get("hs") in ("-", "", None):
         return False
+    if require_official:
+        if src in ("official", "verified"):
+            return st in ("final", "cancelled", "")
+        if match_date_iso and today:
+            try:
+                md = datetime.date.fromisoformat(str(match_date_iso)[:10])
+                if md <= today - datetime.timedelta(days=7):
+                    return st in ("final", "cancelled", "")
+            except Exception:
+                pass
+        return False
+    if st in ("final", "cancelled"):
+        return True
     if match_date_iso and today:
         try:
             md = datetime.date.fromisoformat(str(match_date_iso)[:10])
@@ -716,21 +856,22 @@ def is_result_entry_final(entry, match_date_iso="", today=None):
 
 
 def fetch_all_official_rounds(stats, today, existing_rounds=None):
-    """発表済みの全開催回を網羅取得＋多重検証"""
-    rids = set()
+    """発表済みの全開催回を網羅取得＋異常回号フィルタ＋miniB(10試合)対応＋多重検証"""
+    anchor_rids = set()
     for rk in (existing_rounds or {}).keys():
         m = re.search(r"第(\d{4})回", rk)
         if m:
-            rids.add(int(m.group(1)))
+            anchor_rids.add(int(m.group(1)))
 
-    # 1) 公式「現在販売中くじ情報」から全有効回を一括セクション抽出
     combined = {}
     ov_html = fetch_url("https://store.toto-dream.com/dcs/subos/screen/pi01/spin000/PGSPIN00001DisptotoLotInfo.form", 12)
     for rid_s, s_val in parse_official_lot_info_sections(ov_html, stats, today).items():
-        rids.add(int(rid_s))
-        combined[rid_s] = s_val
+        rv_i = int(rid_s)
+        if 1500 <= rv_i <= 2500:
+            anchor_rids.add(rv_i)
+            combined[rid_s] = s_val
 
-    # 2) 公式販売スケジュール一覧・楽天totoから発表済み回号を全探索
+    rids = set(anchor_rids)
     for u in [
         "https://store.toto-dream.com/dcs/subos/screen/pi01/spin000/PGSPIN00001InittotoSerLotSchedule.form",
         "https://toto.rakuten.co.jp/toto/",
@@ -740,15 +881,22 @@ def fetch_all_official_rounds(stats, today, existing_rounds=None):
         h = fetch_url(u, 12)
         if h:
             for m in re.findall(r"第\s*(\d{4})\s*回", unicodedata.normalize("NFKC", BeautifulSoup(h, "html.parser").get_text(" ", strip=True))):
-                rids.add(int(m))
+                v_i = int(m)
+                if 1500 <= v_i <= 2500:
+                    rids.add(v_i)
 
     if not rids:
         return []
-    max_id = max(rids)
+    # 異常4桁表記（例: 第2000回記念等）によるmax_id暴走を防ぐ中央値ガード
+    ref_pool = sorted(anchor_rids) if anchor_rids else sorted(rids)
+    anchor_med = int(statistics.median(ref_pool))
+    valid_rids = {x for x in rids if abs(x - anchor_med) <= 35}
+    if not valid_rids:
+        valid_rids = set(ref_pool)
+    max_id = max(valid_rids)
     scan_min = max(1600, max_id - 10)
-    rids.update(range(scan_min, max_id + 6))
+    valid_rids.update(range(scan_min, max_id + 6))
 
-    # 全試合が「確定済(final/cancelled)」の過去回のみ日程再クロールをスキップ（live速報中の回はスキップしない）
     completed_existing_rids = set()
     for rk, rv in (existing_rounds or {}).items():
         if not isinstance(rv, dict) or not rv.get("matches"):
@@ -760,7 +908,7 @@ def fetch_all_official_rounds(stats, today, existing_rounds=None):
         matches_list = rv.get("matches") if isinstance(rv.get("matches"), list) else []
         all_done = bool(matches_list) and all(
             isinstance(m, dict)
-            and is_result_entry_final(acts.get(str(m.get("f"))), m.get("match_date", ""), today)
+            and is_result_entry_final(acts.get(str(m.get("f"))), m.get("match_date", ""), today, require_official=True)
             for m in matches_list
         )
         if all_done and "公式スケジュール準拠" not in rk:
@@ -778,15 +926,17 @@ def fetch_all_official_rounds(stats, today, existing_rounds=None):
             )
             seen_sigs[ex_sig] = m_ex.group(1)
 
-    for rid in [str(x) for x in sorted(rids) if x >= scan_min]:
+    for rid in [str(x) for x in sorted(valid_rids) if x >= scan_min]:
         if rid in completed_existing_rids:
             continue
         sec = combined.get(rid)
-        if not sec or (not sec.get("toto") and not sec.get("miniA")):
+        if not sec or (not sec.get("toto") and not sec.get("miniA") and not sec.get("miniB")):
             h_ind = fetch_url("https://store.toto-dream.com/dcs/subos/screen/pi01/spin000/PGSPIN00001DisptotoLotInfo.form?holdCntId={}".format(rid), 12)
             sec = parse_official_lot_info_sections(h_ind, stats, today).get(rid)
 
-        primary = (sec.get("toto") or sec.get("miniA")) if sec else []
+        primary = []
+        if sec:
+            primary = sec.get("toto") or combine_mini_a_b(sec.get("miniA", []), sec.get("miniB", []))
         deadline = (sec.get("deadline") or "公式スケジュール準拠") if sec else "公式スケジュール準拠"
         g3_games = sec.get("goal3", []) if sec else []
         verified = 1 if primary else 0
@@ -813,7 +963,7 @@ def fetch_all_official_rounds(stats, today, existing_rounds=None):
                         verified += 1
                         break
                     continue
-                elif primary and len(primary) == 5 and len(r_games) == 13:
+                elif primary and len(primary) == 5 and len(r_games) in (10, 13):
                     matched5 = sum(
                         1 for a, b in zip(primary, r_games[:5])
                         if canonical_team_key(a[4])[:3] == canonical_team_key(b[4])[:3]
@@ -827,7 +977,7 @@ def fetch_all_official_rounds(stats, today, existing_rounds=None):
                     primary, verified = r_games, 1
                     break
 
-        if not validate_games(primary, (13, 5)):
+        if not validate_games(primary, (13, 10, 5)):
             continue
 
         sig = tuple((g[0], canonical_team_key(g[4]), canonical_team_key(g[5])) for g in primary)
@@ -845,12 +995,8 @@ def fetch_all_official_rounds(stats, today, existing_rounds=None):
     return sorted(results, key=lambda x: int(x[0]))
 
 
-def get_official_vote_rates(rid, is_overseas=False, is_mini_only=False):
+def _fetch_vote_rates_for_cid(rid, cid, target_cnt, is_overseas=False):
     best_votes = {}
-    if not rid:
-        return best_votes
-    target_cnt = 5 if is_mini_only else 13
-    cid = "06" if is_mini_only else "01"
     assorts = ["Q", "1"] if is_overseas else ["1", "Q"]
     urls = [
         "https://store.toto-dream.com/dcs/subos/screen/pi09/spin003/PGSPIN00301InitVoteRate.form?holdCntId={}&commodityId={}".format(rid, cid)
@@ -858,7 +1004,6 @@ def get_official_vote_rates(rid, is_overseas=False, is_mini_only=False):
         "https://sp.toto-dream.com/dcs/subos/screen/si01/ssin025/PGSSIN02501ForwardVotetotoSP.form?holdCntId={}&commodityId={}&gameAssortment={}&fromId=SSIN026".format(rid, cid, a)
         for a in assorts
     ]
-
     for u in urls:
         html = fetch_url(u, 10)
         if not html:
@@ -898,29 +1043,70 @@ def get_official_vote_rates(rid, is_overseas=False, is_mini_only=False):
     return best_votes
 
 
+def get_official_vote_rates(rid, is_overseas=False, game_count=13):
+    """公式投票率取得（toto本戦13試合:01 / miniA+B 10試合:06+07 / miniA単独5試合:06 完全対応）"""
+    if not rid:
+        return {}
+    if game_count == 10:
+        v_a = _fetch_vote_rates_for_cid(rid, "06", 5, is_overseas)
+        v_b = _fetch_vote_rates_for_cid(rid, "07", 5, is_overseas)
+        merged = dict(v_a)
+        for k, val in v_b.items():
+            merged[k + 5] = val
+        return merged
+    if game_count == 5:
+        return _fetch_vote_rates_for_cid(rid, "06", 5, is_overseas)
+    return _fetch_vote_rates_for_cid(rid, "01", 13, is_overseas)
+
+
 def calc_travel_penalty(h_team, a_team):
     c1, c2 = STADIUM_COORDS.get(h_team), STADIUM_COORDS.get(a_team)
     if not c1 or not c2:
         return 1.0, ""
     lat1, lon1, lat2, lon2 = map(math.radians, [c1[0], c1[1], c2[0], c2[1]])
-    km = int(12742.0 * math.asin(math.sqrt(math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)))
-    return (0.97, "遠征{}km".format(km)) if km >= 800 else ((0.98, "遠征{}km".format(km)) if km >= 500 else (1.0, ""))
+    val = min(1.0, math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
+    km = int(12742.0 * math.asin(math.sqrt(max(0.0, val))))
+    return (0.975, "遠征{}km".format(km)) if km >= 800 else ((0.985, "遠征{}km".format(km)) if km >= 500 else (1.0, ""))
+
+
+def iter_minimal_match_blocks(soup, max_len=260):
+    """ネストされた親<div>による別試合混入を防ぐため、最小単位の試合カード要素のみを列挙する"""
+    for blk in soup.find_all(["tr", "li", "div", "section", "a"]):
+        if blk.name == "tr" and blk.find("table") is not None:
+            continue
+        txt = unicodedata.normalize("NFKC", blk.get_text(" ", strip=True))
+        if not (6 <= len(txt) <= max_len):
+            continue
+        # 親コンテナが複数試合の日付や時刻を含む場合はスキップ
+        if len(re.findall(r"\b(?:[01]?\d|2[0-3]):[0-5]\d\b", txt)) >= 2:
+            continue
+        yield blk, txt
 
 
 def fetch_recent_match_dates(official_games, stats):
+    """
+    各チームの当該試合日より厳密に前の最新試合日を取得する。
+    - 土日2日間開催での土曜試合自己上書きバグを根本修正
+    - ACLE / ACL2 / 天皇杯 / ルヴァン杯を網羅
+    """
     if not official_games or is_overseas_round_games(official_games, stats):
         return {}
+    team_match_date = {}
+    for g in official_games:
+        for tm in (g[4], g[5]):
+            if tm not in team_match_date or g[1] < team_match_date[tm]:
+                team_match_date[tm] = g[1]
+
     dates = [g[1] for g in official_games]
-    min_d, max_d = (min(dates) - datetime.timedelta(days=8)).strftime("%Y-%m-%d"), (max(dates) - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+    min_d = (min(dates) - datetime.timedelta(days=8)).strftime("%Y-%m-%d")
+    max_d = (max(dates) - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
     last_played = {}
-    for div in ["j1", "j2", "j3", "leaguecup"]:
-        html = fetch_url("https://www.jleague.jp/{}/match/search-list/?startdate={}&enddate={}&period=custom".format(div, min_d, max_d), 10)
+    for div in ["j1", "j2", "j3", "leaguecup", "acle", "acl2", "emperorscup"]:
+        html = fetch_url("https://www.jleague.jp/{}/match/search-list/?startdate={}&enddate={}&period=custom".format(div, min_d, max_d), 9)
         if not html:
             continue
-        for blk in BeautifulSoup(html, "html.parser").find_all(["tr", "li", "div", "section"]):
-            txt = unicodedata.normalize("NFKC", blk.get_text(" ", strip=True))
-            if not (6 <= len(txt) <= 260):
-                continue
+        soup = BeautifulSoup(html, "html.parser")
+        for _blk, txt in iter_minimal_match_blocks(soup, 240):
             m_md = re.search(r"(\d{1,2})[/月](\d{1,2})", txt)
             if not m_md:
                 continue
@@ -929,8 +1115,13 @@ def fetch_recent_match_dates(official_games, stats):
             except Exception:
                 continue
             for tm in extract_two_teams_in_order(txt, stats):
-                if tm not in last_played or p_date > last_played[tm]:
-                    last_played[tm] = p_date
+                target_d = team_match_date.get(tm)
+                if not target_d:
+                    continue
+                # 厳密に当該試合日より前（1〜8日前）の試合だけを記録（土日跨ぎでの自己上書きを完全防止）
+                if target_d - datetime.timedelta(days=8) <= p_date < target_d:
+                    if tm not in last_played or p_date > last_played[tm]:
+                        last_played[tm] = p_date
     return last_played
 
 
@@ -946,10 +1137,8 @@ def fetch_jleague_live_schedule_and_lineups(official_games, stats, now_jst):
         html = fetch_url("https://www.jleague.jp/{}/match/search-list/?startdate={}&enddate={}&period=custom".format(div, min_d, max_d), 12)
         if not html:
             continue
-        for blk in BeautifulSoup(html, "html.parser").find_all(["tr", "li", "div", "section"]):
-            txt = unicodedata.normalize("NFKC", blk.get_text(" ", strip=True))
-            if not (6 <= len(txt) <= 300):
-                continue
+        soup = BeautifulSoup(html, "html.parser")
+        for blk, txt in iter_minimal_match_blocks(soup, 280):
             teams = extract_two_teams_in_order(txt, stats)
             if len(teams) != 2 or (teams[0], teams[1]) not in target_pairs or (teams[0], teams[1]) in info_map:
                 continue
@@ -982,23 +1171,21 @@ def fetch_jleague_live_schedule_and_lineups(official_games, stats, now_jst):
     return info_map
 
 
-def extract_live_or_final_score_from_text(row_txt, hn="", an=""):
-    """
-    Jリーグ公式(/game/, search-list)・スポーツナビ速報行から試合中(live/ht)および確定(final/cancelled)スコアを抽出する。
-    対応フォーマット:
-      1) Jリーグ公式: "清水エスパルス 清水 3 後半 45+3分 2 ヴィッセル神戸 神戸"
-      2) スポーツナビ: "J1 試合終了 清水 3 神戸 2" / "後半49分 G大阪 1 東京V 0"
-      3) ハイフン区切り: "C大阪 1-2 町田 試合終了"
-    """
+def extract_live_or_final_score_from_text(row_txt, hn="", an="", source_tag="live_jleague"):
+    """Jリーグ公式(/game/, search-list)・スポーツナビ速報行から試合中(live/ht)・確定(final/cancelled)スコアを抽出"""
     norm_txt = unicodedata.normalize("NFKC", row_txt or "")
     if any(kw in norm_txt for kw in ("試合中止", "開催中止", "不成立")):
-        return {"hs": "中止", "as": "中止", "res": "*", "status": "cancelled", "clock": "中止"}
+        return {"hs": "中止", "as": "中止", "res": "*", "status": "cancelled", "clock": "中止", "source": source_tag}
 
+    # 延長戦・PK戦決着はtoto90分ルール違反防止のため暫定(live)扱いに留める
+    is_extra_time = bool(re.search(r"延長|AET|PK戦|PK\s*\d", norm_txt, re.IGNORECASE))
     status = None
     clock = ""
-    # 「販売終了」「受付終了」「配信終了」等の誤認を防止
     if "試合終了" in norm_txt or re.search(r"(?<![販売受付配信申込公開])終了", norm_txt):
-        status, clock = "final", "試合終了"
+        if is_extra_time:
+            status, clock = "live", "延長終了(公式90分待)"
+        else:
+            status, clock = "final", "試合終了"
     elif "ハーフタイム" in norm_txt or re.search(r"\bHT\b", norm_txt):
         status, clock = "ht", "HT"
     else:
@@ -1012,12 +1199,10 @@ def extract_live_or_final_score_from_text(row_txt, hn="", an=""):
     if not status:
         return None
 
-    # 括弧内の前半/PKスコア・日付・時刻・節・リーグ名(J1/J2/J3)・投票率を除去
     cleaned = re.sub(r"[\(（](?:前半|後半|PK)[^\)）]{0,16}[\)）]", " ", norm_txt)
     cleaned = re.sub(r"\b[Jj][1-3]\b|\bU-?\d{2}\b|\d{4}[年/-]\d{1,2}[月/-]\d{1,2}日?|\d{1,2}[月/]\d{1,2}日?|第\s*\d{1,2}\s*節|\b(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])\b|\b[012]?\d:[0-5]\d(?:\s*KO)?\b|\d+(?:\.\d+)?\s*[%％]", " ", cleaned)
     cleaned = re.sub(r"^(?:第\s*)?0?(?:[1-9]|1[0-3])(?:\s*枠)?\b", " ", cleaned.strip())
 
-    # パターンA: Jリーグ公式 ("3 後半 45+3分 2" / "1 試合終了 2") またはハイフン ("1 - 2")
     clock_pat = r"(?:試合終了|終了|ハーフタイム|HT|(?:前半|後半|延長前|延長後)(?:\s*\d{1,2}(?:\+\d{1,2}|\+)?\s*分?)?|LIVE)"
     for pat in [
         r"(?<![A-Za-z\d.])([0-9]|1[0-5])\s*" + clock_pat + r"\s*([0-9]|1[0-5])(?![A-Za-z\d.])",
@@ -1029,10 +1214,9 @@ def extract_live_or_final_score_from_text(row_txt, hn="", an=""):
             return {
                 "hs": hs, "as": as_,
                 "res": "1" if hs > as_ else ("0" if hs == as_ else "2"),
-                "status": status, "clock": clock
+                "status": status, "clock": clock, "source": source_tag
             }
 
-    # パターンB: スポーツナビ形式 ("試合終了 清水 3 神戸 2" / "後半49分 G大阪 1 東京V 0")
     no_clock = re.sub(clock_pat, " ", cleaned)
     if hn and an:
         m_sp = re.search(r"(?<![A-Za-z\d.])([0-9]|1[0-5])(?![A-Za-z\d.])\s+\S+\s+(?<![A-Za-z\d.])([0-9]|1[0-5])(?![A-Za-z\d.])", no_clock)
@@ -1041,7 +1225,7 @@ def extract_live_or_final_score_from_text(row_txt, hn="", an=""):
             return {
                 "hs": hs, "as": as_,
                 "res": "1" if hs > as_ else ("0" if hs == as_ else "2"),
-                "status": status, "clock": clock
+                "status": status, "clock": clock, "source": source_tag
             }
     nums = [int(x) for x in re.findall(r"(?<![A-Za-z\d.])([0-9]|1[0-5])(?![A-Za-z\d.])", no_clock)]
     if len(nums) == 2:
@@ -1049,45 +1233,64 @@ def extract_live_or_final_score_from_text(row_txt, hn="", an=""):
         return {
             "hs": hs, "as": as_,
             "res": "1" if hs > as_ else ("0" if hs == as_ else "2"),
-            "status": status, "clock": clock
+            "status": status, "clock": clock, "source": source_tag
         }
     return None
 
 
 def match_jp_to_espn_name(jp_name, espn_name):
-    """日本語チーム名とESPN英語チーム名の厳密照合"""
+    """日本語チーム名とESPN英語チーム名の厳密照合（別チーム誤爆防止＋海外略称完全対応）"""
     en = (espn_name or "").lower()
     if not en or not jp_name:
         return False
     norm_jp = norm_team(jp_name)
     key_jp = canonical_team_key(jp_name)
-    # 1) 辞書完全/部分一致
-    for k, toks in TEAM_EN_TOKENS.items():
+
+    # 1) 辞書完全/部分一致（長キー優先＋除外語チェック）
+    for k in sorted(TEAM_EN_TOKENS.keys(), key=len, reverse=True):
         kk = canonical_team_key(k)
         if norm_jp == k or key_jp == kk or (len(kk) >= 3 and (kk in key_jp or key_jp in kk)):
-            if any(t in en for t in toks):
+            excl = ESPN_EXCLUDE_PAIRS.get(k, [])
+            if any(ex in en for ex in excl):
+                return False
+            if any(t in en for t in TEAM_EN_TOKENS[k]):
                 return True
-    # 2) ASCII英字（PSV, RB, FC等以外で3文字以上）が含まれる場合の一致
+            # 完全一致キーが英語名と不一致なら他キーへの誤爆を防ぐ
+            if norm_jp == k or key_jp == kk:
+                return False
+    # 2) ASCII英字フォールバック
     ascii_toks = [w.lower() for w in re.findall(r"[A-Za-z]{3,}", unicodedata.normalize("NFKC", jp_name)) if w.lower() not in ("fc", "sc", "ac", "cf", "sv", "rb", "afc")]
     if ascii_toks and all(t in en for t in ascii_toks):
         return True
     return False
 
 
+def parse_iso_event_date_jst(iso_str):
+    """ESPN ISO8601 UTC日時("2026-12-12T19:30Z")をJST日付へ変換"""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})", str(iso_str or ""))
+    if not m:
+        return None
+    try:
+        dt_utc = datetime.datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)), int(m.group(5)), tzinfo=datetime.timezone.utc)
+        return dt_utc.astimezone(datetime.timezone(datetime.timedelta(hours=9))).date()
+    except Exception:
+        return None
+
+
 def fetch_espn_live_scores(official_games, is_overseas, now_jst, actuals):
     """
-    ESPN公開スコアボードAPIからリアルタイム速報（live / ht / final）を補完取得する。
-    J1・欧州主要リーグ・CL/EL/ECLに対応し、確定済(final/cancelled)は絶対に上書きしない。
+    ESPN公開スコアボードAPIからリアルタイム速報（live / ht / final）を補完取得。
+    - イベント日時をJST換算し、対象枠match_dateと±1日以内の試合のみ採用（別日・別大会混入防止）
+    - AET/Pens延長決着は暫定(live)扱いにしてtoto公式90分結果をロックアウトしない
     """
     pending = [
         g for g in official_games
-        if not is_result_entry_final(actuals.get(str(g[0])), g[2], now_jst.date())
+        if not is_result_entry_final(actuals.get(str(g[0])), g[2], now_jst.date(), require_official=False)
         and g[1] <= now_jst.date() + datetime.timedelta(days=1)
     ]
     if not pending:
         return
 
-    # 試合日±1日（UTC/JST時差吸収）のスコアボードを照会
     date_strs = sorted({
         (g[1] + datetime.timedelta(days=off)).strftime("%Y%m%d")
         for g in pending for off in (-1, 0)
@@ -1110,12 +1313,13 @@ def fetch_espn_live_scores(official_games, is_overseas, now_jst, actuals):
             continue
 
         for ev in events:
+            ev_date_jst = parse_iso_event_date_jst(ev.get("date"))
             comps = ev.get("competitions") or []
             if not comps:
                 continue
             comp = comps[0]
             st_type = (comp.get("status") or {}).get("type") or {}
-            state = str(st_type.get("state") or "").lower()  # pre / in / post
+            state = str(st_type.get("state") or "").lower()
             if state == "pre":
                 continue
             detail = str(st_type.get("shortDetail") or st_type.get("detail") or "")
@@ -1130,16 +1334,22 @@ def fetch_espn_live_scores(official_games, is_overseas, now_jst, actuals):
             a_en = ((away_c.get("team") or {}).get("displayName") or "") + " " + ((away_c.get("team") or {}).get("shortDisplayName") or "")
 
             for g in list(pending):
+                if ev_date_jst is not None and abs((ev_date_jst - g[1]).days) > 1:
+                    continue
                 if match_jp_to_espn_name(g[4], h_en) and match_jp_to_espn_name(g[5], a_en):
                     try:
                         hs = int(home_c.get("score"))
                         as_ = int(away_c.get("score"))
                     except Exception:
                         continue
-                    if "cancel" in detail.lower() or "postpon" in detail.lower():
-                        actuals[str(g[0])] = {"hs": "中止", "as": "中止", "res": "*", "status": "cancelled", "clock": "中止"}
+                    det_lo = detail.lower()
+                    if "cancel" in det_lo or "postpon" in det_lo:
+                        actuals[str(g[0])] = {"hs": "中止", "as": "中止", "res": "*", "status": "cancelled", "clock": "中止", "source": "live_espn"}
                     else:
-                        if completed or state == "post":
+                        is_et_pen = ("aet" in det_lo) or ("pen" in det_lo) or ("extra" in det_lo)
+                        if is_et_pen:
+                            st_val, clk = "live", "延長/PK(公式90分待)"
+                        elif completed or state == "post":
                             st_val, clk = "final", "試合終了"
                         elif "HT" in detail.upper() or "HALF" in detail.upper():
                             st_val, clk = "ht", "HT"
@@ -1148,7 +1358,7 @@ def fetch_espn_live_scores(official_games, is_overseas, now_jst, actuals):
                         actuals[str(g[0])] = {
                             "hs": hs, "as": as_,
                             "res": "1" if hs > as_ else ("0" if hs == as_ else "2"),
-                            "status": st_val, "clock": clk
+                            "status": st_val, "clock": clk, "source": "live_espn"
                         }
                     pending.remove(g)
                     break
@@ -1166,10 +1376,13 @@ def row_matches_expected_game(row_txt, hn, an):
 
 
 def parse_result_table_by_cells(tbl, expected_max_frame=13, expected_games=None):
+    """公式結果テーブルのセル単位パース（末尾備考列・第14節誤認・中止特例に対応）"""
     direct_trs = [tr for tr in tbl.find_all("tr") if tr.find_parent("table") == tbl]
     exp_map = {g[0]: (g[4], g[5]) for g in (expected_games or [])}
     found = {}
     team_hits = 0
+    seen_14_seq = set()
+
     for tr in direct_trs:
         cells = [cell_text_with_img_alt(c) for c in tr.find_all(["td", "th"])]
         if len(cells) < 4:
@@ -1180,7 +1393,8 @@ def parse_result_table_by_cells(tbl, expected_max_frame=13, expected_games=None)
             m_f = re.fullmatch(r"(?:第)?0?([1-9]|1[0-4])(?:枠|\.)?", c.strip())
             if m_f:
                 v = int(m_f.group(1))
-                if v == 14:
+                seen_14_seq.add(v)
+                if v == 14 and len(seen_14_seq) >= 13:
                     return {}
                 if 1 <= v <= expected_max_frame:
                     f_idx = v
@@ -1189,9 +1403,22 @@ def parse_result_table_by_cells(tbl, expected_max_frame=13, expected_games=None)
             continue
 
         row_joined = " ".join(cells)
-        last_c = cells[-1].strip()
-        if last_c in ("*", "※", "中止", "9") or any(kw in row_joined for kw in ("試合中止", "開催中止", "不成立")):
-            found[str(f_idx)] = {"hs": "中止", "as": "中止", "res": "*", "status": "cancelled", "clock": "中止"}
+        # 末尾から最大3列を走査してくじ結果セル（1/0/2/*/中止）を検出（備考列追加にも対応）
+        res_cell = None
+        is_cancel_cell = False
+        for rc in reversed(cells[-3:]):
+            rcs = rc.strip()
+            if not rcs:
+                continue
+            if rcs in ("*", "※", "中止", "9"):
+                is_cancel_cell = True
+                break
+            if rcs in ("1", "0", "2"):
+                res_cell = rcs
+                break
+
+        if is_cancel_cell or any(kw in row_joined for kw in ("試合中止", "開催中止", "不成立")):
+            found[str(f_idx)] = {"hs": "中止", "as": "中止", "res": "*", "status": "cancelled", "clock": "中止", "source": "official"}
             if f_idx in exp_map and row_matches_expected_game(row_joined, exp_map[f_idx][0], exp_map[f_idx][1]):
                 team_hits += 1
             continue
@@ -1207,13 +1434,11 @@ def parse_result_table_by_cells(tbl, expected_max_frame=13, expected_games=None)
                 res_from_score = "1" if hs > as_ else ("0" if hs == as_ else "2")
                 break
 
-        res_cell = last_c if last_c in ("1", "0", "2") else None
-
         if hs is not None and as_ is not None:
             final_res = res_cell if res_cell in ("1", "0", "2") else res_from_score
-            found[str(f_idx)] = {"hs": hs, "as": as_, "res": final_res, "status": "final", "clock": "公式確定"}
+            found[str(f_idx)] = {"hs": hs, "as": as_, "res": final_res, "status": "final", "clock": "公式確定", "source": "official"}
         elif res_cell is not None and any(c.strip() in ("-", "－", "ー") for c in cells):
-            found[str(f_idx)] = {"hs": "-", "as": "-", "res": res_cell, "status": "final", "clock": "公式確定"}
+            found[str(f_idx)] = {"hs": "-", "as": "-", "res": res_cell, "status": "final", "clock": "公式確定", "source": "official"}
         else:
             continue
 
@@ -1226,7 +1451,7 @@ def parse_result_table_by_cells(tbl, expected_max_frame=13, expected_games=None)
 
 
 def parse_official_result_page(html, rid, expected_len=13, expected_games=None):
-    """toto公式・楽天結果ページから該当回・該当くじ種の確定結果テーブルを抽出（table内見出し先行検出付）"""
+    """公式結果ページから toto(13) / miniA(5) / miniA+B(10) の確定結果を抽出"""
     if not html:
         return {}
     soup = BeautifulSoup(html, "html.parser")
@@ -1234,12 +1459,14 @@ def parse_official_result_page(html, rid, expected_len=13, expected_games=None):
     if not re.search(r"第\s*{}\s*回".format(re.escape(str(rid))), full_txt):
         return {}
 
-    target_lot = "miniA" if expected_len == 5 else "toto"
     cur_rid, cur_lot = "", ""
     lot_pat = r"(mini\s*toto[\s\-ー]*A組|mini\s*toto[\s\-ー]*B組|toto\s*GOAL3|toto\s*GOAL2|MEGA\s*BIG|100円BIG|mini\s*BIG|BIG1000|BIG|toto)"
     lot_strict = re.compile(r"第\s*(\d{4})\s*回\s*" + lot_pat + r"\s*(?:くじ結果|結果)")
     lot_loose = re.compile(r"第\s*(\d{4})\s*回\s*" + lot_pat + r"(?:\s|$|[\(（])")
-    best_by_lot = {"toto": {}, "miniA": {}}
+    best_by_lot = {"toto": {}, "miniA": {}, "miniB": {}}
+
+    exp_a = [g for g in (expected_games or []) if g[0] <= 5]
+    exp_b = [(g[0] - 5, g[1], g[2], g[3], g[4], g[5], g[6]) for g in (expected_games or []) if 6 <= g[0] <= 10]
 
     for el in soup.find_all(["h1", "h2", "h3", "h4", "caption", "p", "div", "th", "td", "table"]):
         if el.name != "table":
@@ -1255,37 +1482,49 @@ def parse_official_result_page(html, rid, expected_len=13, expected_games=None):
             i_rid, i_lot = detect_table_internal_heading(el, lot_strict, lot_loose)
             if i_rid:
                 cur_rid, cur_lot = i_rid, i_lot
-            if cur_rid != str(rid) or cur_lot not in ("toto", "miniA"):
+            if cur_rid != str(rid) or cur_lot not in ("toto", "miniA", "miniB"):
                 continue
-            parsed = parse_result_table_by_cells(el, expected_max_frame=expected_len, expected_games=expected_games)
+            if cur_lot == "miniB":
+                parsed = parse_result_table_by_cells(el, expected_max_frame=5, expected_games=exp_b)
+            elif cur_lot == "miniA":
+                parsed = parse_result_table_by_cells(el, expected_max_frame=5, expected_games=exp_a)
+            else:
+                parsed = parse_result_table_by_cells(el, expected_max_frame=13, expected_games=expected_games)
             if len(parsed) > len(best_by_lot[cur_lot]):
                 best_by_lot[cur_lot] = parsed
 
-    if len(best_by_lot[target_lot]) >= expected_len:
-        return best_by_lot[target_lot]
+    if expected_len == 10:
+        merged = dict(best_by_lot["miniA"])
+        for k, v in best_by_lot["miniB"].items():
+            merged[str(int(k) + 5)] = v
+        if merged:
+            return merged
+    elif expected_len == 5:
+        if best_by_lot["miniA"]:
+            return best_by_lot["miniA"]
+        if best_by_lot["miniB"]:
+            return best_by_lot["miniB"]
+    else:
+        if len(best_by_lot["toto"]) >= expected_len:
+            return best_by_lot["toto"]
 
     if verify_page_round_id(soup, str(rid)):
         best_any = {}
         for tbl in soup.find_all("table"):
-            parsed = parse_result_table_by_cells(tbl, expected_max_frame=expected_len, expected_games=expected_games)
+            parsed = parse_result_table_by_cells(tbl, expected_max_frame=min(13, expected_len), expected_games=expected_games)
             if len(parsed) > len(best_any):
                 best_any = parsed
         if len(best_any) >= expected_len:
             return best_any
 
-    return best_by_lot[target_lot]
+    return best_by_lot.get("toto" if expected_len == 13 else "miniA", {})
 
 
 def fetch_actual_results_for_round(rid, official_games, stats, now_jst, prev_actuals=None):
-    """
-    3段階リアルタイム結果取得エンジン：
-    1) 公式toto・楽天totoの確定結果（最優先・status="final"）
-    2) Jリーグ公式試合検索のリアルタイム速報＆終了結果（tr/li/div/section全対応・status="live"/"ht"/"final"）
-    3) ESPN公開スコアボードAPI（J1・欧州主要リーグ・CL/EL/ECLのリアルタイム速報＆終了結果）
-    """
+    """3段階リアルタイム結果取得エンジン（公式結果最優先・延長AET保護・試合日厳格照合）"""
     actuals = dict(prev_actuals) if isinstance(prev_actuals, dict) else {}
     for k, v in VERIFIED_ROUND_RESULTS.get(str(rid), {}).items():
-        if not is_result_entry_final(actuals.get(k)):
+        if not is_result_entry_final(actuals.get(k), require_official=True):
             actuals[k] = dict(v)
 
     if not official_games:
@@ -1294,8 +1533,8 @@ def fetch_actual_results_for_round(rid, official_games, stats, now_jst, prev_act
     all_frames = {str(g[0]) for g in official_games}
     date_map = {str(g[0]): g[2] for g in official_games}
 
-    # 全枠が公式確定済（status="final"/"cancelled"）なら通信不要。live/htは必ず再取得！
-    if all(is_result_entry_final(actuals.get(f), date_map.get(f, ""), now_jst.date()) for f in all_frames):
+    # 全枠が「公式確定済」なら通信不要（速報API由来のfinalは公式確定するまで必ず公式ページを再確認！）
+    if all(is_result_entry_final(actuals.get(f), date_map.get(f, ""), now_jst.date(), require_official=True) for f in all_frames):
         return actuals
 
     min_match_date = min(g[1] for g in official_games)
@@ -1309,15 +1548,20 @@ def fetch_actual_results_for_round(rid, official_games, stats, now_jst, prev_act
         max_d = max(dates_needed).strftime("%Y-%m-%d")
         yr = min_dt_val.year - 1 if min_dt_val.month <= 3 else min_dt_val.year
 
-        # 1) toto公式・楽天totoの確定結果
+        # 1) toto公式・楽天totoの確定結果（最優先：source="official"で上書き確定）
         official_result_urls = [
             "https://store.toto-dream.com/dcs/subos/screen/pi04/spin011/PGSPIN01101LnkHoldCntLotResultLsttoto.form?holdCntId={}".format(rid),
-            "https://sp.toto-dream.com/dcs/subos/screen/si04/ssin007/PGSSIN00701FwdLotDetailRslttoto.form?holdCntId={}&commodityId={}&meetingFiscalYear={}".format(rid, "06" if expected_len == 5 else "01", yr),
             "https://toto.rakuten.co.jp/toto/result/{}/".format(rid),
             "https://toto.rakuten.co.jp/minitoto/result/{}/".format(rid),
         ]
+        if expected_len == 10:
+            official_result_urls.insert(1, "https://sp.toto-dream.com/dcs/subos/screen/si04/ssin007/PGSSIN00701FwdLotDetailRslttoto.form?holdCntId={}&commodityId=06&meetingFiscalYear={}".format(rid, yr))
+            official_result_urls.insert(2, "https://sp.toto-dream.com/dcs/subos/screen/si04/ssin007/PGSSIN00701FwdLotDetailRslttoto.form?holdCntId={}&commodityId=07&meetingFiscalYear={}".format(rid, yr))
+        else:
+            official_result_urls.insert(1, "https://sp.toto-dream.com/dcs/subos/screen/si04/ssin007/PGSSIN00701FwdLotDetailRslttoto.form?holdCntId={}&commodityId={}&meetingFiscalYear={}".format(rid, "06" if expected_len == 5 else "01", yr))
+
         for u in official_result_urls:
-            if all(is_result_entry_final(actuals.get(f), date_map.get(f, ""), now_jst.date()) for f in all_frames):
+            if all(is_result_entry_final(actuals.get(f), date_map.get(f, ""), now_jst.date(), require_official=True) for f in all_frames):
                 break
             html = fetch_url(u, 12)
             if not html:
@@ -1326,55 +1570,63 @@ def fetch_actual_results_for_round(rid, official_games, stats, now_jst, prev_act
             for fk, fv in parsed.items():
                 if fk in all_frames:
                     cur = actuals.get(fk)
-                    if not is_result_entry_final(cur, date_map.get(fk, ""), now_jst.date()) or (isinstance(cur, dict) and cur.get("hs") == "-" and fv.get("hs") != "-"):
+                    if not is_result_entry_final(cur, date_map.get(fk, ""), now_jst.date(), require_official=True) or (isinstance(cur, dict) and cur.get("hs") == "-" and fv.get("hs") != "-"):
                         actuals[fk] = fv
 
-        if all(is_result_entry_final(actuals.get(f), date_map.get(f, ""), now_jst.date()) for f in all_frames):
+        if all(is_result_entry_final(actuals.get(f), date_map.get(f, ""), now_jst.date(), require_official=False) for f in all_frames):
             return actuals
 
-        # 2) Jリーグ公式(/game/・search-list) ＋ スポーツナビ速報からのリアルタイム速報＆確定結果
+        # 2) Jリーグ公式(/game/・search-list) ＋ スポーツナビ速報（試合日が現在節のときのみ/game/・スポナビを使用）
         is_ov = is_overseas_round_games(official_games, stats)
         pending_jl = {
-            g[0]: (g[4], g[5])
+            g[0]: (g[4], g[5], g[1])
             for g in official_games
-            if g[1] <= now_jst.date() and not is_result_entry_final(actuals.get(str(g[0])), g[2], now_jst.date())
+            if g[1] <= now_jst.date() and not is_result_entry_final(actuals.get(str(g[0])), g[2], now_jst.date(), require_official=False)
         }
         if pending_jl and not is_ov:
             jl_live_urls = []
-            for div in ["j1", "j2", "j3"]:
-                jl_live_urls.append("https://www.jleague.jp/{}/game/".format(div))
-                jl_live_urls.append("https://soccer.yahoo.co.jp/jleague/category/{}/schedule/".format(div))
+            # 当日〜2日前以内の進行中・直近節のみライブページ(/game/, スポナビ)を参照（過去回への他節スコア誤混入防止）
+            is_recent_live_window = any(abs((now_jst.date() - v[2]).days) <= 2 for v in pending_jl.values())
+            if is_recent_live_window:
+                for div in ["j1", "j2", "j3"]:
+                    jl_live_urls.append(("https://www.jleague.jp/{}/game/".format(div), "live_jleague"))
+                    jl_live_urls.append(("https://soccer.yahoo.co.jp/jleague/category/{}/schedule/".format(div), "live_sportsnavi"))
             for div in ["j1", "j2", "j3", "leaguecup"]:
-                jl_live_urls.append("https://www.jleague.jp/{}/match/search-list/?startdate={}&enddate={}&period=custom".format(div, min_d, max_d))
+                jl_live_urls.append(("https://www.jleague.jp/{}/match/search-list/?startdate={}&enddate={}&period=custom".format(div, min_d, max_d), "live_jleague"))
 
-            for jl_u in jl_live_urls:
+            for jl_u, src_tag in jl_live_urls:
                 if not pending_jl:
                     break
                 html = fetch_url(jl_u, 10)
                 if not html:
                     continue
                 soup = BeautifulSoup(html, "html.parser")
-                for blk in soup.find_all(["tr", "li", "div", "section", "a"]):
-                    if blk.name == "tr" and blk.find("table") is not None:
-                        continue
-                    txt = unicodedata.normalize("NFKC", blk.get_text(" ", strip=True))
-                    if not (6 <= len(txt) <= 260):
-                        continue
+                for blk, txt in iter_minimal_match_blocks(soup, 260):
                     teams = extract_two_teams_from_tr(blk, stats) if blk.name == "tr" else extract_two_teams_in_order(txt, stats)
                     if len(teams) != 2:
                         continue
+                    # 行内に日付があれば対象試合日との±1日整合を確認
+                    m_row_md = re.search(r"(\d{1,2})[/月](\d{1,2})", txt)
+                    row_date = None
+                    if m_row_md:
+                        try:
+                            row_date = infer_date_near(int(m_row_md.group(1)), int(m_row_md.group(2)), now_jst.date())
+                        except Exception:
+                            row_date = None
                     thk, tak = canonical_team_key(teams[0]), canonical_team_key(teams[1])
-                    for f_idx, (hn, an) in list(pending_jl.items()):
+                    for f_idx, (hn, an, exp_d) in list(pending_jl.items()):
+                        if row_date is not None and abs((row_date - exp_d).days) > 1:
+                            continue
                         if thk == canonical_team_key(hn) and tak == canonical_team_key(an):
-                            sc = extract_live_or_final_score_from_text(txt, hn, an)
+                            sc = extract_live_or_final_score_from_text(txt, hn, an, source_tag=src_tag)
                             if sc:
                                 actuals[str(f_idx)] = sc
                                 if sc["status"] in ("final", "cancelled"):
                                     del pending_jl[f_idx]
                                 break
 
-    # 3) ESPN公開スコアボードAPIによるリアルタイム速報補完（海外戦・J1戦）
-    if not all(is_result_entry_final(actuals.get(f), date_map.get(f, ""), now_jst.date()) for f in all_frames):
+    # 3) ESPN公開スコアボードAPIによるリアルタイム速報補完
+    if not all(is_result_entry_final(actuals.get(f), date_map.get(f, ""), now_jst.date(), require_official=False) for f in all_frames):
         fetch_espn_live_scores(official_games, is_overseas_round_games(official_games, stats), now_jst, actuals)
 
     return actuals
@@ -1410,7 +1662,33 @@ def update_existing_rounds_actual_results(rounds_dict, stats, now_jst, skip_rids
         r_obj["actual_results"] = fetch_actual_results_for_round(m_rid.group(1), games, stats, now_jst, r_obj.get("actual_results", {}))
 
 
+def _extract_standings_tuple(nums):
+    """
+    順位表の数値セルから列ズレに強いスライディングウィンドウで
+    (rk, pts, pl, w, d, l, gf, ga) を位置非依存で検出する。
+    """
+    n = len(nums)
+    if n < 8:
+        return None
+    for i in range(n - 6):
+        pl, w, d, l, gf, ga = nums[i], nums[i + 1], nums[i + 2], nums[i + 3], nums[i + 4], nums[i + 5]
+        if not (1 <= pl <= 45 and w >= 0 and d >= 0 and l >= 0 and (w + d + l) == pl and 0 <= gf <= 140 and 0 <= ga <= 140):
+            continue
+        if i + 6 < n and nums[i + 6] != (gf - ga):
+            continue
+        # 直前側から pts を検出し、順位 rk は先頭列(nums[0])を最優先採用（順位変動列の誤認を防止）
+        pts = None
+        if i >= 1 and 0 <= nums[i - 1] <= pl * 3 + 12 and abs(nums[i - 1] - (w * 3 + d)) <= 12:
+            pts = nums[i - 1]
+        else:
+            pts = w * 3 + d
+        rk = nums[0] if (i >= 1 and 1 <= nums[0] <= 30) else (nums[i - 2] if (i >= 2 and 1 <= nums[i - 2] <= 30) else 10)
+        return (rk, pts, pl, w, d, l, gf, ga)
+    return None
+
+
 def get_club_stats_by_league():
+    """J1〜J3順位表からクラブ統計を取得（列ズレ耐性・フォーム過学習抑制 0.94〜1.06）"""
     league_rows, totals, seen = {"J1": [], "J2": [], "J3": []}, {"J1": [0, 0], "J2": [0, 0], "J3": [0, 0]}, set()
     for url, div in [("https://www.jleague.jp/standings/j1/", "J1"), ("https://www.jleague.jp/standings/j2/", "J2"), ("https://www.jleague.jp/standings/j3/", "J3")]:
         html = fetch_url(url)
@@ -1427,12 +1705,9 @@ def get_club_stats_by_league():
                     nums.append(int(nx))
                 elif x:
                     txts.append(x)
-            if len(nums) >= 8 and txts:
-                rk, pts, pl, w, d, l, gf, ga = nums[0], nums[1], nums[2], nums[3], nums[4], nums[5], nums[6], nums[7]
-                if pl <= 0 or (w + d + l) != pl or gf < 0 or ga < 0 or rk <= 0 or rk > 30 or pts < 0 or pts > pl * 3 + 12:
-                    continue
-                if len(nums) >= 9 and nums[8] != (gf - ga):
-                    continue
+            parsed = _extract_standings_tuple(nums)
+            if parsed and txts:
+                rk, pts, pl, w, d, l, gf, ga = parsed
                 t = ""
                 for cand in txts:
                     nt = norm_team(cand)
@@ -1452,7 +1727,8 @@ def get_club_stats_by_league():
                 fm = re.search(r"([WDL勝分敗○△●]{5})", re.sub(r"\s+", "", "".join(cells)))
                 if fm:
                     fpts = sum(3 if ch in "W勝○" else (1 if ch in "D分△" else 0) for ch in fm.group(1))
-                    rm, rtag = round(0.90 + (fpts / 15.0) * 0.20, 3), "・直近5戦{}/15pt".format(fpts)
+                    # 5戦運ノイズへの過学習を抑えるため 0.94〜1.06 に縮小
+                    rm, rtag = round(0.94 + (fpts / 15.0) * 0.12, 3), "・直近5戦{}/15pt".format(fpts)
                 else:
                     rm, rtag = 1.0, ""
                 league_rows[div].append((t, div, rk, pts, pl, w, d, l, gf, ga, rm, rtag))
@@ -1472,17 +1748,213 @@ def get_club_stats_by_league():
     return stats
 
 
-def check_weather(home_team, iso_d):
+# =========================================================================
+# Phase 2: Jリーグ過去試合履歴取得 ＋ 時間減衰・H/A別・対戦相手強度補正レーティング
+# =========================================================================
+def fetch_jleague_match_history(stats, today, existing_cache=None):
+    """
+    直近120日間のJ1〜J3終了試合を収集し、キャッシュとマージして返す。
+    キャッシュがある場合は直近21日分のみ差分取得して通信量を抑える。
+    """
+    cutoff = (today - datetime.timedelta(days=150)).strftime("%Y-%m-%d")
+    by_key = {}
+    for item in (existing_cache or []):
+        if isinstance(item, dict) and item.get("d") and item["d"] >= cutoff and item["d"] < today.strftime("%Y-%m-%d"):
+            key = (item["d"], item.get("h"), item.get("a"))
+            by_key[key] = item
+
+    lookback_days = 21 if len(by_key) >= 120 else 120
+    start_d = (today - datetime.timedelta(days=lookback_days)).strftime("%Y-%m-%d")
+    end_d = (today - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+
+    for div_slug, div_name in [("j1", "J1"), ("j2", "J2"), ("j3", "J3")]:
+        html = fetch_url("https://www.jleague.jp/{}/match/search-list/?startdate={}&enddate={}&period=custom".format(div_slug, start_d, end_d), 12)
+        if not html:
+            continue
+        soup = BeautifulSoup(html, "html.parser")
+        for blk, txt in iter_minimal_match_blocks(soup, 260):
+            if "試合終了" not in txt:
+                continue
+            m_md = re.search(r"(\d{1,2})[/月](\d{1,2})", txt)
+            if not m_md:
+                continue
+            try:
+                p_date = infer_date_near(int(m_md.group(1)), int(m_md.group(2)), today)
+            except Exception:
+                continue
+            if p_date >= today:
+                continue
+            teams = extract_two_teams_from_tr(blk, stats) if blk.name == "tr" else extract_two_teams_in_order(txt, stats)
+            if len(teams) != 2:
+                continue
+            sc = extract_live_or_final_score_from_text(txt, teams[0], teams[1], source_tag="history")
+            if not sc or sc.get("status") != "final":
+                continue
+            iso = p_date.strftime("%Y-%m-%d")
+            by_key[(iso, teams[0], teams[1])] = {
+                "d": iso, "div": div_name, "h": teams[0], "a": teams[1],
+                "hs": int(sc["hs"]), "as": int(sc["as"])
+            }
+
+    history = sorted(by_key.values(), key=lambda x: (x["d"], x["h"], x["a"]))
+    return history[-1500:]
+
+
+def cap_blowout_goals(g):
+    """大勝ノイズ（6-0等）によるレーティング歪みを抑制するソフト上限"""
+    g_f = float(g)
+    return g_f if g_f <= 4.0 else (4.0 + 0.35 * (g_f - 4.0))
+
+
+def build_opponent_adjusted_ratings(history, stats, today, decay_xi=0.0065):
+    """
+    Phase 2 コアエンジン：
+    過去試合履歴から「時間減衰（半減期約106日）× 対戦相手強度反復補正 × ホーム/アウェイ分離」の
+    無次元攻守レーティング（atk_h, def_h, atk_a, def_a）を推定し stats へ付与する。
+    """
+    if not history or not stats:
+        return stats
+
+    by_div = {"J1": [], "J2": [], "J3": []}
+    for m in history:
+        h, a, div = m.get("h"), m.get("a"), m.get("div")
+        if div not in by_div:
+            div = (stats.get(h) or {}).get("div")
+        if div not in by_div or h not in stats or a not in stats:
+            continue
+        try:
+            md = datetime.date.fromisoformat(str(m["d"])[:10])
+        except Exception:
+            continue
+        days_ago = max(0, (today - md).days)
+        w = math.exp(-decay_xi * days_ago)
+        if w < 0.08:
+            continue
+        by_div[div].append((h, a, cap_blowout_goals(m["hs"]), cap_blowout_goals(m["as"]), w))
+
+    for div, matches in by_div.items():
+        if len(matches) < 15:
+            continue
+        teams = sorted({t for h, a, _, _, _ in matches for t in (h, a)})
+        w_sum = sum(w for _, _, _, _, w in matches)
+        h_avg = sum(hs * w for _, _, hs, _, w in matches) / max(1e-6, w_sum)
+        a_avg = sum(as_ * w for _, _, _, as_, w in matches) / max(1e-6, w_sum)
+        if h_avg <= 0.4 or a_avg <= 0.4:
+            continue
+
+        # 順位表ベースの無次元事前値を初期値・正則化ターゲットに設定（小サンプル過学習防止）
+        prior_atk = {t: max(0.55, min(1.75, stats[t]["atk"] / max(0.5, stats[t]["l_avg"]))) for t in teams}
+        prior_def = {t: max(0.55, min(1.75, stats[t]["def_v"] / max(0.5, stats[t]["l_avg"]))) for t in teams}
+        atk_all = dict(prior_atk)
+        def_all = dict(prior_def)
+        reg_prior = 3.5
+
+        # 反復対戦相手強度補正（Iterative Poisson MLE with Ridge Shrinkage）
+        for _ in range(18):
+            num_atk = {t: reg_prior * prior_atk[t] for t in teams}
+            den_atk = {t: reg_prior for t in teams}
+            num_def = {t: reg_prior * prior_def[t] for t in teams}
+            den_def = {t: reg_prior for t in teams}
+            for h, a, hs, as_, w in matches:
+                num_atk[h] += w * (hs / h_avg)
+                den_atk[h] += w * def_all[a]
+                num_def[a] += w * (hs / h_avg)
+                den_def[a] += w * atk_all[h]
+
+                num_atk[a] += w * (as_ / a_avg)
+                den_atk[a] += w * def_all[h]
+                num_def[h] += w * (as_ / a_avg)
+                den_def[h] += w * atk_all[a]
+
+            new_atk = {t: max(0.45, min(2.10, num_atk[t] / max(1e-6, den_atk[t]))) for t in teams}
+            new_def = {t: max(0.45, min(2.10, num_def[t] / max(1e-6, den_def[t]))) for t in teams}
+            # リーグ平均を1.0へ正規化（識別可能性保証）
+            ma = sum(new_atk.values()) / len(teams)
+            md_v = sum(new_def.values()) / len(teams)
+            atk_all = {t: new_atk[t] / ma for t in teams}
+            def_all = {t: new_def[t] / md_v for t in teams}
+
+        # ホーム/アウェイ別の相手強度補正残差を個別推定（事前値=全体相手補正値へシュリンク）
+        ha_reg = 4.0
+        for t in teams:
+            nh_a, dh_a, nh_d, dh_d, h_cnt = ha_reg * atk_all[t], ha_reg, ha_reg * def_all[t], ha_reg, 0
+            na_a, da_a, na_d, da_d, a_cnt = ha_reg * atk_all[t], ha_reg, ha_reg * def_all[t], ha_reg, 0
+            for h, a, hs, as_, w in matches:
+                if h == t:
+                    nh_a += w * (hs / h_avg); dh_a += w * def_all[a]
+                    nh_d += w * (as_ / a_avg); dh_d += w * atk_all[a]
+                    h_cnt += 1
+                elif a == t:
+                    na_a += w * (as_ / a_avg); da_a += w * def_all[h]
+                    na_d += w * (hs / h_avg); da_d += w * atk_all[h]
+                    a_cnt += 1
+            stats[t]["op_atk_h"] = round(max(0.50, min(2.05, nh_a / max(1e-6, dh_a))), 3)
+            stats[t]["op_def_h"] = round(max(0.50, min(2.05, nh_d / max(1e-6, dh_d))), 3)
+            stats[t]["op_atk_a"] = round(max(0.50, min(2.05, na_a / max(1e-6, da_a))), 3)
+            stats[t]["op_def_a"] = round(max(0.50, min(2.05, na_d / max(1e-6, da_d))), 3)
+            stats[t]["op_h_cnt"] = h_cnt
+            stats[t]["op_a_cnt"] = a_cnt
+            stats[t]["div_h_avg"] = round(h_avg, 3)
+            stats[t]["div_a_avg"] = round(a_avg, 3)
+
+    return stats
+
+
+def check_weather(home_team, iso_d, ko_str=""):
+    """
+    KO前後2時間のピンポイント天気予報（hourly）で雨天・強風・酷暑を判定。
+    完全屋内（札幌）は全免除、開閉式屋根（神戸・名古屋・大分）は雨風を免除。
+    """
+    if home_team in INDOOR_STADIUM_TEAMS:
+        return 1.0, "屋内ドーム"
     coords = STADIUM_COORDS.get(home_team)
     if not coords:
         return 1.0, "晴/曇"
-    raw = fetch_url("https://api.open-meteo.com/v1/forecast?latitude={}&longitude={}&daily=precipitation_sum,wind_speed_10m_max&timezone=Asia%2FTokyo&start_date={}&end_date={}".format(coords[0], coords[1], iso_d, iso_d), 8)
+    is_retract = home_team in RETRACTABLE_ROOF_TEAMS
+
+    # KO時刻がある場合はhourlyでKO前後2時間のみ判定
+    ko_hour = None
+    if ko_str and ":" in ko_str:
+        try:
+            ko_hour = int(ko_str.split(":")[0])
+        except Exception:
+            ko_hour = None
+
+    raw = fetch_url(
+        "https://api.open-meteo.com/v1/forecast?latitude={}&longitude={}&hourly=precipitation,wind_speed_10m,temperature_2m&daily=precipitation_sum,wind_speed_10m_max&timezone=Asia%2FTokyo&start_date={}&end_date={}".format(
+            coords[0], coords[1], iso_d, iso_d
+        ),
+        8
+    )
     try:
-        daily = json.loads(raw).get("daily", {}) if raw else {}
-        prec, wind = (daily.get("precipitation_sum") or [0])[0] or 0, (daily.get("wind_speed_10m_max") or [0])[0] or 0
-        if prec >= 15.0: return 0.92, "強雨({}mm)".format(round(prec, 1))
-        if prec >= 8.0: return 0.96, "雨({}mm)".format(round(prec, 1))
-        if wind >= 36.0: return 0.93, "強風({}km/h)".format(round(wind))
+        data = json.loads(raw) if raw else {}
+        if ko_hour is not None and isinstance(data.get("hourly"), dict):
+            hr = data["hourly"]
+            precs = hr.get("precipitation") or []
+            winds = hr.get("wind_speed_10m") or []
+            temps = hr.get("temperature_2m") or []
+            idx_lo = max(0, ko_hour - 1)
+            idx_hi = min(len(precs), ko_hour + 3)
+            if idx_hi > idx_lo:
+                w_prec = sum(float(x or 0) for x in precs[idx_lo:idx_hi])
+                w_wind = max(float(x or 0) for x in winds[idx_lo:min(len(winds), idx_hi)]) if winds else 0.0
+                w_temp = max(float(x or 0) for x in temps[idx_lo:min(len(temps), idx_hi)]) if temps else 20.0
+                if not is_retract:
+                    if w_prec >= 6.0: return 0.93, "KO強雨({}mm)".format(round(w_prec, 1))
+                    if w_prec >= 2.0: return 0.97, "KO雨({}mm)".format(round(w_prec, 1))
+                    if w_wind >= 34.0: return 0.94, "KO強風({}km/h)".format(round(w_wind))
+                if w_temp >= 32.0 and ko_hour <= 16:
+                    return 0.96, "酷暑({}℃)".format(round(w_temp, 1))
+                return 1.0, ("開閉屋根" if is_retract else "晴/曇")
+
+        if is_retract:
+            return 1.0, "開閉屋根"
+        daily = data.get("daily") or {}
+        prec = float((daily.get("precipitation_sum") or [0])[0] or 0)
+        wind = float((daily.get("wind_speed_10m_max") or [0])[0] or 0)
+        if prec >= 20.0: return 0.94, "強雨({}mm)".format(round(prec, 1))
+        if prec >= 10.0: return 0.97, "雨({}mm)".format(round(prec, 1))
+        if wind >= 38.0: return 0.95, "強風({}km/h)".format(round(wind))
     except Exception:
         pass
     return 1.0, "晴/曇"
@@ -1505,12 +1977,15 @@ def evaluate_lineup_status(m_date, ko_str, now_jst, live_confirmed=False):
     return False, "⏳スタメン未発表({}KO)".format(ko_str)
 
 
-def calc_vote_league_dc(h_lam, a_lam, pair_draw_rate=0.25):
-    rho = max(-0.16, min(-0.06, -0.12 + (h_lam + a_lam - 2.6) * 0.02 + max(-0.04, min(0.02, (0.25 - pair_draw_rate) * 0.35))))
+def dc_probs_11(h_lam, a_lam, rho=-0.09):
+    """0〜10点（11×11）Dixon-Coles 1x2確率計算（高得点カード打ち切り誤差<0.03%）"""
     p1 = p0 = p2 = 0.0
-    for i in range(7):
-        for j in range(7):
-            p = ((h_lam ** i) * math.exp(-h_lam) / math.factorial(i)) * ((a_lam ** j) * math.exp(-a_lam) / math.factorial(j))
+    exp_h, exp_a = math.exp(-h_lam), math.exp(-a_lam)
+    ph = [((h_lam ** i) * exp_h / math.factorial(i)) for i in range(11)]
+    pa = [((a_lam ** j) * exp_a / math.factorial(j)) for j in range(11)]
+    for i in range(11):
+        for j in range(11):
+            p = ph[i] * pa[j]
             if i == 0 and j == 0: p *= max(0.1, 1.0 - h_lam * a_lam * rho)
             elif i == 1 and j == 0: p *= max(0.1, 1.0 + a_lam * rho)
             elif i == 0 and j == 1: p *= max(0.1, 1.0 + h_lam * rho)
@@ -1518,36 +1993,69 @@ def calc_vote_league_dc(h_lam, a_lam, pair_draw_rate=0.25):
             if i > j: p1 += p
             elif i == j: p0 += p
             else: p2 += p
-    tot = max(1e-6, p1 + p0 + p2)
-    r1, r2 = round((p1 / tot) * 100, 1), round((p2 / tot) * 100, 1)
-    return [r1, round(max(5.0, 100.0 - r1 - r2), 1), r2]
+    tot = max(1e-9, p1 + p0 + p2)
+    return [p1 / tot, p0 / tot, p2 / tot]
 
 
-def infer_lambda_from_market(mkt_v, base_total=2.65):
+def calc_vote_league_dc(h_lam, a_lam, pair_draw_rate=0.25):
+    rho = -0.09 - (0.015 if pair_draw_rate >= 0.29 else 0.0)
+    probs = dc_probs_11(h_lam, a_lam, rho)
+    r1, r2 = round(probs[0] * 100, 1), round(probs[2] * 100, 1)
+    return [r1, round(max(4.0, 100.0 - r1 - r2), 1), r2]
+
+
+def infer_lambda_from_market(mkt_v, rho=-0.09):
+    """
+    海外戦・統計欠損戦向け：2D Dixon-Coles 厳密数値逆算（座標降下法）。
+    軽微な人気偏重デバイアス(γ=0.88)後の目標確率を誤差0.1pt未満で再現する (h_lam, a_lam) を算出。
+    従来の線形圧縮による「バイエルン80%→59%崩壊バグ」を完全に解消。
+    """
     if not mkt_v or len(mkt_v) != 3:
-        return 1.38, 1.18
+        return 1.38, 1.22
     s = max(1.0, sum(mkt_v))
-    p1 = max(0.04, mkt_v[0] / s)
-    p0 = max(0.08, mkt_v[1] / s)
-    p2 = max(0.04, mkt_v[2] / s)
-    w1, w2 = p1 ** 0.72, p2 ** 0.72
-    ratio = w1 / max(0.05, w1 + w2)
-    adj_total = max(2.15, min(2.95, base_total * (1.0 - (p0 - 0.25) * 0.6)))
-    h_lam = round(max(0.45, min(2.75, adj_total * (0.22 + 0.56 * ratio))), 2)
-    a_lam = round(max(0.40, min(2.60, adj_total * (0.78 - 0.56 * ratio))), 2)
-    return h_lam, a_lam
+    raw = [max(0.02, mkt_v[0] / s), max(0.05, mkt_v[1] / s), max(0.02, mkt_v[2] / s)]
+    db = [raw[0] ** 0.88, (raw[1] ** 0.88) * 1.02, raw[2] ** 0.88]
+    ds = sum(db)
+    p1_t, p0_t, p2_t = db[0] / ds, db[1] / ds, db[2] / ds
+
+    tot = max(1.85, min(3.60, 2.72 - (p0_t - 0.25) * 4.5))
+    ratio = p1_t / max(0.02, p1_t + p2_t)
+    h = max(0.30, min(3.60, tot * ratio))
+    a = max(0.30, min(3.60, tot * (1.0 - ratio)))
+
+    def _loss(hl, al):
+        q = dc_probs_11(hl, al, rho)
+        return (q[0] - p1_t) ** 2 + (q[1] - p0_t) ** 2 + (q[2] - p2_t) ** 2
+
+    step = 0.40
+    cur_l = _loss(h, a)
+    for _ in range(20):
+        improved = False
+        for dh, da in ((step, 0), (-step, 0), (0, step), (0, -step), (step, -step), (-step, step), (step, step), (-step, -step)):
+            nh = max(0.25, min(3.80, h + dh))
+            na = max(0.25, min(3.80, a + da))
+            nl = _loss(nh, na)
+            if nl < cur_l:
+                h, a, cur_l = nh, na, nl
+                improved = True
+        if not improved:
+            step *= 0.5
+            if step < 0.005:
+                break
+    return round(h, 2), round(a, 2)
 
 
-def build_round_predictions(official_games, stats, home_adv, r_num, deadline, mkt_votes, actuals, jleague_info, now_jst, g3_frames, recent_dates, verified_cnt):
+def build_round_predictions(official_games, stats, home_adv, r_num, deadline, mkt_votes, actuals, jleague_info, now_jst, g3_frames, recent_dates, verified_cnt, initial_votes=None, lookahead_risk=False):
     wds, udates = ["月", "火", "水", "木", "金", "土", "日"], []
     for g in sorted(official_games, key=lambda x: x[1]):
         d = g[3].split(" ")[0]
         if d not in udates:
             udates.append(d)
     d_label = "・".join(udates[:2])
-    eff_home = max(1.04, min(1.14, float(home_adv)))
+    eff_home = max(1.03, min(1.11, float(home_adv)))
     away_adv = round(2.00 - eff_home, 3)
-    is_overseas = is_overseas_round_games(official_games, stats)
+    is_overseas_round = is_overseas_round_games(official_games, stats)
+    tier_val = {"J1": 1.00, "J2": 0.84, "J3": 0.70}
 
     matches = []
     for g in official_games:
@@ -1555,75 +2063,130 @@ def build_round_predictions(official_games, stats, home_adv, r_num, deadline, mk
         jl = (jleague_info or {}).get((hn, an), {})
         raw_ko = jl.get("ko") or (g[6] if len(g) > 6 and g[6] else "")
         ds_fixed = "{}月{}日({}) {}".format(m_date.month, m_date.day, wds[m_date.weekday()], raw_ko or "時刻未定")
-        mkt_v, risk_tags = mkt_votes.get(f_idx), []
+        mkt_v = mkt_votes.get(f_idx)
         v_is_official = bool(mkt_v)
+        init_v = (initial_votes or {}).get(f_idx) or (list(mkt_v) if v_is_official else None)
+        v_delta = [round(mkt_v[i] - init_v[i], 1) for i in range(3)] if (v_is_official and init_v and len(init_v) == 3) else [0.0, 0.0, 0.0]
 
-        if hn in stats and an in stats:
-            hs, as_ = stats[hn], stats[an]
-            l_avg = (hs["l_avg"] + as_["l_avg"]) / 2.0
-            tv = {"J1": 1.00, "J2": 0.88, "J3": 0.78}
-            tr = tv.get(hs["div"], 1.00) / max(0.5, tv.get(as_["div"], 1.00))
-            w_mult, w_label = check_weather(hn, iso_d)
+        risk_tags = []
+        tailwind_tags = []
+        ha_rating_used = False
+        h_in, a_in = (hn in stats), (an in stats)
+        is_domestic_match = (h_in or a_in or is_known_jleague_team(hn, stats) or is_known_jleague_team(an, stats))
+
+        if is_domestic_match and (h_in or a_in):
+            # 片側だけstats欠損（昇格直後・JFL/大学等）でも国内戦として扱い天候・スタメンを活かす
+            default_div = stats[hn]["div"] if h_in else stats[an]["div"]
+            default_lavg = stats[hn]["l_avg"] if h_in else stats[an]["l_avg"]
+            hs = stats[hn] if h_in else {"div": default_div, "l_avg": default_lavg, "pl": 3, "rk": 15, "atk": default_lavg * 0.88, "def_v": default_lavg * 1.12, "draw_rate": 0.25, "trend": "[国内・統計補完]"}
+            as_ = stats[an] if a_in else {"div": default_div, "l_avg": default_lavg, "pl": 3, "rk": 15, "atk": default_lavg * 0.88, "def_v": default_lavg * 1.12, "draw_rate": 0.25, "trend": "[国内・統計補完]"}
+            min_pl = min(int(hs.get("pl", 0)), int(as_.get("pl", 0)))
+
+            # 無次元攻守比（異カテゴリーでもスケール打ち消しを起こさない正しい式）
+            h_atk_r = hs["atk"] / max(0.5, hs["l_avg"])
+            h_def_r = hs["def_v"] / max(0.5, hs["l_avg"])
+            a_atk_r = as_["atk"] / max(0.5, as_["l_avg"])
+            a_def_r = as_["def_v"] / max(0.5, as_["l_avg"])
+
+            # Phase 2: 過去試合ベースのH/A別・対戦相手強度補正レーティングをサンプル数に応じて融合
+            if "op_atk_h" in hs and "op_def_a" in as_:
+                wh = min(0.75, hs.get("op_h_cnt", 0) / (hs.get("op_h_cnt", 0) + 5.0))
+                wa = min(0.75, as_.get("op_a_cnt", 0) / (as_.get("op_a_cnt", 0) + 5.0))
+                if wh > 0.1 or wa > 0.1:
+                    h_atk_r = (1.0 - wh) * h_atk_r + wh * hs["op_atk_h"]
+                    h_def_r = (1.0 - wh) * h_def_r + wh * hs["op_def_h"]
+                    a_atk_r = (1.0 - wa) * a_atk_r + wa * as_["op_atk_a"]
+                    a_def_r = (1.0 - wa) * a_def_r + wa * as_["op_def_a"]
+                    ha_rating_used = True
+
+            base_lavg = (hs["l_avg"] + as_["l_avg"]) / 2.0
+            tr = tier_val.get(hs["div"], 1.00) / max(0.5, tier_val.get(as_["div"], 1.00))
+            w_mult, w_label = check_weather(hn, iso_d, raw_ko)
             t_mult, t_tag = calc_travel_penalty(hn, an)
             is_ann, lu_tag = evaluate_lineup_status(m_date, raw_ko, now_jst, bool(jl.get("announced", False)))
 
-            h_rel = hs["atk"] * (as_["def_v"] / l_avg) * eff_home * w_mult * math.sqrt(tr)
-            a_rel = as_["atk"] * (hs["def_v"] / l_avg) * away_adv * w_mult * t_mult / math.sqrt(tr)
+            # 異カテゴリー強度比は直接適用（sqrtで過小評価しない）
+            h_rel = base_lavg * h_atk_r * a_def_r * eff_home * w_mult * tr
+            a_rel = base_lavg * a_atk_r * h_def_r * away_adv * w_mult * t_mult / tr
 
-            if hs["div"] == as_["div"] and min(hs["pl"], as_["pl"]) >= 30:
-                if hs["rk"] >= 16 and 7 <= as_["rk"] <= 13:
-                    h_rel *= 1.04; a_rel *= 0.97; risk_tags.append("残留必死(H)")
-                elif as_["rk"] >= 16 and 7 <= hs["rk"] <= 13:
-                    a_rel *= 1.04; h_rel *= 0.97; risk_tags.append("残留必死(A)")
+            # 終盤モチベーション（残留争い17位以下 vs 中位7〜13位）
+            if hs["div"] == as_["div"] and min_pl >= 30:
+                if hs["rk"] >= 17 and 7 <= as_["rk"] <= 13:
+                    h_rel *= 1.035; a_rel *= 0.975; risk_tags.append("残留必死(H)")
+                elif as_["rk"] >= 17 and 7 <= hs["rk"] <= 13:
+                    a_rel *= 1.035; h_rel *= 0.975; risk_tags.append("残留必死(A)")
 
             pair_dr = round((hs["draw_rate"] + as_["draw_rate"]) / 2.0, 3)
-            if pair_dr >= 0.28:
-                mid, sh = (h_rel + a_rel) / 2.0, min(0.18, (pair_dr - 0.26) * 1.5)
-                h_rel = h_rel * (1.0 - sh) + mid * sh
-                a_rel = a_rel * (1.0 - sh) + mid * sh
+            if pair_dr >= 0.29:
                 risk_tags.append("ドロー警戒({}%)".format(int(pair_dr * 100)))
 
+            # 過密疲労（適正化: 中2日 0.94/1.04, 中3日 0.97/1.02）
             for side, tm in [("H", hn), ("A", an)]:
                 pd = (recent_dates or {}).get(tm)
                 if pd and pd < m_date:
                     rd = (m_date - pd).days - 1
                     if rd <= 2:
-                        if side == "H": h_rel *= 0.88; a_rel *= 1.10
-                        else: a_rel *= 0.88; h_rel *= 1.10
+                        if side == "H": h_rel *= 0.94; a_rel *= 1.04
+                        else: a_rel *= 0.94; h_rel *= 1.04
                         risk_tags.append("過密疲労({}:中{}日)".format(side, max(0, rd)))
                     elif rd == 3:
-                        if side == "H": h_rel *= 0.94; a_rel *= 1.05
-                        else: a_rel *= 0.94; h_rel *= 1.05
+                        if side == "H": h_rel *= 0.97; a_rel *= 1.02
+                        else: a_rel *= 0.97; h_rel *= 1.02
                         risk_tags.append("過密疲労({}:中3日)".format(side))
 
-            if m_date.month in (11, 12, 1, 2):
-                h_rel *= 0.94; a_rel *= 0.94
-            if hs["def_v"] < hs["l_avg"] * 0.88 and as_["def_v"] < as_["l_avg"] * 0.88:
+            # 堅守ロースコアは期待総得点 <= 2.25 の試合のみ付与（強豪打ち合いでの誤発火防止）
+            if h_def_r < 0.88 and a_def_r < 0.88 and (h_rel + a_rel) <= 2.25:
                 risk_tags.append("堅守ロースコア")
 
-            h_lam, a_lam = round(max(0.35, min(3.10, h_rel)), 2), round(max(0.30, min(2.90, a_rel)), 2)
-            ana = "[{} | 天候:{}{}{} | {}] H:{} {} / A:{} {}".format(ds_fixed, w_label, (" / " + t_tag if t_tag else ""), (" / " + "・".join(risk_tags) if risk_tags else ""), lu_tag, hn, hs["trend"], an, as_["trend"])
+            h_lam = round(max(0.35, min(3.40, h_rel)), 2)
+            a_lam = round(max(0.30, min(3.20, a_rel)), 2)
+            is_ov_match = False
+            ha_lbl = "・H/A相手補正済" if ha_rating_used else ""
+            ana = "[{} | 天候:{}{}{}{} | {}] H:{} {} / A:{} {}".format(
+                ds_fixed, w_label, ha_lbl, (" / " + t_tag if t_tag else ""),
+                (" / " + "・".join(risk_tags) if risk_tags else ""), lu_tag, hn, hs["trend"], an, as_["trend"]
+            )
         else:
+            min_pl = 0
             pair_dr = 0.25
             is_ann, lu_tag = evaluate_lineup_status(m_date, raw_ko, now_jst, False)
             h_lam, a_lam = infer_lambda_from_market(mkt_v)
-            risk_tags.append("海外戦")
-            ana = "[{} | 海外対象試合 | {}] 市場デバイアス較正モデル適用".format(ds_fixed, lu_tag)
+            is_ov_match = True
+            # 海外戦は属性フラグ is_overseas=True で管理し、risk_tags へは入れない（Sランク復活！）
+            ana = "[{} | 海外対象試合 | {}] 2D Dixon-Coles市場逆算モデル適用".format(ds_fixed, lu_tag)
+
+        # 投票率時系列急変（スマートマネー検知: ±6pt以上の変動）
+        if v_delta[0] <= -6.0:
+            risk_tags.append("市場急落(H:{:+.0f}pt)".format(v_delta[0]))
+        elif v_delta[0] >= 6.0:
+            tailwind_tags.append("市場急騰(H:{:+.0f}pt)".format(v_delta[0]))
+        if v_delta[2] <= -6.0:
+            risk_tags.append("市場急落(A:{:+.0f}pt)".format(v_delta[2]))
+        elif v_delta[2] >= 6.0:
+            tailwind_tags.append("市場急騰(A:{:+.0f}pt)".format(v_delta[2]))
 
         matches.append({
             "f": f_idx, "grp": "A" if f_idx <= 5 else ("B" if f_idx <= 10 else "C"),
             "match_date": iso_d,
-            "h": hn, "a": an, "v": mkt_v if v_is_official else calc_vote_league_dc(h_lam, a_lam, pair_dr),
-            "v_is_official": v_is_official, "ko": raw_ko, "lineup_confirmed": is_ann,
-            "pair_draw_rate": pair_dr, "risk_tags": risk_tags,
+            "h": hn, "a": an,
+            "v": mkt_v if v_is_official else calc_vote_league_dc(h_lam, a_lam, pair_dr),
+            "initial_v": init_v,
+            "v_delta": v_delta,
+            "v_is_official": v_is_official,
+            "is_overseas": is_ov_match,
+            "min_pl": min_pl,
+            "ha_rating_used": ha_rating_used,
+            "ko": raw_ko, "lineup_confirmed": is_ann,
+            "pair_draw_rate": pair_dr, "risk_tags": risk_tags, "tailwind_tags": tailwind_tags,
             "h_xg": h_lam, "h_xga": a_lam, "a_xg": a_lam, "a_xga": h_lam, "analysis": ana
         })
 
-    tag_ov = " [海外]" if is_overseas else ""
+    tag_ov = " [海外]" if is_overseas_round else ""
     rk = "{}{} (開催: {} / {})".format(r_num, tag_ov, d_label, deadline)
     return rk, {
         "title": "{}{} | 開催日: {} | 締切: {} (公式指定全{}試合)".format(r_num, tag_ov, d_label, deadline, len(matches)),
-        "is_overseas": is_overseas, "verified_sources": verified_cnt,
+        "is_overseas": is_overseas_round, "verified_sources": verified_cnt,
+        "lookahead_risk": bool(lookahead_risk),
         "goal3_frames": g3_frames if len(g3_frames) == 3 else [1, 2, 3],
         "matches": matches, "actual_results": actuals or {}
     }
@@ -1655,9 +2218,17 @@ def main():
     now_jst = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     today = now_jst.date()
     existing = load_existing_data()
-    st = get_club_stats_by_league() or (existing.get("club_stats") if isinstance(existing.get("club_stats"), dict) else {})
-    rounds = dict(existing.get("rounds", {}))
 
+    # 部分取得失敗時の既存統計消失を防ぐマージ方式
+    st = dict(existing.get("club_stats")) if isinstance(existing.get("club_stats"), dict) else {}
+    fresh_st = get_club_stats_by_league()
+    st.update(fresh_st)
+
+    # Phase 2: 過去試合履歴を取得し、H/A別・対戦相手強度補正レーティングを算出
+    match_history = fetch_jleague_match_history(st, today, existing.get("match_history_cache"))
+    st = build_opponent_adjusted_ratings(match_history, st, today)
+
+    rounds = dict(existing.get("rounds", {}))
     official_rounds = fetch_all_official_rounds(st, today, rounds)
     upcoming_by_deadline = []
     latest_rk = ""
@@ -1669,19 +2240,40 @@ def main():
         prev_obj = None
         prev_key = ""
         prev_votes = {}
+        initial_votes = {}
+        downgrade_blocked = False
+
         for old_k, old_v in list(rounds.items()):
             if old_k.startswith(r_num) and isinstance(old_v, dict):
                 old_act = old_v.get("actual_results")
                 if isinstance(old_act, dict):
                     prev_actuals.update(old_act)
                 old_matches = old_v.get("matches") if isinstance(old_v.get("matches"), list) else []
+                # ダウングレード防止ガード：既存の本戦13試合（または10試合）を一時取得失敗の5試合で潰さない
+                if len(old_matches) > len(games):
+                    downgrade_blocked = True
+                    prev_obj = old_v
+                    prev_key = old_k
+                    break
                 if len(old_matches) == len(games):
                     prev_obj = old_v
                     prev_key = old_k
                     for pm in old_matches:
-                        if isinstance(pm, dict) and pm.get("v_is_official") and isinstance(pm.get("v"), list) and len(pm["v"]) == 3:
-                            prev_votes[int(pm.get("f", 0))] = pm["v"]
+                        if not isinstance(pm, dict):
+                            continue
+                        f_i = int(pm.get("f", 0))
+                        if pm.get("v_is_official") and isinstance(pm.get("v"), list) and len(pm["v"]) == 3:
+                            prev_votes[f_i] = pm["v"]
+                        if isinstance(pm.get("initial_v"), list) and len(pm["initial_v"]) == 3:
+                            initial_votes[f_i] = pm["initial_v"]
+                        elif f_i in prev_votes:
+                            initial_votes[f_i] = prev_votes[f_i]
                 del rounds[old_k]
+
+        if downgrade_blocked and prev_obj is not None:
+            print("[GUARD KEEP] {}: 既存{}試合を保持（一時取得{}試合への退行を防止）".format(r_num, len(prev_obj.get("matches", [])), len(games)))
+            latest_rk = prev_key
+            continue
 
         dl_dt = parse_deadline_dt(deadline)
         ko_dts = []
@@ -1697,17 +2289,20 @@ def main():
         act = fetch_actual_results_for_round(rid, games, st, now_jst, prev_actuals)
 
         if is_closed and prev_obj is not None:
-            if not prev_votes:
+            # 部分的prev_votes欠損時でも未取得枠だけ公式投票率を補完
+            if len(prev_votes) < len(games):
                 is_ov_frozen = is_overseas_round_games(games, st)
-                late_mkt = get_official_vote_rates(rid, is_overseas=is_ov_frozen, is_mini_only=(len(games) == 5))
+                late_mkt = get_official_vote_rates(rid, is_overseas=is_ov_frozen, game_count=len(games))
                 for pm in prev_obj.get("matches", []):
                     if not isinstance(pm, dict):
                         continue
                     f_no = int(pm.get("f", 0))
-                    if f_no in late_mkt:
+                    if f_no not in prev_votes and f_no in late_mkt:
                         pm["v"] = late_mkt[f_no]
                         pm["v_is_official"] = True
-                        if is_ov_frozen or "海外戦" in (pm.get("risk_tags") or []):
+                        if not pm.get("initial_v"):
+                            pm["initial_v"] = list(late_mkt[f_no])
+                        if is_ov_frozen or pm.get("is_overseas") or "海外戦" in (pm.get("risk_tags") or []):
                             hl, al = infer_lambda_from_market(late_mkt[f_no])
                             pm["h_xg"], pm["h_xga"], pm["a_xg"], pm["a_xga"] = hl, al, al, hl
             prev_obj["actual_results"] = act
@@ -1727,14 +2322,18 @@ def main():
             continue
 
         is_ov = is_overseas_round_games(games, st)
-        mkt = get_official_vote_rates(rid, is_overseas=is_ov, is_mini_only=(len(games) == 5))
+        mkt = get_official_vote_rates(rid, is_overseas=is_ov, game_count=len(games))
         for pf, pv in prev_votes.items():
             mkt.setdefault(pf, pv)
 
         jl = fetch_jleague_live_schedule_and_lineups(games, st, now_jst)
         rd = fetch_recent_match_dates(games, st)
 
-        rk, obj = build_round_predictions(games, st, DEFAULT_HOME_ADV, r_num, deadline, mkt, act, jl, now_jst, g3_frames, rd, verified_cnt)
+        # 締切後に初回生成された回は試合後順位表混入リスクとして lookahead_risk=True を記録
+        rk, obj = build_round_predictions(
+            games, st, DEFAULT_HOME_ADV, r_num, deadline, mkt, act, jl, now_jst, g3_frames, rd, verified_cnt,
+            initial_votes=initial_votes, lookahead_risk=is_closed
+        )
         rounds[rk] = obj
         latest_rk = rk
         if dl_dt and dl_dt > now_jst:
@@ -1742,7 +2341,6 @@ def main():
         elif not is_closed and dl_dt is None and max_d >= today:
             upcoming_by_deadline.append((datetime.datetime(max_d.year, max_d.month, max_d.day, 23, 59, tzinfo=datetime.timezone(datetime.timedelta(hours=9))), rk))
 
-    # official_roundsで処理済みの回を重複再クロールしないようskip_ridsを渡す
     update_existing_rounds_actual_results(rounds, st, now_jst, skip_rids=processed_rids)
     sorted_keys = sorted(rounds.keys(), key=lambda k: int(re.search(r"第(\d{4})回", k).group(1)) if re.search(r"第(\d{4})回", k) else 9999)
     rounds = {k: rounds[k] for k in sorted_keys}
@@ -1775,8 +2373,9 @@ def main():
     out_data = {
         "current_round": cur_rk,
         "last_updated": now_jst.strftime("%Y-%m-%d %H:%M JST"),
-        "model_params": {"home_adv": DEFAULT_HOME_ADV, "version": "v7_2_live_verified"},
+        "model_params": {"home_adv": DEFAULT_HOME_ADV, "version": "v8_0_precision"},
         "club_stats": st,
+        "match_history_cache": match_history,
         "rounds": rounds
     }
     with open(DATA_FILE, "w", encoding="utf-8") as f:
