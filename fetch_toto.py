@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 
 DATA_FILE = "data.json"
 HTML_FILE = "index.html"
-DEFAULT_HOME_ADV = 1.07  # v8.0 予測精度フル改修（Phase1+Phase2: H/A別・相手強度補正・時間減衰レーティング＋海外戦2D DC厳密逆算＋miniB対応＋全43件監査修正）
+DEFAULT_HOME_ADV = 1.07  # v8.1 ライブ速報停止バグ修正（downgrade時結果スキップ解消・速報マージ優劣判定・ESPN短縮名&2部補完）
 
 # J1〜J3全60クラブ（＋昇格候補）のスタジアム座標
 STADIUM_COORDS = {
@@ -102,15 +102,15 @@ TEAM_EN_TOKENS = {
     "マンチェスターユナイテッド": ["manchester united", "man utd"], "マンチェスターU": ["manchester united", "man utd"], "マンU": ["manchester united", "man utd"],
     "チェルシー": ["chelsea"], "トッテナム": ["tottenham", "spurs"], "トットナム": ["tottenham", "spurs"],
     "アストン": ["aston villa"], "ニューカッスル": ["newcastle"], "ブライトン": ["brighton"],
-    "ウェストハム": ["west ham"], "クリスタルパレス": ["crystal palace"], "ブレントフォード": ["brentford"],
+    "ウェストハム": ["west ham"], "クリスタルパレス": ["crystal palace"], "クリスタルハ": ["crystal palace"], "ブレントフォード": ["brentford"],
     "フラム": ["fulham"], "フルアム": ["fulham"], "ボーンマス": ["bournemouth"],
-    "エヴァートン": ["everton"], "エバートン": ["everton"], "ノッティンガム": ["nottingham"],
+    "エヴァートン": ["everton"], "エバートン": ["everton"], "ノッティンガム": ["nottingham"], "ノッティンカ": ["nottingham"],
     "ウルヴァーハンプトン": ["wolverhampton", "wolves"], "ウルブス": ["wolverhampton", "wolves"], "ウルブズ": ["wolverhampton", "wolves"],
     "レスター": ["leicester"], "イプスウィッチ": ["ipswich"], "サウサンプトン": ["southampton"],
     "リーズ": ["leeds"], "バーンリー": ["burnley"], "サンダーランド": ["sunderland"],
     # ブンデスリーガ
     "バイエルン": ["bayern"], "Bミュンヘン": ["bayern"], "ドルトムント": ["dortmund"],
-    "レヴァークーゼン": ["leverkusen"], "レバークーゼン": ["leverkusen"], "Bレバークーゼン": ["leverkusen"],
+    "レヴァークーゼン": ["leverkusen"], "レバークーゼン": ["leverkusen"], "Bレバークーゼン": ["leverkusen"], "バイヤ": ["leverkusen"], "シャルケ": ["schalke"],
     "ライプツィヒ": ["leipzig"], "シュツットガルト": ["stuttgart"], "シュトゥットガルト": ["stuttgart"],
     "フランクフルト": ["frankfurt"], "Eフランクフルト": ["frankfurt"], "フライブルク": ["freiburg"],
     "ヴォルフスブルク": ["wolfsburg"], "ボルフスブルク": ["wolfsburg"],
@@ -158,7 +158,7 @@ ESPN_EXCLUDE_PAIRS = {
 
 ESPN_OVERSEAS_LEAGUES = [
     "uefa.champions", "uefa.europa", "uefa.europa.conf",
-    "eng.1", "ger.1", "esp.1", "ita.1", "fra.1", "ned.1", "por.1"
+    "eng.1", "ger.1", "ger.2", "esp.1", "ita.1", "fra.1", "ned.1", "por.1"
 ]
 
 INVALID_TEAM_EXACT = {
@@ -855,6 +855,54 @@ def is_result_entry_final(entry, match_date_iso="", today=None, require_official
     return True
 
 
+def _result_progress_rank(entry):
+    """速報・確定レコードの進行度スコア（巻き戻り上書きを防止）"""
+    if not isinstance(entry, dict):
+        return (-1, -1, -1, -1)
+    src = str(entry.get("source") or "").lower()
+    st = str(entry.get("status") or "").lower()
+    clk = str(entry.get("clock") or "")
+    src_prio = 3 if src in ("official", "verified") else (2 if src in ("live_jleague", "live_sportsnavi") else 1)
+    if st in ("final", "cancelled"):
+        st_rank = 400
+    elif st == "ht" or "HT" in clk.upper():
+        st_rank = 200
+    elif st == "live":
+        m_min = re.search(r"(\d{1,3})", clk)
+        mins = int(m_min.group(1)) if m_min else 0
+        if "後半" in clk and mins < 45:
+            mins += 45
+        elif "延長" in clk:
+            mins += 90
+        st_rank = 100 + min(130, mins)
+    else:
+        st_rank = 0
+    try:
+        tot_g = int(entry.get("hs")) + int(entry.get("as"))
+    except Exception:
+        tot_g = -1
+    return (1 if src_prio == 3 else 0, st_rank, tot_g, src_prio)
+
+
+def should_replace_result(cur, cand):
+    """既存結果(cur)を候補結果(cand)で更新すべきか判定（公式保護＋進行度巻き戻り防止）"""
+    if not isinstance(cand, dict):
+        return False
+    if not isinstance(cur, dict):
+        return True
+    cur_src = str(cur.get("source") or "").lower()
+    cand_src = str(cand.get("source") or "").lower()
+    if cur_src in ("official", "verified") and cur.get("hs") not in ("-", "", None):
+        return cand_src in ("official", "verified") and _result_progress_rank(cand) > _result_progress_rank(cur)
+    if cand_src in ("official", "verified"):
+        return True
+    cur_r = _result_progress_rank(cur)
+    cand_r = _result_progress_rank(cand)
+    if cand_r[1] < cur_r[1] and cand_r[2] <= cur_r[2]:
+        return False
+    return True
+
+
 def fetch_all_official_rounds(stats, today, existing_rounds=None):
     """発表済みの全開催回を網羅取得＋異常回号フィルタ＋miniB(10試合)対応＋多重検証"""
     anchor_rids = set()
@@ -1344,7 +1392,7 @@ def fetch_espn_live_scores(official_games, is_overseas, now_jst, actuals):
                         continue
                     det_lo = detail.lower()
                     if "cancel" in det_lo or "postpon" in det_lo:
-                        actuals[str(g[0])] = {"hs": "中止", "as": "中止", "res": "*", "status": "cancelled", "clock": "中止", "source": "live_espn"}
+                        cand_e = {"hs": "中止", "as": "中止", "res": "*", "status": "cancelled", "clock": "中止", "source": "live_espn"}
                     else:
                         is_et_pen = ("aet" in det_lo) or ("pen" in det_lo) or ("extra" in det_lo)
                         if is_et_pen:
@@ -1355,11 +1403,13 @@ def fetch_espn_live_scores(official_games, is_overseas, now_jst, actuals):
                             st_val, clk = "ht", "HT"
                         else:
                             st_val, clk = "live", (detail or "試合中")
-                        actuals[str(g[0])] = {
+                        cand_e = {
                             "hs": hs, "as": as_,
                             "res": "1" if hs > as_ else ("0" if hs == as_ else "2"),
                             "status": st_val, "clock": clk, "source": "live_espn"
                         }
+                    if should_replace_result(actuals.get(str(g[0])), cand_e):
+                        actuals[str(g[0])] = cand_e
                     pending.remove(g)
                     break
 
@@ -1619,7 +1669,7 @@ def fetch_actual_results_for_round(rid, official_games, stats, now_jst, prev_act
                             continue
                         if thk == canonical_team_key(hn) and tak == canonical_team_key(an):
                             sc = extract_live_or_final_score_from_text(txt, hn, an, source_tag=src_tag)
-                            if sc:
+                            if sc and should_replace_result(actuals.get(str(f_idx)), sc):
                                 actuals[str(f_idx)] = sc
                                 if sc["status"] in ("final", "cancelled"):
                                     del pending_jl[f_idx]
@@ -2271,7 +2321,9 @@ def main():
                 del rounds[old_k]
 
         if downgrade_blocked and prev_obj is not None:
-            print("[GUARD KEEP] {}: 既存{}試合を保持（一時取得{}試合への退行を防止）".format(r_num, len(prev_obj.get("matches", [])), len(games)))
+            # ダウングレード防止で既存試合を保持する際も、速報・結果更新(update_existing_rounds_actual_results)は必ず実行させる
+            processed_rids.discard(rid)
+            print("[GUARD KEEP] {}: 既存{}試合を保持（一時取得{}試合への退行を防止・速報更新は継続）".format(r_num, len(prev_obj.get("matches", [])), len(games)))
             latest_rk = prev_key
             continue
 
@@ -2373,7 +2425,7 @@ def main():
     out_data = {
         "current_round": cur_rk,
         "last_updated": now_jst.strftime("%Y-%m-%d %H:%M JST"),
-        "model_params": {"home_adv": DEFAULT_HOME_ADV, "version": "v8_0_precision"},
+        "model_params": {"home_adv": DEFAULT_HOME_ADV, "version": "v8_1_live_resilient"},
         "club_stats": st,
         "match_history_cache": match_history,
         "rounds": rounds
