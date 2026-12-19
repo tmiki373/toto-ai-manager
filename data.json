@@ -1,6 +1,6 @@
 {
-  "current_round": "第1682回 [海外] (開催: 12月19日(土)・12月20日(日) / 2026年12月19日(土) 19:00締切)",
-  "last_updated": "2026-12-19 18:06 JST",
+  "current_round": "第1684回 [海外] (開催: 12月26日(土)・12月27日(日) / 2026年12月26日(土) 19:00締切)",
+  "last_updated": "2026-12-19 20:33 JST",
   "model_params": {
     "home_adv": 1.07,
     "version": "v8_1_live_resilient"
@@ -11,11 +11,11 @@
       "l_avg": 1.384,
       "pl": 20,
       "rk": 1,
-      "form_mult": 1.028,
-      "atk": 2.001,
-      "def_v": 0.77,
+      "form_mult": 1.012,
+      "atk": 1.985,
+      "def_v": 0.776,
       "draw_rate": 0.288,
-      "trend": "[J1 1位・直近5戦11/15pt] 勝点45/13勝6分1敗"
+      "trend": "[J1 1位・直近5戦9/15pt] 勝点45/13勝6分1敗"
     },
     "柏": {
       "div": "J1",
@@ -33,44 +33,44 @@
       "l_avg": 1.384,
       "pl": 20,
       "rk": 4,
-      "form_mult": 1.004,
-      "atk": 1.746,
-      "def_v": 0.895,
+      "form_mult": 0.996,
+      "atk": 1.739,
+      "def_v": 0.898,
       "draw_rate": 0.327,
-      "trend": "[J1 4位・直近5戦8/15pt] 勝点37/10勝7分3敗"
+      "trend": "[J1 4位・直近5戦7/15pt] 勝点37/10勝7分3敗"
     },
     "広島": {
       "div": "J1",
       "l_avg": 1.384,
       "pl": 20,
       "rk": 2,
-      "form_mult": 0.98,
-      "atk": 1.991,
-      "def_v": 1.061,
+      "form_mult": 0.996,
+      "atk": 2.008,
+      "def_v": 1.052,
       "draw_rate": 0.25,
-      "trend": "[J1 2位・直近5戦5/15pt] 勝点38/11勝5分4敗"
+      "trend": "[J1 2位・直近5戦7/15pt] 勝点38/11勝5分4敗"
     },
     "神戸": {
       "div": "J1",
       "l_avg": 1.384,
       "pl": 19,
       "rk": 5,
-      "form_mult": 0.996,
-      "atk": 1.609,
-      "def_v": 1.175,
+      "form_mult": 1.012,
+      "atk": 1.622,
+      "def_v": 1.165,
       "draw_rate": 0.18,
-      "trend": "[J1 5位・直近5戦7/15pt] 勝点36/11勝3分5敗"
+      "trend": "[J1 5位・直近5戦9/15pt] 勝点36/11勝3分5敗"
     },
     "横浜FM": {
       "div": "J1",
       "l_avg": 1.384,
       "pl": 20,
       "rk": 7,
-      "form_mult": 1.012,
-      "atk": 1.405,
-      "def_v": 1.12,
+      "form_mult": 1.004,
+      "atk": 1.399,
+      "def_v": 1.125,
       "draw_rate": 0.442,
-      "trend": "[J1 7位・直近5戦9/15pt] 勝点31/7勝10分3敗"
+      "trend": "[J1 7位・直近5戦8/15pt] 勝点31/7勝10分3敗"
     },
     "川崎F": {
       "div": "J1",
@@ -88,44 +88,44 @@
       "l_avg": 1.384,
       "pl": 20,
       "rk": 8,
-      "form_mult": 0.98,
-      "atk": 1.725,
-      "def_v": 1.605,
+      "form_mult": 0.996,
+      "atk": 1.739,
+      "def_v": 1.592,
       "draw_rate": 0.212,
-      "trend": "[J1 8位・直近5戦5/15pt] 勝点31/9勝4分7敗"
+      "trend": "[J1 8位・直近5戦7/15pt] 勝点31/9勝4分7敗"
     },
     "岡山": {
       "div": "J1",
       "l_avg": 1.384,
       "pl": 20,
       "rk": 9,
-      "form_mult": 1.012,
-      "atk": 1.173,
-      "def_v": 1.426,
+      "form_mult": 0.988,
+      "atk": 1.159,
+      "def_v": 1.443,
       "draw_rate": 0.25,
-      "trend": "[J1 9位・直近5戦9/15pt] 勝点26/7勝5分8敗"
+      "trend": "[J1 9位・直近5戦6/15pt] 勝点26/7勝5分8敗"
     },
     "浦和": {
       "div": "J1",
       "l_avg": 1.384,
       "pl": 20,
       "rk": 13,
-      "form_mult": 0.956,
-      "atk": 1.328,
-      "def_v": 1.821,
+      "form_mult": 0.964,
+      "atk": 1.333,
+      "def_v": 1.814,
       "draw_rate": 0.212,
-      "trend": "[J1 13位・直近5戦2/15pt] 勝点25/7勝4分9敗"
+      "trend": "[J1 13位・直近5戦3/15pt] 勝点25/7勝4分9敗"
     },
     "名古屋": {
       "div": "J1",
       "l_avg": 1.384,
       "pl": 20,
       "rk": 14,
-      "form_mult": 1.012,
-      "atk": 1.056,
-      "def_v": 1.426,
+      "form_mult": 1.004,
+      "atk": 1.052,
+      "def_v": 1.432,
       "draw_rate": 0.25,
-      "trend": "[J1 14位・直近5戦9/15pt] 勝点23/6勝5分9敗"
+      "trend": "[J1 14位・直近5戦8/15pt] 勝点23/6勝5分9敗"
     },
     "京都": {
       "div": "J1",
@@ -143,11 +143,11 @@
       "l_avg": 1.384,
       "pl": 20,
       "rk": 11,
-      "form_mult": 1.02,
-      "atk": 1.138,
-      "def_v": 1.306,
+      "form_mult": 1.044,
+      "atk": 1.152,
+      "def_v": 1.291,
       "draw_rate": 0.327,
-      "trend": "[J1 11位・直近5戦10/15pt] 勝点25/6勝7分7敗"
+      "trend": "[J1 11位・直近5戦13/15pt] 勝点25/6勝7分7敗"
     },
     "千葉": {
       "div": "J1",
@@ -176,11 +176,11 @@
       "l_avg": 1.384,
       "pl": 20,
       "rk": 16,
-      "form_mult": 1.028,
-      "atk": 1.026,
-      "def_v": 1.415,
+      "form_mult": 1.012,
+      "atk": 1.018,
+      "def_v": 1.426,
       "draw_rate": 0.288,
-      "trend": "[J1 16位・直近5戦11/15pt] 勝点21/5勝6分9敗"
+      "trend": "[J1 16位・直近5戦9/15pt] 勝点21/5勝6分9敗"
     },
     "C大阪": {
       "div": "J1",
@@ -198,11 +198,11 @@
       "l_avg": 1.384,
       "pl": 20,
       "rk": 18,
-      "form_mult": 0.972,
-      "atk": 0.884,
-      "def_v": 1.494,
+      "form_mult": 0.964,
+      "atk": 0.88,
+      "def_v": 1.5,
       "draw_rate": 0.288,
-      "trend": "[J1 18位・直近5戦4/15pt] 勝点18/4勝6分10敗"
+      "trend": "[J1 18位・直近5戦3/15pt] 勝点18/4勝6分10敗"
     },
     "長崎": {
       "div": "J1",
@@ -220,11 +220,11 @@
       "l_avg": 1.384,
       "pl": 20,
       "rk": 20,
-      "form_mult": 0.94,
-      "atk": 0.944,
-      "def_v": 1.678,
+      "form_mult": 0.948,
+      "atk": 0.948,
+      "def_v": 1.671,
       "draw_rate": 0.173,
-      "trend": "[J1 20位・直近5戦0/15pt] 勝点9/2勝3分15敗"
+      "trend": "[J1 20位・直近5戦1/15pt] 勝点9/2勝3分15敗"
     },
     "新潟": {
       "div": "J2",
@@ -3635,72 +3635,80 @@
           "as": 0,
           "res": "1",
           "status": "final",
-          "clock": "試合終了",
-          "source": "live_sportsnavi"
+          "clock": "公式確定",
+          "source": "official"
         },
         "2": {
           "hs": 0,
           "as": 0,
           "res": "0",
           "status": "final",
-          "clock": "試合終了",
-          "source": "live_jleague"
+          "clock": "公式確定",
+          "source": "official"
         },
         "3": {
           "hs": 0,
           "as": 4,
           "res": "2",
           "status": "final",
-          "clock": "試合終了",
-          "source": "live_jleague"
+          "clock": "公式確定",
+          "source": "official"
         },
         "7": {
           "hs": 1,
           "as": 1,
           "res": "0",
           "status": "final",
-          "clock": "試合終了",
-          "source": "live_jleague"
+          "clock": "公式確定",
+          "source": "official"
         },
         "4": {
           "hs": 1,
           "as": 1,
           "res": "0",
           "status": "final",
-          "clock": "試合終了",
-          "source": "live_jleague"
+          "clock": "公式確定",
+          "source": "official"
         },
         "8": {
           "hs": 2,
           "as": 1,
           "res": "1",
           "status": "final",
-          "clock": "試合終了",
-          "source": "live_jleague"
+          "clock": "公式確定",
+          "source": "official"
         },
         "9": {
           "hs": 2,
           "as": 1,
           "res": "1",
           "status": "final",
-          "clock": "試合終了",
-          "source": "live_jleague"
+          "clock": "公式確定",
+          "source": "official"
         },
         "5": {
           "hs": 4,
           "as": 0,
           "res": "1",
           "status": "final",
-          "clock": "試合終了",
-          "source": "live_jleague"
+          "clock": "公式確定",
+          "source": "official"
         },
         "10": {
           "hs": 1,
           "as": 0,
           "res": "1",
           "status": "final",
-          "clock": "試合終了",
-          "source": "live_jleague"
+          "clock": "公式確定",
+          "source": "official"
+        },
+        "1": {
+          "hs": 5,
+          "as": 1,
+          "res": "1",
+          "status": "final",
+          "clock": "公式確定",
+          "source": "official"
         }
       }
     },
@@ -4212,9 +4220,9 @@
           "h": "アストン・ヴィラ",
           "a": "リーズ・ユナイテッド",
           "v": [
-            42.4,
-            28.8,
-            28.8
+            43.2,
+            29.3,
+            27.6
           ],
           "initial_v": [
             42.3,
@@ -4222,9 +4230,9 @@
             27.5
           ],
           "v_delta": [
-            0.1,
-            -1.4,
-            1.3
+            0.9,
+            -0.9,
+            0.1
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4235,10 +4243,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.32,
-          "h_xga": 1.07,
-          "a_xg": 1.07,
-          "a_xga": 1.32,
+          "h_xg": 1.3,
+          "h_xga": 1.02,
+          "a_xg": 1.02,
+          "a_xga": 1.3,
           "analysis": "[12月26日(土) 21:30 | 海外対象試合 | ⏳スタメン未発表(21:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4248,9 +4256,9 @@
           "h": "フラム",
           "a": "ブライトンアンドホーヴアルビオ",
           "v": [
-            23.6,
-            23.2,
-            53.2
+            23.0,
+            24.1,
+            52.9
           ],
           "initial_v": [
             26.0,
@@ -4258,9 +4266,9 @@
             56.9
           ],
           "v_delta": [
-            -2.4,
-            6.1,
-            -3.7
+            -3.0,
+            7.0,
+            -4.0
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4271,10 +4279,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.23,
-          "h_xga": 1.83,
-          "a_xg": 1.83,
-          "a_xga": 1.23,
+          "h_xg": 1.15,
+          "h_xga": 1.74,
+          "a_xg": 1.74,
+          "a_xga": 1.15,
           "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4284,9 +4292,9 @@
           "h": "イプスウィッチ・タウン",
           "a": "ブレントフォード",
           "v": [
-            23.6,
+            23.0,
             25.6,
-            50.9
+            51.4
           ],
           "initial_v": [
             23.3,
@@ -4294,9 +4302,9 @@
             54.3
           ],
           "v_delta": [
-            0.3,
+            -0.3,
             3.2,
-            -3.4
+            -2.9
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4307,10 +4315,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.09,
+          "h_xg": 1.06,
           "h_xga": 1.61,
           "a_xg": 1.61,
-          "a_xga": 1.09,
+          "a_xga": 1.06,
           "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4320,9 +4328,9 @@
           "h": "ハル・シティ",
           "a": "リヴァプール",
           "v": [
-            22.2,
-            28.0,
-            49.8
+            22.8,
+            27.6,
+            49.6
           ],
           "initial_v": [
             26.9,
@@ -4330,9 +4338,9 @@
             49.7
           ],
           "v_delta": [
-            -4.7,
-            4.5,
-            0.1
+            -4.1,
+            4.1,
+            -0.1
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4343,10 +4351,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 0.93,
-          "h_xga": 1.43,
-          "a_xg": 1.43,
-          "a_xga": 0.93,
+          "h_xg": 0.96,
+          "h_xga": 1.45,
+          "a_xg": 1.45,
+          "a_xga": 0.96,
           "analysis": "[12月27日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4356,9 +4364,9 @@
           "h": "コヴェントリー・シティ",
           "a": "チェルシ",
           "v": [
-            17.3,
             17.1,
-            65.6
+            17.3,
+            65.7
           ],
           "initial_v": [
             19.2,
@@ -4366,9 +4374,9 @@
             66.6
           ],
           "v_delta": [
-            -1.9,
-            2.9,
-            -1.0
+            -2.1,
+            3.1,
+            -0.9
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4379,10 +4387,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.4,
-          "h_xga": 2.55,
-          "a_xg": 2.55,
-          "a_xga": 1.4,
+          "h_xg": 1.37,
+          "h_xga": 2.51,
+          "a_xg": 2.51,
+          "a_xga": 1.37,
           "analysis": "[12月27日(日) 23:00 | 海外対象試合 | ⏳スタメン未発表(23:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4392,9 +4400,9 @@
           "h": "エヴァートン",
           "a": "サンダーランド",
           "v": [
-            48.8,
+            50.6,
             28.0,
-            23.2
+            21.4
           ],
           "initial_v": [
             51.4,
@@ -4402,44 +4410,8 @@
             23.0
           ],
           "v_delta": [
-            -2.6,
+            -0.8,
             2.4,
-            0.2
-          ],
-          "v_is_official": true,
-          "is_overseas": true,
-          "min_pl": 0,
-          "ha_rating_used": false,
-          "ko": "00:00",
-          "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
-          "tailwind_tags": [],
-          "h_xg": 1.42,
-          "h_xga": 0.95,
-          "a_xg": 0.95,
-          "a_xga": 1.42,
-          "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
-        },
-        {
-          "f": 7,
-          "grp": "B",
-          "match_date": "2026-12-27",
-          "h": "トテナム・ホットスパ",
-          "a": "AFCボーンマウス",
-          "v": [
-            45.5,
-            27.6,
-            26.8
-          ],
-          "initial_v": [
-            38.1,
-            33.5,
-            28.4
-          ],
-          "v_delta": [
-            7.4,
-            -5.9,
             -1.6
           ],
           "v_is_official": true,
@@ -4450,13 +4422,49 @@
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
           "risk_tags": [],
-          "tailwind_tags": [
-            "市場急騰(H:+7pt)"
+          "tailwind_tags": [],
+          "h_xg": 1.43,
+          "h_xga": 0.9,
+          "a_xg": 0.9,
+          "a_xga": 1.43,
+          "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 7,
+          "grp": "B",
+          "match_date": "2026-12-27",
+          "h": "トテナム・ホットスパ",
+          "a": "AFCボーンマウス",
+          "v": [
+            47.1,
+            28.4,
+            24.5
           ],
-          "h_xg": 1.42,
-          "h_xga": 1.08,
-          "a_xg": 1.08,
-          "a_xga": 1.42,
+          "initial_v": [
+            38.1,
+            33.5,
+            28.4
+          ],
+          "v_delta": [
+            9.0,
+            -5.1,
+            -3.9
+          ],
+          "v_is_official": true,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "00:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [
+            "市場急騰(H:+9pt)"
+          ],
+          "h_xg": 1.38,
+          "h_xga": 0.98,
+          "a_xg": 0.98,
+          "a_xga": 1.38,
           "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4466,9 +4474,9 @@
           "h": "ニューカッスル・ユナイテッド",
           "a": "マンチェスター・シティ",
           "v": [
-            14.0,
-            15.8,
-            70.3
+            13.4,
+            18.9,
+            67.6
           ],
           "initial_v": [
             13.8,
@@ -4476,9 +4484,9 @@
             68.0
           ],
           "v_delta": [
-            0.2,
-            -2.4,
-            2.3
+            -0.4,
+            0.7,
+            -0.4
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4489,10 +4497,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.29,
-          "h_xga": 2.66,
-          "a_xg": 2.66,
-          "a_xga": 1.29,
+          "h_xg": 0.99,
+          "h_xga": 2.18,
+          "a_xg": 2.18,
+          "a_xga": 0.99,
           "analysis": "[12月27日(日) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4502,9 +4510,9 @@
           "h": "クリスタル・パレス",
           "a": "アーセナル",
           "v": [
-            15.7,
-            18.0,
-            66.3
+            16.3,
+            18.7,
+            65.0
           ],
           "initial_v": [
             9.7,
@@ -4512,9 +4520,9 @@
             65.5
           ],
           "v_delta": [
-            6.0,
-            -6.8,
-            0.8
+            6.6,
+            -6.1,
+            -0.5
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4525,12 +4533,12 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [
-            "市場急騰(H:+6pt)"
+            "市場急騰(H:+7pt)"
           ],
-          "h_xg": 1.21,
-          "h_xga": 2.37,
-          "a_xg": 2.37,
-          "a_xga": 1.21,
+          "h_xg": 1.2,
+          "h_xga": 2.29,
+          "a_xg": 2.29,
+          "a_xga": 1.2,
           "analysis": "[12月28日(月) 04:00 | 海外対象試合 | ⏳スタメン未発表(04:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4540,9 +4548,9 @@
           "h": "マンチェスター・ユナイテッド",
           "a": "ノッティンガム・フォレスト",
           "v": [
-            47.2,
-            27.4,
-            25.4
+            47.4,
+            26.7,
+            25.9
           ],
           "initial_v": [
             47.6,
@@ -4550,9 +4558,9 @@
             26.6
           ],
           "v_delta": [
-            -0.4,
-            1.6,
-            -1.2
+            -0.2,
+            0.9,
+            -0.7
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4563,10 +4571,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.45,
-          "h_xga": 1.05,
-          "a_xg": 1.05,
-          "a_xga": 1.45,
+          "h_xg": 1.51,
+          "h_xga": 1.1,
+          "a_xg": 1.1,
+          "a_xga": 1.51,
           "analysis": "[12月28日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         }
       ],
