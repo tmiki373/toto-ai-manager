@@ -1,6 +1,6 @@
 {
   "current_round": "第1684回 [海外] (開催: 12月26日(土)・12月27日(日) / 2026年12月26日(土) 19:00締切)",
-  "last_updated": "2026-12-24 12:00 JST",
+  "last_updated": "2026-12-25 11:53 JST",
   "model_params": {
     "home_adv": 1.07,
     "version": "v8_1_live_resilient"
@@ -4326,8 +4326,8 @@
           "a": "リーズ・ユナイテッド",
           "v": [
             44.9,
-            29.6,
-            25.4
+            29.9,
+            25.2
           ],
           "initial_v": [
             42.3,
@@ -4336,8 +4336,8 @@
           ],
           "v_delta": [
             2.6,
-            -0.6,
-            -2.1
+            -0.3,
+            -2.3
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4348,10 +4348,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.29,
-          "h_xga": 0.95,
-          "a_xg": 0.95,
-          "a_xga": 1.29,
+          "h_xg": 1.28,
+          "h_xga": 0.94,
+          "a_xg": 0.94,
+          "a_xga": 1.28,
           "analysis": "[12月26日(土) 21:30 | 海外対象試合 | ⏳スタメン未発表(21:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4361,9 +4361,9 @@
           "h": "フラム",
           "a": "ブライトンアンドホーヴアルビオ",
           "v": [
-            19.1,
-            23.4,
-            57.5
+            18.1,
+            22.8,
+            59.2
           ],
           "initial_v": [
             26.0,
@@ -4371,9 +4371,9 @@
             56.9
           ],
           "v_delta": [
-            -6.9,
-            6.3,
-            0.6
+            -7.9,
+            5.7,
+            2.3
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4383,13 +4383,13 @@
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
           "risk_tags": [
-            "市場急落(H:-7pt)"
+            "市場急落(H:-8pt)"
           ],
           "tailwind_tags": [],
-          "h_xg": 1.03,
-          "h_xga": 1.8,
-          "a_xg": 1.8,
-          "a_xga": 1.03,
+          "h_xg": 1.02,
+          "h_xga": 1.84,
+          "a_xg": 1.84,
+          "a_xga": 1.02,
           "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4399,9 +4399,9 @@
           "h": "イプスウィッチ・タウン",
           "a": "ブレントフォード",
           "v": [
-            18.0,
-            26.0,
-            56.0
+            17.4,
+            25.9,
+            56.7
           ],
           "initial_v": [
             23.3,
@@ -4409,9 +4409,9 @@
             54.3
           ],
           "v_delta": [
-            -5.3,
-            3.6,
-            1.7
+            -5.9,
+            3.5,
+            2.4
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4422,10 +4422,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 0.86,
+          "h_xg": 0.84,
           "h_xga": 1.57,
           "a_xg": 1.57,
-          "a_xga": 0.86,
+          "a_xga": 0.84,
           "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4435,9 +4435,9 @@
           "h": "ハル・シティ",
           "a": "リヴァプール",
           "v": [
-            18.8,
-            23.1,
-            58.0
+            19.1,
+            24.1,
+            56.8
           ],
           "initial_v": [
             26.9,
@@ -4445,9 +4445,9 @@
             49.7
           ],
           "v_delta": [
-            -8.1,
-            -0.4,
-            8.3
+            -7.8,
+            0.6,
+            7.1
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4460,12 +4460,12 @@
             "市場急落(H:-8pt)"
           ],
           "tailwind_tags": [
-            "市場急騰(A:+8pt)"
+            "市場急騰(A:+7pt)"
           ],
-          "h_xg": 1.03,
-          "h_xga": 1.82,
-          "a_xg": 1.82,
-          "a_xga": 1.03,
+          "h_xg": 0.99,
+          "h_xga": 1.73,
+          "a_xg": 1.73,
+          "a_xga": 0.99,
           "analysis": "[12月27日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4475,9 +4475,9 @@
           "h": "コヴェントリー・シティ",
           "a": "チェルシ",
           "v": [
-            16.4,
-            19.2,
-            64.5
+            16.2,
+            19.4,
+            64.4
           ],
           "initial_v": [
             19.2,
@@ -4485,9 +4485,9 @@
             66.6
           ],
           "v_delta": [
-            -2.8,
-            5.0,
-            -2.1
+            -3.0,
+            5.2,
+            -2.2
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4498,10 +4498,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.17,
-          "h_xga": 2.23,
-          "a_xg": 2.23,
-          "a_xga": 1.17,
+          "h_xg": 1.13,
+          "h_xga": 2.19,
+          "a_xg": 2.19,
+          "a_xga": 1.13,
           "analysis": "[12月27日(日) 23:00 | 海外対象試合 | ⏳スタメン未発表(23:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4511,9 +4511,9 @@
           "h": "エヴァートン",
           "a": "サンダーランド",
           "v": [
-            50.0,
-            29.8,
-            20.2
+            49.8,
+            30.4,
+            19.8
           ],
           "initial_v": [
             51.4,
@@ -4521,9 +4521,9 @@
             23.0
           ],
           "v_delta": [
-            -1.4,
-            4.2,
-            -2.8
+            -1.6,
+            4.8,
+            -3.2
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4534,10 +4534,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.31,
-          "h_xga": 0.79,
-          "a_xg": 0.79,
-          "a_xga": 1.31,
+          "h_xg": 1.28,
+          "h_xga": 0.76,
+          "a_xg": 0.76,
+          "a_xga": 1.28,
           "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4547,9 +4547,9 @@
           "h": "トテナム・ホットスパ",
           "a": "AFCボーンマウス",
           "v": [
-            47.3,
-            29.3,
-            23.4
+            46.2,
+            30.3,
+            23.5
           ],
           "initial_v": [
             38.1,
@@ -4557,9 +4557,9 @@
             28.4
           ],
           "v_delta": [
-            9.2,
-            -4.2,
-            -5.0
+            8.1,
+            -3.2,
+            -4.9
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4570,12 +4570,12 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [
-            "市場急騰(H:+9pt)"
+            "市場急騰(H:+8pt)"
           ],
-          "h_xg": 1.33,
-          "h_xga": 0.91,
-          "a_xg": 0.91,
-          "a_xga": 1.33,
+          "h_xg": 1.27,
+          "h_xga": 0.87,
+          "a_xg": 0.87,
+          "a_xga": 1.27,
           "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4585,9 +4585,9 @@
           "h": "ニューカッスル・ユナイテッド",
           "a": "マンチェスター・シティ",
           "v": [
-            17.1,
-            21.4,
-            61.5
+            16.9,
+            21.6,
+            61.6
           ],
           "initial_v": [
             13.8,
@@ -4595,9 +4595,9 @@
             68.0
           ],
           "v_delta": [
-            3.3,
-            3.2,
-            -6.5
+            3.1,
+            3.4,
+            -6.4
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4610,10 +4610,10 @@
             "市場急落(A:-6pt)"
           ],
           "tailwind_tags": [],
-          "h_xg": 1.05,
-          "h_xga": 1.97,
-          "a_xg": 1.97,
-          "a_xga": 1.05,
+          "h_xg": 1.03,
+          "h_xga": 1.95,
+          "a_xg": 1.95,
+          "a_xga": 1.03,
           "analysis": "[12月27日(日) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4623,9 +4623,9 @@
           "h": "クリスタル・パレス",
           "a": "アーセナル",
           "v": [
-            11.6,
-            17.8,
-            70.6
+            10.3,
+            16.6,
+            73.0
           ],
           "initial_v": [
             9.7,
@@ -4633,9 +4633,9 @@
             65.5
           ],
           "v_delta": [
-            1.9,
-            -7.0,
-            5.1
+            0.6,
+            -8.2,
+            7.5
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4645,11 +4645,13 @@
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
           "risk_tags": [],
-          "tailwind_tags": [],
-          "h_xg": 0.94,
-          "h_xga": 2.26,
-          "a_xg": 2.26,
-          "a_xga": 0.94,
+          "tailwind_tags": [
+            "市場急騰(A:+8pt)"
+          ],
+          "h_xg": 0.93,
+          "h_xga": 2.37,
+          "a_xg": 2.37,
+          "a_xga": 0.93,
           "analysis": "[12月28日(月) 04:00 | 海外対象試合 | ⏳スタメン未発表(04:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4659,9 +4661,9 @@
           "h": "マンチェスター・ユナイテッド",
           "a": "ノッティンガム・フォレスト",
           "v": [
-            44.2,
-            27.6,
-            28.2
+            42.8,
+            28.3,
+            28.9
           ],
           "initial_v": [
             47.6,
@@ -4669,9 +4671,9 @@
             26.6
           ],
           "v_delta": [
-            -3.4,
-            1.8,
-            1.6
+            -4.8,
+            2.5,
+            2.3
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -4682,10 +4684,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.41,
-          "h_xga": 1.12,
-          "a_xg": 1.12,
-          "a_xga": 1.41,
+          "h_xg": 1.35,
+          "h_xga": 1.1,
+          "a_xg": 1.1,
+          "a_xga": 1.35,
           "analysis": "[12月28日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         }
       ],
@@ -5021,6 +5023,1804 @@
           "a_xg": 1.22,
           "a_xga": 1.38,
           "analysis": "[12月31日(木) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        }
+      ],
+      "actual_results": {}
+    },
+    "第1686回 [海外] (開催: 1月2日(土)・1月3日(日) / 2027年01月01日(金) 19:00締切)": {
+      "title": "第1686回 [海外] | 開催日: 1月2日(土)・1月3日(日) | 締切: 2027年01月01日(金) 19:00締切 (公式指定全10試合)",
+      "is_overseas": true,
+      "verified_sources": 1,
+      "lookahead_risk": false,
+      "goal3_frames": [
+        2,
+        3,
+        5
+      ],
+      "matches": [
+        {
+          "f": 1,
+          "grp": "A",
+          "match_date": "2027-01-02",
+          "h": "リーズ・ユナイテッド",
+          "a": "エヴァートン",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月2日(土) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 2,
+          "grp": "A",
+          "match_date": "2027-01-02",
+          "h": "ブライトンアンドホーヴアルビオ",
+          "a": "マンチェスター・ユナイテッド",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "21:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月2日(土) 21:30 | 海外対象試合 | ⏳スタメン未発表(21:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 3,
+          "grp": "A",
+          "match_date": "2027-01-03",
+          "h": "リヴァプール",
+          "a": "コヴェントリー・シティ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "00:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月3日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 4,
+          "grp": "A",
+          "match_date": "2027-01-03",
+          "h": "サンダーランド",
+          "a": "ハル・シティ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "00:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月3日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 5,
+          "grp": "A",
+          "match_date": "2027-01-04",
+          "h": "マンチェスター・シティ",
+          "a": "トテナム・ホットスパ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "01:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月4日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 6,
+          "grp": "B",
+          "match_date": "2027-01-03",
+          "h": "アーセナル",
+          "a": "イプスウィッチ・タウン",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "00:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月3日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 7,
+          "grp": "B",
+          "match_date": "2027-01-03",
+          "h": "ブレントフォード",
+          "a": "クリスタル・パレス",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "00:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月3日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 8,
+          "grp": "B",
+          "match_date": "2027-01-03",
+          "h": "AFCボーンマウス",
+          "a": "アストン・ヴィラ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "02:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月3日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 9,
+          "grp": "B",
+          "match_date": "2027-01-03",
+          "h": "チェルシ",
+          "a": "ニューカッスル・ユナイテッド",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月3日(日) 23:00 | 海外対象試合 | ⏳スタメン未発表(23:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 10,
+          "grp": "B",
+          "match_date": "2027-01-03",
+          "h": "ノッティンガム・フォレスト",
+          "a": "フラム",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "00:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月3日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        }
+      ],
+      "actual_results": {}
+    },
+    "第1687回 [海外] (開催: 1月6日(水)・1月7日(木) / 2027年01月05日(火) 19:00締切)": {
+      "title": "第1687回 [海外] | 開催日: 1月6日(水)・1月7日(木) | 締切: 2027年01月05日(火) 19:00締切 (公式指定全5試合)",
+      "is_overseas": true,
+      "verified_sources": 1,
+      "lookahead_risk": false,
+      "goal3_frames": [
+        1,
+        3,
+        4
+      ],
+      "matches": [
+        {
+          "f": 1,
+          "grp": "A",
+          "match_date": "2027-01-06",
+          "h": "ブライトンアンドホーヴアルビオ",
+          "a": "AFCボーンマウス",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "04:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月6日(水) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 2,
+          "grp": "A",
+          "match_date": "2027-01-06",
+          "h": "ノッティンガム・フォレスト",
+          "a": "ハル・シティ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "04:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月6日(水) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 3,
+          "grp": "A",
+          "match_date": "2027-01-06",
+          "h": "サンダーランド",
+          "a": "リヴァプール",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:15",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月6日(水) 05:15 | 海外対象試合 | ⏳スタメン未発表(05:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 4,
+          "grp": "A",
+          "match_date": "2027-01-07",
+          "h": "イプスウィッチ・タウン",
+          "a": "コヴェントリー・シティ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "04:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月7日(木) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 5,
+          "grp": "A",
+          "match_date": "2027-01-07",
+          "h": "リーズ・ユナイテッド",
+          "a": "マンチェスター・シティ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:15",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月7日(木) 05:15 | 海外対象試合 | ⏳スタメン未発表(05:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+        }
+      ],
+      "actual_results": {}
+    },
+    "第1688回 [海外] (開催: 1月9日(土)・1月10日(日) / 2027年01月09日(土) 19:00締切)": {
+      "title": "第1688回 [海外] | 開催日: 1月9日(土)・1月10日(日) | 締切: 2027年01月09日(土) 19:00締切 (公式指定全13試合)",
+      "is_overseas": true,
+      "verified_sources": 1,
+      "lookahead_risk": false,
+      "goal3_frames": [
+        1,
+        2,
+        5
+      ],
+      "matches": [
+        {
+          "f": 1,
+          "grp": "A",
+          "match_date": "2027-01-09",
+          "h": "アイントラハト・フランクフルト",
+          "a": "シャルケ04",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 2,
+          "grp": "A",
+          "match_date": "2027-01-09",
+          "h": "1.FCケルン",
+          "a": "SCフライブルク",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 3,
+          "grp": "A",
+          "match_date": "2027-01-09",
+          "h": "ホッフェンハイム",
+          "a": "エルフェアスベルク",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 4,
+          "grp": "A",
+          "match_date": "2027-01-09",
+          "h": "SCパーダーボルン",
+          "a": "RBライプツィヒ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 5,
+          "grp": "A",
+          "match_date": "2027-01-10",
+          "h": "ボルシア・メンヘングラードバッ",
+          "a": "バイエルン・ミュンヘン",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "02:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月10日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 6,
+          "grp": "B",
+          "match_date": "2027-01-09",
+          "h": "シュツットガルト",
+          "a": "FCアウグスブルク",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 7,
+          "grp": "B",
+          "match_date": "2027-01-09",
+          "h": "ボルトン・ワンダラーズ",
+          "a": "バーンリーFC",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "21:15",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月9日(土) 21:15 | 海外対象試合 | ⏳スタメン未発表(21:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 8,
+          "grp": "B",
+          "match_date": "2027-01-10",
+          "h": "イプスウィッチ・タウン",
+          "a": "AFCボーンマウス",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "00:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月10日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 9,
+          "grp": "B",
+          "match_date": "2027-01-10",
+          "h": "リーズ・ユナイテッド",
+          "a": "クリスタル・パレス",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "02:45",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月10日(日) 02:45 | 海外対象試合 | ⏳スタメン未発表(02:45KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 10,
+          "grp": "B",
+          "match_date": "2027-01-10",
+          "h": "フラム",
+          "a": "ブライトンアンドホーヴアルビオ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "00:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月10日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 11,
+          "grp": "C",
+          "match_date": "2027-01-10",
+          "h": "ノッティンガム・フォレスト",
+          "a": "リヴァプール",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "02:15",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月10日(日) 02:15 | 海外対象試合 | ⏳スタメン未発表(02:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 12,
+          "grp": "C",
+          "match_date": "2027-01-10",
+          "h": "アストン・ヴィラ",
+          "a": "ブリストル・シティ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "02:45",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月10日(日) 02:45 | 海外対象試合 | ⏳スタメン未発表(02:45KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 13,
+          "grp": "C",
+          "match_date": "2027-01-09",
+          "h": "サンダーランド",
+          "a": "ミドルスブラ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "21:15",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月9日(土) 21:15 | 海外対象試合 | ⏳スタメン未発表(21:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+        }
+      ],
+      "actual_results": {}
+    },
+    "第1689回 [海外] (開催: 1月16日(土)・1月17日(日) / 2027年01月16日(土) 19:00締切)": {
+      "title": "第1689回 [海外] | 開催日: 1月16日(土)・1月17日(日) | 締切: 2027年01月16日(土) 19:00締切 (公式指定全13試合)",
+      "is_overseas": true,
+      "verified_sources": 1,
+      "lookahead_risk": false,
+      "goal3_frames": [
+        1,
+        4,
+        5
+      ],
+      "matches": [
+        {
+          "f": 1,
+          "grp": "A",
+          "match_date": "2027-01-16",
+          "h": "ボルシア・ドルトムント",
+          "a": "SCフライブルク",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月16日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 2,
+          "grp": "A",
+          "match_date": "2027-01-16",
+          "h": "ホッフェンハイム",
+          "a": "RBライプツィヒ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月16日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 3,
+          "grp": "A",
+          "match_date": "2027-01-16",
+          "h": "ボルシア・メンヘングラードバッ",
+          "a": "ウニオン・ベルリン",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月16日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 4,
+          "grp": "A",
+          "match_date": "2027-01-17",
+          "h": "アイントラハト・フランクフルト",
+          "a": "バイエルン・ミュンヘン",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "02:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月17日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 5,
+          "grp": "A",
+          "match_date": "2027-01-18",
+          "h": "バイヤー・レヴァークーゼン",
+          "a": "シャルケ04",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "01:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月18日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 6,
+          "grp": "B",
+          "match_date": "2027-01-16",
+          "h": "ハンブルガ",
+          "a": "FCアウグスブルク",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月16日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 7,
+          "grp": "B",
+          "match_date": "2027-01-16",
+          "h": "SCパーダーボルン",
+          "a": "1.FCケルン",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月16日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 8,
+          "grp": "B",
+          "match_date": "2027-01-17",
+          "h": "ヴェルダー・ブレーメン",
+          "a": "エルフェアスベルク",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "23:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月17日(日) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 9,
+          "grp": "B",
+          "match_date": "2027-01-17",
+          "h": "リヴァプール",
+          "a": "クリスタル・パレス",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "00:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月17日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 10,
+          "grp": "B",
+          "match_date": "2027-01-17",
+          "h": "ハル・シティ",
+          "a": "アーセナル",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "00:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月17日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 11,
+          "grp": "C",
+          "match_date": "2027-01-18",
+          "h": "トテナム・ホットスパ",
+          "a": "リーズ・ユナイテッド",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "01:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月18日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 12,
+          "grp": "C",
+          "match_date": "2027-01-17",
+          "h": "アストン・ヴィラ",
+          "a": "マンチェスター・ユナイテッド",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "02:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月17日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 13,
+          "grp": "C",
+          "match_date": "2027-01-16",
+          "h": "コヴェントリー・シティ",
+          "a": "エヴァートン",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "21:30",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月16日(土) 21:30 | 海外対象試合 | ⏳スタメン未発表(21:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+        }
+      ],
+      "actual_results": {}
+    },
+    "第1690回 [海外] (開催: 1月20日(水)・1月21日(木) / 2027年01月19日(火) 19:00締切)": {
+      "title": "第1690回 [海外] | 開催日: 1月20日(水)・1月21日(木) | 締切: 2027年01月19日(火) 19:00締切 (公式指定全13試合)",
+      "is_overseas": true,
+      "verified_sources": 1,
+      "lookahead_risk": false,
+      "goal3_frames": [
+        1,
+        2,
+        4
+      ],
+      "matches": [
+        {
+          "f": 1,
+          "grp": "A",
+          "match_date": "2027-01-20",
+          "h": "インテル・ミラノ",
+          "a": "リヴァプール",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月20日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 2,
+          "grp": "A",
+          "match_date": "2027-01-20",
+          "h": "リール",
+          "a": "スロヴァンブラティスラヴァ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月20日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 3,
+          "grp": "A",
+          "match_date": "2027-01-20",
+          "h": "アストン・ヴィラ",
+          "a": "ボルシア・ドルトムント",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月20日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 4,
+          "grp": "A",
+          "match_date": "2027-01-21",
+          "h": "マンチェスター・ユナイテッド",
+          "a": "バイエルン・ミュンヘン",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 5,
+          "grp": "A",
+          "match_date": "2027-01-21",
+          "h": "バイキングFK",
+          "a": "PSVアイントホーフェン",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 6,
+          "grp": "B",
+          "match_date": "2027-01-20",
+          "h": "ボデ・グリムト",
+          "a": "アトレティコ・マドリード",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "02:45",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月20日(水) 02:45 | 海外対象試合 | ⏳スタメン未発表(02:45KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 7,
+          "grp": "B",
+          "match_date": "2027-01-21",
+          "h": "スポルティングCP",
+          "a": "バルセロナ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 8,
+          "grp": "B",
+          "match_date": "2027-01-21",
+          "h": "ベティス",
+          "a": "アーセナル",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 9,
+          "grp": "B",
+          "match_date": "2027-01-21",
+          "h": "ランス",
+          "a": "マンチェスター・シティ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 10,
+          "grp": "B",
+          "match_date": "2027-01-20",
+          "h": "レアル・マドリード",
+          "a": "LASK",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月20日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 11,
+          "grp": "C",
+          "match_date": "2027-01-21",
+          "h": "コモ",
+          "a": "パリ・サンジェルマン",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 12,
+          "grp": "C",
+          "match_date": "2027-01-20",
+          "h": "ポルト",
+          "a": "スラヴィアプラハ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月20日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+        },
+        {
+          "f": 13,
+          "grp": "C",
+          "match_date": "2027-01-20",
+          "h": "シュツットガルト",
+          "a": "クルブ・ブルッヘ",
+          "v": [
+            39.5,
+            28.5,
+            32.0
+          ],
+          "initial_v": null,
+          "v_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "v_is_official": false,
+          "is_overseas": true,
+          "min_pl": 0,
+          "ha_rating_used": false,
+          "ko": "05:00",
+          "lineup_confirmed": false,
+          "pair_draw_rate": 0.25,
+          "risk_tags": [],
+          "tailwind_tags": [],
+          "h_xg": 1.38,
+          "h_xga": 1.22,
+          "a_xg": 1.22,
+          "a_xga": 1.38,
+          "analysis": "[1月20日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         }
       ],
       "actual_results": {}
