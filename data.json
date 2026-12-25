@@ -1,9 +1,9 @@
 {
   "current_round": "第1684回 [海外] (開催: 12月26日(土)・12月27日(日) / 2026年12月26日(土) 19:00締切)",
-  "last_updated": "2026-12-25 22:42 JST",
+  "last_updated": "2026-12-25 23:00 JST",
   "model_params": {
     "home_adv": 1.07,
-    "version": "v8_1_live_resilient"
+    "version": "v8_3_overseas_ai"
   },
   "club_stats": {
     "FC東京": {
@@ -720,6 +720,1748 @@
       "def_v": 1.491,
       "draw_rate": 0.196,
       "trend": "[J3 16位・直近5戦4/15pt] 勝点22/6勝4分12敗"
+    }
+  },
+  "overseas_stats": {
+    "arsenal arsenal": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 1,
+      "atk": 1.659,
+      "def_v": 1.023,
+      "draw_rate": 0.25,
+      "trend": "[EPL 1位] 勝点37/11勝4分1敗"
+    },
+    "manchester city man city": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 2,
+      "atk": 1.841,
+      "def_v": 1.341,
+      "draw_rate": 0.25,
+      "trend": "[EPL 2位] 勝点31/9勝4分3敗"
+    },
+    "brighton & hove albion brighton": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 3,
+      "atk": 1.841,
+      "def_v": 0.886,
+      "draw_rate": 0.205,
+      "trend": "[EPL 3位] 勝点30/9勝3分4敗"
+    },
+    "liverpool liverpool": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 4,
+      "atk": 1.432,
+      "def_v": 1.113,
+      "draw_rate": 0.295,
+      "trend": "[EPL 4位] 勝点29/8勝5分3敗"
+    },
+    "leeds united leeds": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 5,
+      "atk": 1.386,
+      "def_v": 0.932,
+      "draw_rate": 0.341,
+      "trend": "[EPL 5位] 勝点27/7勝6分3敗"
+    },
+    "brentford brentford": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 6,
+      "atk": 1.704,
+      "def_v": 1.159,
+      "draw_rate": 0.386,
+      "trend": "[EPL 6位] 勝点25/6勝7分3敗"
+    },
+    "aston villa aston villa": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 7,
+      "atk": 1.704,
+      "def_v": 1.432,
+      "draw_rate": 0.386,
+      "trend": "[EPL 7位] 勝点25/6勝7分3敗"
+    },
+    "newcastle united newcastle": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 8,
+      "atk": 1.523,
+      "def_v": 1.341,
+      "draw_rate": 0.25,
+      "trend": "[EPL 8位] 勝点25/7勝4分5敗"
+    },
+    "hull city hull": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 9,
+      "atk": 1.386,
+      "def_v": 1.113,
+      "draw_rate": 0.341,
+      "trend": "[EPL 9位] 勝点24/6勝6分4敗"
+    },
+    "chelsea chelsea": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 10,
+      "atk": 1.75,
+      "def_v": 1.704,
+      "draw_rate": 0.159,
+      "trend": "[EPL 10位] 勝点23/7勝2分7敗"
+    },
+    "afc bournemouth bournemouth": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 11,
+      "atk": 1.386,
+      "def_v": 1.386,
+      "draw_rate": 0.295,
+      "trend": "[EPL 11位] 勝点23/6勝5分5敗"
+    },
+    "tottenham hotspur spurs": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 12,
+      "atk": 1.159,
+      "def_v": 1.159,
+      "draw_rate": 0.295,
+      "trend": "[EPL 12位] 勝点20/5勝5分6敗"
+    },
+    "nottingham forest nottm forest": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 13,
+      "atk": 1.159,
+      "def_v": 1.341,
+      "draw_rate": 0.341,
+      "trend": "[EPL 13位] 勝点18/4勝6分6敗"
+    },
+    "everton everton": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 14,
+      "atk": 1.204,
+      "def_v": 1.432,
+      "draw_rate": 0.341,
+      "trend": "[EPL 14位] 勝点18/4勝6分6敗"
+    },
+    "coventry city coventry": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 15,
+      "atk": 1.159,
+      "def_v": 1.932,
+      "draw_rate": 0.114,
+      "trend": "[EPL 15位] 勝点16/5勝1分10敗"
+    },
+    "sunderland sunderland": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 16,
+      "atk": 1.023,
+      "def_v": 1.523,
+      "draw_rate": 0.295,
+      "trend": "[EPL 16位] 勝点14/3勝5分8敗"
+    },
+    "fulham fulham": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 17,
+      "atk": 1.068,
+      "def_v": 1.432,
+      "draw_rate": 0.386,
+      "trend": "[EPL 17位] 勝点13/2勝7分7敗"
+    },
+    "crystal palace c palace": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 18,
+      "atk": 1.386,
+      "def_v": 2.113,
+      "draw_rate": 0.205,
+      "trend": "[EPL 18位] 勝点12/3勝3分10敗"
+    },
+    "ipswich town ipswich": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 19,
+      "atk": 1.204,
+      "def_v": 1.977,
+      "draw_rate": 0.205,
+      "trend": "[EPL 19位] 勝点12/3勝3分10敗"
+    },
+    "manchester united man utd": {
+      "div": "EPL",
+      "l_avg": 1.416,
+      "pl": 16,
+      "rk": 20,
+      "atk": 1.341,
+      "def_v": 1.977,
+      "draw_rate": 0.295,
+      "trend": "[EPL 20位] 勝点11/2勝5分9敗"
+    },
+    "middlesbrough boro": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 1,
+      "atk": 1.769,
+      "def_v": 1.162,
+      "draw_rate": 0.268,
+      "trend": "[EFL 1位] 勝点45/13勝6分3敗"
+    },
+    "wolverhampton wanderers wolves": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 2,
+      "atk": 1.662,
+      "def_v": 1.162,
+      "draw_rate": 0.268,
+      "trend": "[EFL 2位] 勝点42/12勝6分4敗"
+    },
+    "west bromwich albion west brom": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 3,
+      "atk": 1.519,
+      "def_v": 1.019,
+      "draw_rate": 0.268,
+      "trend": "[EFL 3位] 勝点42/12勝6分4敗"
+    },
+    "stoke city stoke": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 4,
+      "atk": 1.448,
+      "def_v": 1.198,
+      "draw_rate": 0.161,
+      "trend": "[EFL 4位] 勝点42/13勝3分6敗"
+    },
+    "birmingham city birmingham": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 5,
+      "atk": 1.626,
+      "def_v": 1.233,
+      "draw_rate": 0.268,
+      "trend": "[EFL 5位] 勝点36/10勝6分6敗"
+    },
+    "southampton southampton": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 6,
+      "atk": 1.733,
+      "def_v": 1.269,
+      "draw_rate": 0.268,
+      "trend": "[EFL 6位] 勝点35/11勝6分5敗"
+    },
+    "swansea city swansea": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 7,
+      "atk": 1.555,
+      "def_v": 1.305,
+      "draw_rate": 0.232,
+      "trend": "[EFL 7位] 勝点35/10勝5分7敗"
+    },
+    "west ham united west ham": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 8,
+      "atk": 1.876,
+      "def_v": 1.305,
+      "draw_rate": 0.304,
+      "trend": "[EFL 8位] 勝点34/9勝7分6敗"
+    },
+    "norwich city norwich city": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 9,
+      "atk": 1.876,
+      "def_v": 1.483,
+      "draw_rate": 0.232,
+      "trend": "[EFL 9位] 勝点32/9勝5分8敗"
+    },
+    "sheffield united sheffield utd": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 10,
+      "atk": 1.483,
+      "def_v": 1.233,
+      "draw_rate": 0.339,
+      "trend": "[EFL 10位] 勝点32/8勝8分6敗"
+    },
+    "queens park rangers qpr": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 11,
+      "atk": 1.412,
+      "def_v": 1.233,
+      "draw_rate": 0.339,
+      "trend": "[EFL 11位] 勝点32/8勝8分6敗"
+    },
+    "wrexham wrexham": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 12,
+      "atk": 1.233,
+      "def_v": 1.162,
+      "draw_rate": 0.339,
+      "trend": "[EFL 12位] 勝点32/8勝8分6敗"
+    },
+    "bolton wanderers bolton": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 13,
+      "atk": 1.519,
+      "def_v": 1.733,
+      "draw_rate": 0.161,
+      "trend": "[EFL 13位] 勝点30/9勝3分10敗"
+    },
+    "portsmouth portsmouth": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 14,
+      "atk": 1.126,
+      "def_v": 1.162,
+      "draw_rate": 0.232,
+      "trend": "[EFL 14位] 勝点29/8勝5分9敗"
+    },
+    "blackburn rovers blackburn": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 15,
+      "atk": 1.412,
+      "def_v": 1.519,
+      "draw_rate": 0.232,
+      "trend": "[EFL 15位] 勝点29/8勝5分9敗"
+    },
+    "cardiff city cardiff": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 16,
+      "atk": 1.733,
+      "def_v": 1.769,
+      "draw_rate": 0.304,
+      "trend": "[EFL 16位] 勝点28/7勝7分8敗"
+    },
+    "charlton athletic charlton": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 17,
+      "atk": 1.09,
+      "def_v": 1.412,
+      "draw_rate": 0.304,
+      "trend": "[EFL 17位] 勝点25/6勝7分9敗"
+    },
+    "millwall millwall": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 18,
+      "atk": 1.376,
+      "def_v": 1.59,
+      "draw_rate": 0.268,
+      "trend": "[EFL 18位] 勝点24/6勝6分10敗"
+    },
+    "lincoln city lincoln city": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 19,
+      "atk": 1.09,
+      "def_v": 1.626,
+      "draw_rate": 0.268,
+      "trend": "[EFL 19位] 勝点21/5勝6分11敗"
+    },
+    "watford watford": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 20,
+      "atk": 1.09,
+      "def_v": 1.662,
+      "draw_rate": 0.232,
+      "trend": "[EFL 20位] 勝点20/5勝5分12敗"
+    },
+    "derby county derby": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 21,
+      "atk": 1.019,
+      "def_v": 1.626,
+      "draw_rate": 0.304,
+      "trend": "[EFL 21位] 勝点19/4勝7分11敗"
+    },
+    "bristol city bristol city": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 22,
+      "atk": 1.019,
+      "def_v": 1.769,
+      "draw_rate": 0.196,
+      "trend": "[EFL 22位] 勝点19/5勝4分13敗"
+    },
+    "burnley burnley": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 23,
+      "atk": 1.376,
+      "def_v": 1.84,
+      "draw_rate": 0.446,
+      "trend": "[EFL 23位] 勝点17/2勝11分9敗"
+    },
+    "preston north end preston": {
+      "div": "EFL",
+      "l_avg": 1.422,
+      "pl": 22,
+      "rk": 24,
+      "atk": 1.09,
+      "def_v": 1.662,
+      "draw_rate": 0.268,
+      "trend": "[EFL 24位] 勝点15/3勝6分13敗"
+    },
+    "bayer leverkusen leverkusen": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 1,
+      "atk": 2.325,
+      "def_v": 1.525,
+      "draw_rate": 0.125,
+      "trend": "[BUN 1位] 勝点31/10勝1分3敗"
+    },
+    "sc freiburg freiburg": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 2,
+      "atk": 2.025,
+      "def_v": 1.275,
+      "draw_rate": 0.225,
+      "trend": "[BUN 2位] 勝点30/9勝3分2敗"
+    },
+    "borussia dortmund dortmund": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 3,
+      "atk": 1.675,
+      "def_v": 1.175,
+      "draw_rate": 0.225,
+      "trend": "[BUN 3位] 勝点30/9勝3分2敗"
+    },
+    "bayern munich bayern": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 4,
+      "atk": 2.225,
+      "def_v": 1.175,
+      "draw_rate": 0.325,
+      "trend": "[BUN 4位] 勝点29/8勝5分1敗"
+    },
+    "rb leipzig rb leipzig": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 5,
+      "atk": 2.425,
+      "def_v": 1.675,
+      "draw_rate": 0.125,
+      "trend": "[BUN 5位] 勝点25/8勝1分5敗"
+    },
+    "fc augsburg augsburg": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 6,
+      "atk": 2.225,
+      "def_v": 1.875,
+      "draw_rate": 0.225,
+      "trend": "[BUN 6位] 勝点21/6勝3分5敗"
+    },
+    "sv elversberg elversberg": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 7,
+      "atk": 1.875,
+      "def_v": 1.925,
+      "draw_rate": 0.175,
+      "trend": "[BUN 7位] 勝点20/6勝2分6敗"
+    },
+    "eintracht frankfurt frankfurt": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 8,
+      "atk": 1.675,
+      "def_v": 1.975,
+      "draw_rate": 0.325,
+      "trend": "[BUN 8位] 勝点20/5勝5分4敗"
+    },
+    "tsg hoffenheim hoffenheim": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 9,
+      "atk": 1.775,
+      "def_v": 1.775,
+      "draw_rate": 0.125,
+      "trend": "[BUN 9位] 勝点19/6勝1分7敗"
+    },
+    "werder bremen bremen": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 10,
+      "atk": 1.775,
+      "def_v": 1.775,
+      "draw_rate": 0.275,
+      "trend": "[BUN 10位] 勝点19/5勝4分5敗"
+    },
+    "fc cologne cologne": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 11,
+      "atk": 1.625,
+      "def_v": 1.525,
+      "draw_rate": 0.325,
+      "trend": "[BUN 11位] 勝点17/4勝5分5敗"
+    },
+    "mainz mainz": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 12,
+      "atk": 1.875,
+      "def_v": 2.025,
+      "draw_rate": 0.175,
+      "trend": "[BUN 12位] 勝点17/5勝2分7敗"
+    },
+    "vfb stuttgart stuttgart": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 13,
+      "atk": 1.625,
+      "def_v": 1.775,
+      "draw_rate": 0.175,
+      "trend": "[BUN 13位] 勝点17/5勝2分7敗"
+    },
+    "hamburg sv hamburg": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 14,
+      "atk": 1.225,
+      "def_v": 1.975,
+      "draw_rate": 0.175,
+      "trend": "[BUN 14位] 勝点17/5勝2分7敗"
+    },
+    "sc paderborn 07 paderborn": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 15,
+      "atk": 1.475,
+      "def_v": 1.725,
+      "draw_rate": 0.275,
+      "trend": "[BUN 15位] 勝点13/3勝4分7敗"
+    },
+    "schalke 04 schalke": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 16,
+      "atk": 1.075,
+      "def_v": 1.625,
+      "draw_rate": 0.275,
+      "trend": "[BUN 16位] 勝点13/3勝4分7敗"
+    },
+    "1. fc union berlin union berlin": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 17,
+      "atk": 1.125,
+      "def_v": 2.375,
+      "draw_rate": 0.275,
+      "trend": "[BUN 17位] 勝点7/1勝4分9敗"
+    },
+    "borussia monchengladbach gladbach": {
+      "div": "BUN",
+      "l_avg": 1.75,
+      "pl": 14,
+      "rk": 18,
+      "atk": 1.475,
+      "def_v": 2.325,
+      "draw_rate": 0.225,
+      "trend": "[BUN 18位] 勝点6/1勝3分10敗"
+    },
+    "hertha berlin hertha": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 1,
+      "atk": 2.275,
+      "def_v": 1.047,
+      "draw_rate": 0.205,
+      "trend": "[BUN2 1位] 勝点42/13勝3分0敗"
+    },
+    "1. fc magdeburg magdeburg": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 2,
+      "atk": 2.047,
+      "def_v": 1.275,
+      "draw_rate": 0.205,
+      "trend": "[BUN2 2位] 勝点33/10勝3分3敗"
+    },
+    "vfl wolfsburg wolfsburg": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 3,
+      "atk": 1.911,
+      "def_v": 1.366,
+      "draw_rate": 0.341,
+      "trend": "[BUN2 3位] 勝点27/7勝6分3敗"
+    },
+    "1. fc nurnberg 1. fc nurnberg": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 4,
+      "atk": 1.866,
+      "def_v": 1.502,
+      "draw_rate": 0.295,
+      "trend": "[BUN2 4位] 勝点26/7勝5分4敗"
+    },
+    "kaiserslautern kaiserslautern": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 5,
+      "atk": 1.229,
+      "def_v": 1.275,
+      "draw_rate": 0.295,
+      "trend": "[BUN2 5位] 勝点26/7勝5分4敗"
+    },
+    "vfl bochum bochum": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 6,
+      "atk": 1.411,
+      "def_v": 1.366,
+      "draw_rate": 0.159,
+      "trend": "[BUN2 6位] 勝点23/7勝2分7敗"
+    },
+    "dynamo dresden d dresden": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 7,
+      "atk": 1.593,
+      "def_v": 1.593,
+      "draw_rate": 0.25,
+      "trend": "[BUN2 7位] 勝点22/6勝4分6敗"
+    },
+    "1. fc heidenheim 1846 heidenheim": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 8,
+      "atk": 1.729,
+      "def_v": 1.866,
+      "draw_rate": 0.25,
+      "trend": "[BUN2 8位] 勝点22/6勝4分6敗"
+    },
+    "hannover 96 hannover": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 9,
+      "atk": 1.366,
+      "def_v": 1.638,
+      "draw_rate": 0.25,
+      "trend": "[BUN2 9位] 勝点22/6勝4分6敗"
+    },
+    "arminia bielefeld bielefeld": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 10,
+      "atk": 1.411,
+      "def_v": 1.366,
+      "draw_rate": 0.341,
+      "trend": "[BUN2 10位] 勝点21/5勝6分5敗"
+    },
+    "st. pauli st. pauli": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 11,
+      "atk": 1.275,
+      "def_v": 1.456,
+      "draw_rate": 0.386,
+      "trend": "[BUN2 11位] 勝点19/4勝7分5敗"
+    },
+    "sv darmstadt 98 darmstadt": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 12,
+      "atk": 1.138,
+      "def_v": 1.547,
+      "draw_rate": 0.25,
+      "trend": "[BUN2 12位] 勝点19/5勝4分7敗"
+    },
+    "tsv eintracht braunschweig e braunschweig": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 13,
+      "atk": 1.547,
+      "def_v": 1.593,
+      "draw_rate": 0.205,
+      "trend": "[BUN2 13位] 勝点18/5勝3分8敗"
+    },
+    "holstein kiel holstein kiel": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 14,
+      "atk": 1.275,
+      "def_v": 1.229,
+      "draw_rate": 0.295,
+      "trend": "[BUN2 14位] 勝点17/4勝5分7敗"
+    },
+    "energie cottbus cottbus": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 15,
+      "atk": 1.411,
+      "def_v": 1.775,
+      "draw_rate": 0.295,
+      "trend": "[BUN2 15位] 勝点17/4勝5分7敗"
+    },
+    "vfl osnabruck osnabruck": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 16,
+      "atk": 1.184,
+      "def_v": 1.456,
+      "draw_rate": 0.295,
+      "trend": "[BUN2 16位] 勝点14/3勝5分8敗"
+    },
+    "spvgg greuther furth greuther furth": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 17,
+      "atk": 1.138,
+      "def_v": 1.684,
+      "draw_rate": 0.25,
+      "trend": "[BUN2 17位] 勝点13/3勝4分9敗"
+    },
+    "karlsruher sc karlsruher": {
+      "div": "BUN2",
+      "l_avg": 1.507,
+      "pl": 16,
+      "rk": 18,
+      "atk": 1.32,
+      "def_v": 2.093,
+      "draw_rate": 0.205,
+      "trend": "[BUN2 18位] 勝点12/3勝3分10敗"
+    },
+    "barcelona barcelona": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 18,
+      "rk": 1,
+      "atk": 3.339,
+      "def_v": 1.131,
+      "draw_rate": 0.062,
+      "trend": "[LAL 1位] 勝点51/17勝0分1敗"
+    },
+    "real madrid real madrid": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 18,
+      "rk": 2,
+      "atk": 2.339,
+      "def_v": 0.964,
+      "draw_rate": 0.104,
+      "trend": "[LAL 2位] 勝点43/14勝1分3敗"
+    },
+    "atletico madrid atletico": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 18,
+      "rk": 3,
+      "atk": 2.006,
+      "def_v": 1.297,
+      "draw_rate": 0.146,
+      "trend": "[LAL 3位] 勝点38/12勝2分4敗"
+    },
+    "real betis betis": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 4,
+      "atk": 1.658,
+      "def_v": 1.484,
+      "draw_rate": 0.239,
+      "trend": "[LAL 4位] 勝点31/9勝4分4敗"
+    },
+    "sevilla sevilla": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 5,
+      "atk": 1.789,
+      "def_v": 1.397,
+      "draw_rate": 0.283,
+      "trend": "[LAL 5位] 勝点29/8勝5分4敗"
+    },
+    "athletic club athletic": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 6,
+      "atk": 1.615,
+      "def_v": 1.18,
+      "draw_rate": 0.326,
+      "trend": "[LAL 6位] 勝点27/7勝6分4敗"
+    },
+    "villarreal villarreal": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 7,
+      "atk": 1.658,
+      "def_v": 1.31,
+      "draw_rate": 0.196,
+      "trend": "[LAL 7位] 勝点27/8勝3分6敗"
+    },
+    "real sociedad real sociedad": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 18,
+      "rk": 8,
+      "atk": 1.547,
+      "def_v": 1.922,
+      "draw_rate": 0.104,
+      "trend": "[LAL 8位] 勝点25/8勝1分9敗"
+    },
+    "alaves alaves": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 9,
+      "atk": 1.571,
+      "def_v": 1.441,
+      "draw_rate": 0.326,
+      "trend": "[LAL 9位] 勝点24/6勝6分5敗"
+    },
+    "espanyol espanyol": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 10,
+      "atk": 1.223,
+      "def_v": 1.136,
+      "draw_rate": 0.326,
+      "trend": "[LAL 10位] 勝点21/5勝6分6敗"
+    },
+    "rayo vallecano rayo": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 11,
+      "atk": 1.31,
+      "def_v": 1.789,
+      "draw_rate": 0.196,
+      "trend": "[LAL 11位] 勝点21/6勝3分8敗"
+    },
+    "racing santander racing": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 12,
+      "atk": 1.484,
+      "def_v": 2.136,
+      "draw_rate": 0.196,
+      "trend": "[LAL 12位] 勝点21/6勝3分8敗"
+    },
+    "deportivo deportivo": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 13,
+      "atk": 1.267,
+      "def_v": 1.571,
+      "draw_rate": 0.37,
+      "trend": "[LAL 13位] 勝点19/4勝7分6敗"
+    },
+    "osasuna osasuna": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 14,
+      "atk": 1.136,
+      "def_v": 1.789,
+      "draw_rate": 0.239,
+      "trend": "[LAL 14位] 勝点19/5勝4分8敗"
+    },
+    "valencia valencia": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 15,
+      "atk": 1.049,
+      "def_v": 1.484,
+      "draw_rate": 0.283,
+      "trend": "[LAL 15位] 勝点17/4勝5分8敗"
+    },
+    "getafe getafe": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 16,
+      "atk": 0.789,
+      "def_v": 1.528,
+      "draw_rate": 0.239,
+      "trend": "[LAL 16位] 勝点16/4勝4分9敗"
+    },
+    "celta vigo celta vigo": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 17,
+      "atk": 1.006,
+      "def_v": 1.31,
+      "draw_rate": 0.413,
+      "trend": "[LAL 17位] 勝点14/2勝8分7敗"
+    },
+    "levante levante": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 18,
+      "atk": 1.354,
+      "def_v": 1.745,
+      "draw_rate": 0.37,
+      "trend": "[LAL 18位] 勝点13/2勝7分8敗"
+    },
+    "elche elche": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 19,
+      "atk": 1.136,
+      "def_v": 1.615,
+      "draw_rate": 0.326,
+      "trend": "[LAL 19位] 勝点12/2勝6分9敗"
+    },
+    "malaga malaga": {
+      "div": "LAL",
+      "l_avg": 1.523,
+      "pl": 17,
+      "rk": 20,
+      "atk": 1.049,
+      "def_v": 2.267,
+      "draw_rate": 0.283,
+      "trend": "[LAL 20位] 勝点5/0勝5分12敗"
+    },
+    "lazio lazio": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 1,
+      "atk": 2.243,
+      "def_v": 1.106,
+      "draw_rate": 0.205,
+      "trend": "[SER 1位] 勝点42/13勝3分0敗"
+    },
+    "internazionale inter milan": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 2,
+      "atk": 2.606,
+      "def_v": 1.561,
+      "draw_rate": 0.25,
+      "trend": "[SER 2位] 勝点37/11勝4分1敗"
+    },
+    "ac milan milan": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 3,
+      "atk": 1.879,
+      "def_v": 1.152,
+      "draw_rate": 0.295,
+      "trend": "[SER 3位] 勝点35/10勝5分1敗"
+    },
+    "as roma as roma": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 4,
+      "atk": 2.288,
+      "def_v": 1.197,
+      "draw_rate": 0.205,
+      "trend": "[SER 4位] 勝点33/10勝3分3敗"
+    },
+    "como como": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 5,
+      "atk": 1.606,
+      "def_v": 1.061,
+      "draw_rate": 0.205,
+      "trend": "[SER 5位] 勝点33/10勝3分3敗"
+    },
+    "juventus juventus": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 6,
+      "atk": 1.652,
+      "def_v": 1.197,
+      "draw_rate": 0.205,
+      "trend": "[SER 6位] 勝点27/8勝3分5敗"
+    },
+    "frosinone frosinone": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 7,
+      "atk": 2.106,
+      "def_v": 1.879,
+      "draw_rate": 0.205,
+      "trend": "[SER 7位] 勝点27/8勝3分5敗"
+    },
+    "bologna bologna": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 8,
+      "atk": 1.424,
+      "def_v": 1.243,
+      "draw_rate": 0.25,
+      "trend": "[SER 8位] 勝点25/7勝4分5敗"
+    },
+    "atalanta atalanta": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 9,
+      "atk": 1.788,
+      "def_v": 1.743,
+      "draw_rate": 0.295,
+      "trend": "[SER 9位] 勝点23/6勝5分5敗"
+    },
+    "napoli napoli": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 10,
+      "atk": 1.424,
+      "def_v": 1.243,
+      "draw_rate": 0.341,
+      "trend": "[SER 10位] 勝点21/5勝6分5敗"
+    },
+    "torino torino": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 11,
+      "atk": 1.424,
+      "def_v": 1.561,
+      "draw_rate": 0.25,
+      "trend": "[SER 11位] 勝点19/5勝4分7敗"
+    },
+    "monza monza": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 12,
+      "atk": 1.606,
+      "def_v": 1.833,
+      "draw_rate": 0.114,
+      "trend": "[SER 12位] 勝点19/6勝1分9敗"
+    },
+    "cagliari cagliari": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 13,
+      "atk": 0.924,
+      "def_v": 1.424,
+      "draw_rate": 0.159,
+      "trend": "[SER 13位] 勝点17/5勝2分9敗"
+    },
+    "genoa genoa": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 14,
+      "atk": 1.106,
+      "def_v": 1.652,
+      "draw_rate": 0.159,
+      "trend": "[SER 14位] 勝点17/5勝2分9敗"
+    },
+    "sassuolo sassuolo": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 15,
+      "atk": 1.424,
+      "def_v": 1.97,
+      "draw_rate": 0.205,
+      "trend": "[SER 15位] 勝点15/4勝3分9敗"
+    },
+    "lecce lecce": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 16,
+      "atk": 1.106,
+      "def_v": 1.924,
+      "draw_rate": 0.114,
+      "trend": "[SER 16位] 勝点13/4勝1分11敗"
+    },
+    "fiorentina fiorentina": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 17,
+      "atk": 1.379,
+      "def_v": 1.97,
+      "draw_rate": 0.205,
+      "trend": "[SER 17位] 勝点12/3勝3分10敗"
+    },
+    "udinese udinese": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 18,
+      "atk": 1.243,
+      "def_v": 1.924,
+      "draw_rate": 0.205,
+      "trend": "[SER 18位] 勝点12/3勝3分10敗"
+    },
+    "venezia venezia": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 19,
+      "atk": 0.924,
+      "def_v": 1.697,
+      "draw_rate": 0.159,
+      "trend": "[SER 19位] 勝点11/3勝2分11敗"
+    },
+    "parma parma": {
+      "div": "SER",
+      "l_avg": 1.556,
+      "pl": 16,
+      "rk": 20,
+      "atk": 0.97,
+      "def_v": 1.788,
+      "draw_rate": 0.159,
+      "trend": "[SER 20位] 勝点11/3勝2分11敗"
+    },
+    "paris saint-germain psg": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 1,
+      "atk": 1.988,
+      "def_v": 1.038,
+      "draw_rate": 0.175,
+      "trend": "[L1 1位] 勝点35/11勝2分1敗"
+    },
+    "marseille marseille": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 2,
+      "atk": 1.888,
+      "def_v": 1.338,
+      "draw_rate": 0.075,
+      "trend": "[L1 2位] 勝点27/9勝0分5敗"
+    },
+    "paris fc paris fc": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 3,
+      "atk": 1.488,
+      "def_v": 1.088,
+      "draw_rate": 0.225,
+      "trend": "[L1 3位] 勝点24/7勝3分4敗"
+    },
+    "lyon lyon": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 4,
+      "atk": 1.438,
+      "def_v": 1.188,
+      "draw_rate": 0.175,
+      "trend": "[L1 4位] 勝点23/7勝2分5敗"
+    },
+    "as monaco monaco": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 5,
+      "atk": 1.488,
+      "def_v": 1.338,
+      "draw_rate": 0.325,
+      "trend": "[L1 5位] 勝点23/6勝5分3敗"
+    },
+    "stade rennais rennes": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 6,
+      "atk": 2.038,
+      "def_v": 1.938,
+      "draw_rate": 0.175,
+      "trend": "[L1 6位] 勝点23/7勝2分5敗"
+    },
+    "lille lille": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 7,
+      "atk": 1.238,
+      "def_v": 1.088,
+      "draw_rate": 0.275,
+      "trend": "[L1 7位] 勝点22/6勝4分4敗"
+    },
+    "lorient lorient": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 8,
+      "atk": 1.138,
+      "def_v": 0.988,
+      "draw_rate": 0.275,
+      "trend": "[L1 8位] 勝点22/6勝4分4敗"
+    },
+    "brest brest": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 9,
+      "atk": 1.588,
+      "def_v": 1.288,
+      "draw_rate": 0.225,
+      "trend": "[L1 9位] 勝点21/6勝3分5敗"
+    },
+    "lens lens": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 10,
+      "atk": 1.688,
+      "def_v": 1.438,
+      "draw_rate": 0.175,
+      "trend": "[L1 10位] 勝点20/6勝2分6敗"
+    },
+    "nice nice": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 11,
+      "atk": 1.538,
+      "def_v": 1.388,
+      "draw_rate": 0.175,
+      "trend": "[L1 11位] 勝点20/6勝2分6敗"
+    },
+    "toulouse toulouse": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 12,
+      "atk": 1.438,
+      "def_v": 1.438,
+      "draw_rate": 0.375,
+      "trend": "[L1 12位] 勝点18/4勝6分4敗"
+    },
+    "le mans le mans": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 13,
+      "atk": 1.288,
+      "def_v": 1.638,
+      "draw_rate": 0.375,
+      "trend": "[L1 13位] 勝点15/3勝6分5敗"
+    },
+    "troyes troyes": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 14,
+      "atk": 1.088,
+      "def_v": 1.638,
+      "draw_rate": 0.175,
+      "trend": "[L1 14位] 勝点14/4勝2分8敗"
+    },
+    "strasbourg strasbourg": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 15,
+      "atk": 1.488,
+      "def_v": 1.788,
+      "draw_rate": 0.125,
+      "trend": "[L1 15位] 勝点13/4勝1分9敗"
+    },
+    "aj auxerre auxerre": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 16,
+      "atk": 1.238,
+      "def_v": 1.888,
+      "draw_rate": 0.275,
+      "trend": "[L1 16位] 勝点13/3勝4分7敗"
+    },
+    "angers angers": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 17,
+      "atk": 1.088,
+      "def_v": 1.938,
+      "draw_rate": 0.175,
+      "trend": "[L1 17位] 勝点11/3勝2分9敗"
+    },
+    "le havre ac le havre ac": {
+      "div": "L1",
+      "l_avg": 1.46,
+      "pl": 14,
+      "rk": 18,
+      "atk": 1.138,
+      "def_v": 1.838,
+      "draw_rate": 0.175,
+      "trend": "[L1 18位] 勝点8/2勝2分10敗"
+    },
+    "psv eindhoven psv": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 1,
+      "atk": 2.866,
+      "def_v": 1.258,
+      "draw_rate": 0.152,
+      "trend": "[ERE 1位] 勝点41/13勝2分2敗"
+    },
+    "ajax amsterdam ajax": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 2,
+      "atk": 2.301,
+      "def_v": 1.214,
+      "draw_rate": 0.326,
+      "trend": "[ERE 2位] 勝点36/10勝6分1敗"
+    },
+    "heerenveen heerenveen": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 3,
+      "atk": 1.953,
+      "def_v": 1.301,
+      "draw_rate": 0.239,
+      "trend": "[ERE 3位] 勝点34/10勝4分3敗"
+    },
+    "fc twente fc twente": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 16,
+      "rk": 4,
+      "atk": 2.269,
+      "def_v": 1.269,
+      "draw_rate": 0.205,
+      "trend": "[ERE 4位] 勝点33/10勝3分3敗"
+    },
+    "az alkmaar az alkmaar": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 5,
+      "atk": 1.953,
+      "def_v": 1.432,
+      "draw_rate": 0.196,
+      "trend": "[ERE 5位] 勝点30/9勝3分5敗"
+    },
+    "feyenoord rotterdam feyenoord": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 6,
+      "atk": 2.432,
+      "def_v": 1.866,
+      "draw_rate": 0.283,
+      "trend": "[ERE 6位] 勝点26/7勝5分5敗"
+    },
+    "fortuna sittard fortuna": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 7,
+      "atk": 1.475,
+      "def_v": 1.562,
+      "draw_rate": 0.326,
+      "trend": "[ERE 7位] 勝点24/6勝6分5敗"
+    },
+    "nec nijmegen nec": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 8,
+      "atk": 1.692,
+      "def_v": 1.605,
+      "draw_rate": 0.283,
+      "trend": "[ERE 8位] 勝点23/6勝5分6敗"
+    },
+    "fc groningen fc groningen": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 9,
+      "atk": 2.214,
+      "def_v": 2.171,
+      "draw_rate": 0.283,
+      "trend": "[ERE 9位] 勝点23/6勝5分6敗"
+    },
+    "go ahead eagles go ahead eagles": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 10,
+      "atk": 1.649,
+      "def_v": 2.084,
+      "draw_rate": 0.326,
+      "trend": "[ERE 10位] 勝点21/5勝6分6敗"
+    },
+    "excelsior excelsior": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 16,
+      "rk": 11,
+      "atk": 1.542,
+      "def_v": 2.042,
+      "draw_rate": 0.159,
+      "trend": "[ERE 11位] 勝点20/6勝2分8敗"
+    },
+    "sc cambuur cambuur": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 12,
+      "atk": 1.91,
+      "def_v": 2.084,
+      "draw_rate": 0.239,
+      "trend": "[ERE 12位] 勝点19/5勝4分8敗"
+    },
+    "fc utrecht fc utrecht": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 13,
+      "atk": 1.692,
+      "def_v": 2.388,
+      "draw_rate": 0.239,
+      "trend": "[ERE 13位] 勝点19/5勝4分8敗"
+    },
+    "pec zwolle pec zwolle": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 14,
+      "atk": 1.214,
+      "def_v": 1.736,
+      "draw_rate": 0.283,
+      "trend": "[ERE 14位] 勝点17/4勝5分8敗"
+    },
+    "sparta rotterdam sparta": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 16,
+      "rk": 15,
+      "atk": 1.678,
+      "def_v": 2.315,
+      "draw_rate": 0.25,
+      "trend": "[ERE 15位] 勝点16/4勝4分8敗"
+    },
+    "telstar telstar": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 16,
+      "atk": 1.475,
+      "def_v": 1.953,
+      "draw_rate": 0.283,
+      "trend": "[ERE 16位] 勝点14/3勝5分9敗"
+    },
+    "ado den haag ado den haag": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 16,
+      "rk": 17,
+      "atk": 1.36,
+      "def_v": 2.088,
+      "draw_rate": 0.25,
+      "trend": "[ERE 17位] 勝点10/2勝4分10敗"
+    },
+    "willem ii willem ii": {
+      "div": "ERE",
+      "l_avg": 1.821,
+      "pl": 17,
+      "rk": 18,
+      "atk": 1.084,
+      "def_v": 2.432,
+      "draw_rate": 0.283,
+      "trend": "[ERE 18位] 勝点8/1勝5分11敗"
+    },
+    "fc porto fc porto": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 1,
+      "atk": 2.209,
+      "def_v": 0.971,
+      "draw_rate": 0.119,
+      "trend": "[POR 1位] 勝点43/14勝1分0敗"
+    },
+    "benfica benfica": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 2,
+      "atk": 2.59,
+      "def_v": 1.066,
+      "draw_rate": 0.119,
+      "trend": "[POR 2位] 勝点40/13勝1分1敗"
+    },
+    "sporting cp sporting": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 3,
+      "atk": 2.019,
+      "def_v": 1.162,
+      "draw_rate": 0.214,
+      "trend": "[POR 3位] 勝点33/10勝3分2敗"
+    },
+    "santa clara santa clara": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 4,
+      "atk": 1.4,
+      "def_v": 1.019,
+      "draw_rate": 0.31,
+      "trend": "[POR 4位] 勝点26/7勝5分3敗"
+    },
+    "gil vicente gil vicente": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 5,
+      "atk": 1.114,
+      "def_v": 1.066,
+      "draw_rate": 0.214,
+      "trend": "[POR 5位] 勝点24/7勝3分5敗"
+    },
+    "braga braga": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 6,
+      "atk": 1.447,
+      "def_v": 1.304,
+      "draw_rate": 0.214,
+      "trend": "[POR 6位] 勝点24/7勝3分5敗"
+    },
+    "arouca arouca": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 7,
+      "atk": 1.209,
+      "def_v": 1.019,
+      "draw_rate": 0.31,
+      "trend": "[POR 7位] 勝点23/6勝5分4敗"
+    },
+    "academico de viseu academico": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 8,
+      "atk": 1.352,
+      "def_v": 1.447,
+      "draw_rate": 0.214,
+      "trend": "[POR 8位] 勝点21/6勝3分6敗"
+    },
+    "alverca alverca": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 9,
+      "atk": 1.4,
+      "def_v": 1.4,
+      "draw_rate": 0.214,
+      "trend": "[POR 9位] 勝点18/5勝3分7敗"
+    },
+    "fc famalicao fc famalicao": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 10,
+      "atk": 1.495,
+      "def_v": 1.59,
+      "draw_rate": 0.31,
+      "trend": "[POR 10位] 勝点17/4勝5分6敗"
+    },
+    "c.d. nacional nacional": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 11,
+      "atk": 1.114,
+      "def_v": 1.59,
+      "draw_rate": 0.167,
+      "trend": "[POR 11位] 勝点17/5勝2分8敗"
+    },
+    "moreirense moreirense": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 12,
+      "atk": 1.257,
+      "def_v": 1.685,
+      "draw_rate": 0.262,
+      "trend": "[POR 12位] 勝点16/4勝4分7敗"
+    },
+    "vitoria de guimaraes vitoria": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 13,
+      "atk": 1.114,
+      "def_v": 1.114,
+      "draw_rate": 0.357,
+      "trend": "[POR 13位] 勝点15/3勝6分6敗"
+    },
+    "estrela estrela": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 14,
+      "atk": 1.447,
+      "def_v": 1.685,
+      "draw_rate": 0.357,
+      "trend": "[POR 14位] 勝点15/3勝6分6敗"
+    },
+    "rio ave rio ave": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 15,
+      "atk": 1.114,
+      "def_v": 1.924,
+      "draw_rate": 0.214,
+      "trend": "[POR 15位] 勝点12/3勝3分9敗"
+    },
+    "casa pia casa pia": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 15,
+      "rk": 16,
+      "atk": 0.876,
+      "def_v": 1.59,
+      "draw_rate": 0.31,
+      "trend": "[POR 16位] 勝点11/2勝5分8敗"
+    },
+    "maritimo maritimo": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 14,
+      "rk": 17,
+      "atk": 1.12,
+      "def_v": 1.87,
+      "draw_rate": 0.225,
+      "trend": "[POR 17位] 勝点9/2勝3分9敗"
+    },
+    "estoril estoril": {
+      "div": "POR",
+      "l_avg": 1.399,
+      "pl": 14,
+      "rk": 18,
+      "atk": 0.87,
+      "def_v": 1.72,
+      "draw_rate": 0.225,
+      "trend": "[POR 18位] 勝点6/1勝3分10敗"
     }
   },
   "match_history_cache": [],
@@ -4327,7 +6069,7 @@
           "v": [
             44.3,
             30.7,
-            25.0
+            24.9
           ],
           "initial_v": [
             42.3,
@@ -4337,22 +6079,25 @@
           "v_delta": [
             2.0,
             0.5,
-            -2.5
+            -2.6
           ],
           "v_is_official": true,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "21:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.364,
+          "risk_tags": [
+            "ドロー警戒(36%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.23,
-          "h_xga": 0.9,
-          "a_xg": 0.9,
-          "a_xga": 1.23,
-          "analysis": "[12月26日(土) 21:30 | 海外対象試合 | ⏳スタメン未発表(21:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.2,
+          "h_xga": 1.3,
+          "a_xg": 1.3,
+          "a_xga": 1.2,
+          "analysis": "[12月26日(土) 21:30 | 海外統計融合 | ⏳スタメン未発表(21:30KO)] H:アストン・ヴィラ [EPL 7位] 勝点25/6勝7分3敗 / A:リーズ・ユナイテッド [EPL 5位] 勝点27/7勝6分3敗"
         },
         {
           "f": 2,
@@ -4377,20 +6122,22 @@
           ],
           "v_is_official": true,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "00:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.295,
           "risk_tags": [
+            "ドロー警戒(29%)",
             "市場急落(H:-9pt)"
           ],
           "tailwind_tags": [],
-          "h_xg": 0.95,
-          "h_xga": 1.79,
-          "a_xg": 1.79,
-          "a_xga": 0.95,
-          "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 0.72,
+          "h_xga": 1.73,
+          "a_xg": 1.73,
+          "a_xga": 0.72,
+          "analysis": "[12月27日(日) 00:00 | 海外統計融合 | ⏳スタメン未発表(00:00KO)] H:フラム [EPL 17位] 勝点13/2勝7分7敗 / A:ブライトンアンドホーヴアルビオ [EPL 3位] 勝点30/9勝3分4敗"
         },
         {
           "f": 3,
@@ -4415,20 +6162,22 @@
           ],
           "v_is_official": true,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "00:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.295,
           "risk_tags": [
+            "ドロー警戒(29%)",
             "市場急落(H:-7pt)"
           ],
           "tailwind_tags": [],
-          "h_xg": 0.83,
-          "h_xga": 1.64,
-          "a_xg": 1.64,
-          "a_xga": 0.83,
-          "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.05,
+          "h_xga": 2.21,
+          "a_xg": 2.21,
+          "a_xga": 1.05,
+          "analysis": "[12月27日(日) 00:00 | 海外統計融合 | ⏳スタメン未発表(00:00KO)] H:イプスウィッチ・タウン [EPL 19位] 勝点12/3勝3分10敗 / A:ブレントフォード [EPL 6位] 勝点25/6勝7分3敗"
         },
         {
           "f": 4,
@@ -4437,7 +6186,7 @@
           "h": "ハル・シティ",
           "a": "リヴァプール",
           "v": [
-            19.9,
+            20.0,
             24.7,
             55.3
           ],
@@ -4447,7 +6196,7 @@
             49.7
           ],
           "v_delta": [
-            -7.0,
+            -6.9,
             1.2,
             5.6
           ],
@@ -4455,6 +6204,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "02:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -4462,10 +6212,10 @@
             "市場急落(H:-7pt)"
           ],
           "tailwind_tags": [],
-          "h_xg": 0.99,
+          "h_xg": 1.0,
           "h_xga": 1.68,
           "a_xg": 1.68,
-          "a_xga": 0.99,
+          "a_xga": 1.0,
           "analysis": "[12月27日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -4473,11 +6223,11 @@
           "grp": "A",
           "match_date": "2026-12-27",
           "h": "コヴェントリー・シティ",
-          "a": "チェルシ",
+          "a": "チェルシー",
           "v": [
             15.8,
             19.1,
-            65.2
+            65.1
           ],
           "initial_v": [
             19.2,
@@ -4487,22 +6237,23 @@
           "v_delta": [
             -3.4,
             4.9,
-            -1.4
+            -1.5
           ],
           "v_is_official": true,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.137,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.13,
+          "h_xg": 1.49,
           "h_xga": 2.22,
           "a_xg": 2.22,
-          "a_xga": 1.13,
-          "analysis": "[12月27日(日) 23:00 | 海外対象試合 | ⏳スタメン未発表(23:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "a_xga": 1.49,
+          "analysis": "[12月27日(日) 23:00 | 海外統計融合 | ⏳スタメン未発表(23:00KO)] H:コヴェントリー・シティ [EPL 15位] 勝点16/5勝1分10敗 / A:チェルシー [EPL 10位] 勝点23/7勝2分7敗"
         },
         {
           "f": 6,
@@ -4511,7 +6262,7 @@
           "h": "エヴァートン",
           "a": "サンダーランド",
           "v": [
-            49.4,
+            49.3,
             31.4,
             19.3
           ],
@@ -4521,34 +6272,37 @@
             23.0
           ],
           "v_delta": [
-            -2.0,
+            -2.1,
             5.8,
             -3.7
           ],
           "v_is_official": true,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "00:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.318,
+          "risk_tags": [
+            "ドロー警戒(31%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.22,
-          "h_xga": 0.72,
-          "a_xg": 0.72,
-          "a_xga": 1.22,
-          "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.39,
+          "h_xga": 0.96,
+          "a_xg": 0.96,
+          "a_xga": 1.39,
+          "analysis": "[12月27日(日) 00:00 | 海外統計融合 | ⏳スタメン未発表(00:00KO)] H:エヴァートン [EPL 14位] 勝点18/4勝6分6敗 / A:サンダーランド [EPL 16位] 勝点14/3勝5分8敗"
         },
         {
           "f": 7,
           "grp": "B",
           "match_date": "2026-12-27",
-          "h": "トテナム・ホットスパ",
+          "h": "トテナム・ホットスパー",
           "a": "AFCボーンマウス",
           "v": [
             44.7,
-            30.5,
+            30.6,
             24.8
           ],
           "initial_v": [
@@ -4558,13 +6312,14 @@
           ],
           "v_delta": [
             6.6,
-            -3.0,
+            -2.9,
             -3.6
           ],
           "v_is_official": true,
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "00:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -4573,8 +6328,8 @@
             "市場急騰(H:+7pt)"
           ],
           "h_xg": 1.24,
-          "h_xga": 0.9,
-          "a_xg": 0.9,
+          "h_xga": 0.89,
+          "a_xg": 0.89,
           "a_xga": 1.24,
           "analysis": "[12月27日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
@@ -4601,8 +6356,9 @@
           ],
           "v_is_official": true,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -4610,11 +6366,11 @@
             "市場急落(A:-7pt)"
           ],
           "tailwind_tags": [],
-          "h_xg": 0.91,
-          "h_xga": 1.79,
-          "a_xg": 1.79,
-          "a_xga": 0.91,
-          "analysis": "[12月27日(日) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.54,
+          "h_xga": 1.62,
+          "a_xg": 1.62,
+          "a_xga": 1.54,
+          "analysis": "[12月27日(日) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:ニューカッスル・ユナイテッド [EPL 8位] 勝点25/7勝4分5敗 / A:マンチェスター・シティ [EPL 2位] 勝点31/9勝4分3敗"
         },
         {
           "f": 9,
@@ -4623,7 +6379,7 @@
           "h": "クリスタル・パレス",
           "a": "アーセナル",
           "v": [
-            9.2,
+            9.1,
             16.2,
             74.7
           ],
@@ -4633,26 +6389,27 @@
             65.5
           ],
           "v_delta": [
-            -0.5,
+            -0.6,
             -8.6,
             9.2
           ],
           "v_is_official": true,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "04:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.227,
           "risk_tags": [],
           "tailwind_tags": [
             "市場急騰(A:+9pt)"
           ],
-          "h_xg": 0.85,
-          "h_xga": 2.36,
-          "a_xg": 2.36,
-          "a_xga": 0.85,
-          "analysis": "[12月28日(月) 04:00 | 海外対象試合 | ⏳スタメン未発表(04:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.07,
+          "h_xga": 2.3,
+          "a_xg": 2.3,
+          "a_xga": 1.07,
+          "analysis": "[12月28日(月) 04:00 | 海外統計融合 | ⏳スタメン未発表(04:00KO)] H:クリスタル・パレス [EPL 18位] 勝点12/3勝3分10敗 / A:アーセナル [EPL 1位] 勝点37/11勝4分1敗"
         },
         {
           "f": 10,
@@ -4677,18 +6434,21 @@
           ],
           "v_is_official": true,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "01:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.318,
+          "risk_tags": [
+            "ドロー警戒(31%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.26,
-          "h_xga": 1.03,
-          "a_xg": 1.03,
-          "a_xga": 1.26,
-          "analysis": "[12月28日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.36,
+          "h_xga": 1.5,
+          "a_xg": 1.5,
+          "a_xga": 1.36,
+          "analysis": "[12月28日(月) 01:30 | 海外統計融合 | ⏳スタメン未発表(01:30KO)] H:マンチェスター・ユナイテッド [EPL 20位] 勝点11/2勝5分9敗 / A:ノッティンガム・フォレスト [EPL 13位] 勝点18/4勝6分6敗"
         }
       ],
       "actual_results": {}
@@ -4725,6 +6485,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "04:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -4740,7 +6501,7 @@
           "f": 2,
           "grp": "A",
           "match_date": "2026-12-30",
-          "h": "トテナム・ホットスパ",
+          "h": "トテナム・ホットスパー",
           "a": "ブライトンアンドホーヴアルビオ",
           "v": [
             39.5,
@@ -4757,6 +6518,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "04:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -4775,9 +6537,9 @@
           "h": "コヴェントリー・シティ",
           "a": "ブレントフォード",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            16.0,
+            21.5,
+            62.5
           ],
           "initial_v": null,
           "v_delta": [
@@ -4787,18 +6549,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "04:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[12月31日(木) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.02,
+          "h_xga": 2.16,
+          "a_xg": 2.16,
+          "a_xga": 1.02,
+          "analysis": "[12月31日(木) 04:30 | 海外統計融合 | ⏳スタメン未発表(04:30KO)] H:コヴェントリー・シティ [EPL 15位] 勝点16/5勝1分10敗 / A:ブレントフォード [EPL 6位] 勝点25/6勝7分3敗"
         },
         {
           "f": 4,
@@ -4807,9 +6570,9 @@
           "h": "アストン・ヴィラ",
           "a": "リヴァプール",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            37.9,
+            27.9,
+            34.2
           ],
           "initial_v": null,
           "v_delta": [
@@ -4819,29 +6582,32 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:15",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.341,
+          "risk_tags": [
+            "ドロー警戒(34%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[12月31日(木) 05:15 | 海外対象試合 | ⏳スタメン未発表(05:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.43,
+          "h_xga": 1.35,
+          "a_xg": 1.35,
+          "a_xga": 1.43,
+          "analysis": "[12月31日(木) 05:15 | 海外統計融合 | ⏳スタメン未発表(05:15KO)] H:アストン・ヴィラ [EPL 7位] 勝点25/6勝7分3敗 / A:リヴァプール [EPL 4位] 勝点29/8勝5分3敗"
         },
         {
           "f": 5,
           "grp": "A",
           "match_date": "2026-12-31",
           "h": "イプスウィッチ・タウン",
-          "a": "チェルシ",
+          "a": "チェルシー",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            25.3,
+            21.5,
+            53.2
           ],
           "initial_v": null,
           "v_delta": [
@@ -4851,18 +6617,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:15",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.182,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[12月31日(木) 05:15 | 海外対象試合 | ⏳スタメン未発表(05:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.55,
+          "h_xga": 2.27,
+          "a_xg": 2.27,
+          "a_xga": 1.55,
+          "analysis": "[12月31日(木) 05:15 | 海外統計融合 | ⏳スタメン未発表(05:15KO)] H:イプスウィッチ・タウン [EPL 19位] 勝点12/3勝3分10敗 / A:チェルシー [EPL 10位] 勝点23/7勝2分7敗"
         },
         {
           "f": 6,
@@ -4871,9 +6638,9 @@
           "h": "エヴァートン",
           "a": "マンチェスター・シティ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            25.8,
+            26.0,
+            48.2
           ],
           "initial_v": null,
           "v_delta": [
@@ -4883,18 +6650,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:15",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.295,
+          "risk_tags": [
+            "ドロー警戒(29%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[12月30日(水) 05:15 | 海外対象試合 | ⏳スタメン未発表(05:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.22,
+          "h_xga": 1.73,
+          "a_xg": 1.73,
+          "a_xga": 1.22,
+          "analysis": "[12月30日(水) 05:15 | 海外統計融合 | ⏳スタメン未発表(05:15KO)] H:エヴァートン [EPL 14位] 勝点18/4勝6分6敗 / A:マンチェスター・シティ [EPL 2位] 勝点31/9勝4分3敗"
         },
         {
           "f": 7,
@@ -4917,6 +6687,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "04:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -4935,9 +6706,9 @@
           "h": "フラム",
           "a": "アーセナル",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            18.7,
+            28.0,
+            53.3
           ],
           "initial_v": null,
           "v_delta": [
@@ -4947,18 +6718,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "04:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.318,
+          "risk_tags": [
+            "ドロー警戒(31%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[12月31日(木) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 0.83,
+          "h_xga": 1.56,
+          "a_xg": 1.56,
+          "a_xga": 0.83,
+          "analysis": "[12月31日(木) 04:30 | 海外統計融合 | ⏳スタメン未発表(04:30KO)] H:フラム [EPL 17位] 勝点13/2勝7分7敗 / A:アーセナル [EPL 1位] 勝点37/11勝4分1敗"
         },
         {
           "f": 9,
@@ -4967,9 +6741,9 @@
           "h": "ニューカッスル・ユナイテッド",
           "a": "ノッティンガム・フォレスト",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            48.1,
+            28.1,
+            23.8
           ],
           "initial_v": null,
           "v_delta": [
@@ -4979,18 +6753,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "04:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.295,
+          "risk_tags": [
+            "ドロー警戒(29%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[12月31日(木) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.54,
+          "h_xga": 1.02,
+          "a_xg": 1.02,
+          "a_xga": 1.54,
+          "analysis": "[12月31日(木) 04:30 | 海外統計融合 | ⏳スタメン未発表(04:30KO)] H:ニューカッスル・ユナイテッド [EPL 8位] 勝点25/7勝4分5敗 / A:ノッティンガム・フォレスト [EPL 13位] 勝点18/4勝6分6敗"
         },
         {
           "f": 10,
@@ -4999,9 +6776,9 @@
           "h": "マンチェスター・ユナイテッド",
           "a": "サンダーランド",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            41.1,
+            27.2,
+            31.7
           ],
           "initial_v": null,
           "v_delta": [
@@ -5011,18 +6788,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "04:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.295,
+          "risk_tags": [
+            "ドロー警戒(29%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[12月31日(木) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.54,
+          "h_xga": 1.33,
+          "a_xg": 1.33,
+          "a_xga": 1.54,
+          "analysis": "[12月31日(木) 04:30 | 海外統計融合 | ⏳スタメン未発表(04:30KO)] H:マンチェスター・ユナイテッド [EPL 20位] 勝点11/2勝5分9敗 / A:サンダーランド [EPL 16位] 勝点14/3勝5分8敗"
         }
       ],
       "actual_results": {}
@@ -5045,9 +6825,9 @@
           "h": "リーズ・ユナイテッド",
           "a": "エヴァートン",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            54.2,
+            28.6,
+            17.2
           ],
           "initial_v": null,
           "v_delta": [
@@ -5057,18 +6837,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.341,
+          "risk_tags": [
+            "ドロー警戒(34%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月2日(土) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.5,
+          "h_xga": 0.74,
+          "a_xg": 0.74,
+          "a_xga": 1.5,
+          "analysis": "[1月2日(土) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:リーズ・ユナイテッド [EPL 5位] 勝点27/7勝6分3敗 / A:エヴァートン [EPL 14位] 勝点18/4勝6分6敗"
         },
         {
           "f": 2,
@@ -5077,9 +6860,9 @@
           "h": "ブライトンアンドホーヴアルビオ",
           "a": "マンチェスター・ユナイテッド",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            77.9,
+            14.7,
+            7.4
           ],
           "initial_v": null,
           "v_delta": [
@@ -5089,18 +6872,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "21:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月2日(土) 21:30 | 海外対象試合 | ⏳スタメン未発表(21:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.75,
+          "h_xga": 0.78,
+          "a_xg": 0.78,
+          "a_xga": 2.75,
+          "analysis": "[1月2日(土) 21:30 | 海外統計融合 | ⏳スタメン未発表(21:30KO)] H:ブライトンアンドホーヴアルビオ [EPL 3位] 勝点30/9勝3分4敗 / A:マンチェスター・ユナイテッド [EPL 20位] 勝点11/2勝5分9敗"
         },
         {
           "f": 3,
@@ -5109,9 +6893,9 @@
           "h": "リヴァプール",
           "a": "コヴェントリー・シティ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            65.2,
+            21.4,
+            13.4
           ],
           "initial_v": null,
           "v_delta": [
@@ -5121,18 +6905,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "00:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.204,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月3日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.09,
+          "h_xga": 0.85,
+          "a_xg": 0.85,
+          "a_xga": 2.09,
+          "analysis": "[1月3日(日) 00:00 | 海外統計融合 | ⏳スタメン未発表(00:00KO)] H:リヴァプール [EPL 4位] 勝点29/8勝5分3敗 / A:コヴェントリー・シティ [EPL 15位] 勝点16/5勝1分10敗"
         },
         {
           "f": 4,
@@ -5155,6 +6940,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "00:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5171,7 +6957,7 @@
           "grp": "A",
           "match_date": "2027-01-04",
           "h": "マンチェスター・シティ",
-          "a": "トテナム・ホットスパ",
+          "a": "トテナム・ホットスパー",
           "v": [
             39.5,
             28.5,
@@ -5187,6 +6973,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "01:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5205,9 +6992,9 @@
           "h": "アーセナル",
           "a": "イプスウィッチ・タウン",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            73.2,
+            17.3,
+            9.5
           ],
           "initial_v": null,
           "v_delta": [
@@ -5217,18 +7004,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "00:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.227,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月3日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.48,
+          "h_xga": 0.81,
+          "a_xg": 0.81,
+          "a_xga": 2.48,
+          "analysis": "[1月3日(日) 00:00 | 海外統計融合 | ⏳スタメン未発表(00:00KO)] H:アーセナル [EPL 1位] 勝点37/11勝4分1敗 / A:イプスウィッチ・タウン [EPL 19位] 勝点12/3勝3分10敗"
         },
         {
           "f": 7,
@@ -5237,9 +7025,9 @@
           "h": "ブレントフォード",
           "a": "クリスタル・パレス",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            71.6,
+            16.8,
+            11.6
           ],
           "initial_v": null,
           "v_delta": [
@@ -5249,18 +7037,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "00:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.295,
+          "risk_tags": [
+            "ドロー警戒(29%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月3日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.72,
+          "h_xga": 1.06,
+          "a_xg": 1.06,
+          "a_xga": 2.72,
+          "analysis": "[1月3日(日) 00:00 | 海外統計融合 | ⏳スタメン未発表(00:00KO)] H:ブレントフォード [EPL 6位] 勝点25/6勝7分3敗 / A:クリスタル・パレス [EPL 18位] 勝点12/3勝3分10敗"
         },
         {
           "f": 8,
@@ -5283,6 +7074,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "02:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5298,12 +7090,12 @@
           "f": 9,
           "grp": "B",
           "match_date": "2027-01-03",
-          "h": "チェルシ",
+          "h": "チェルシー",
           "a": "ニューカッスル・ユナイテッド",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            39.4,
+            24.1,
+            36.5
           ],
           "initial_v": null,
           "v_delta": [
@@ -5313,18 +7105,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.205,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月3日(日) 23:00 | 海外対象試合 | ⏳スタメン未発表(23:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.77,
+          "h_xga": 1.7,
+          "a_xg": 1.7,
+          "a_xga": 1.77,
+          "analysis": "[1月3日(日) 23:00 | 海外統計融合 | ⏳スタメン未発表(23:00KO)] H:チェルシー [EPL 10位] 勝点23/7勝2分7敗 / A:ニューカッスル・ユナイテッド [EPL 8位] 勝点25/7勝4分5敗"
         },
         {
           "f": 10,
@@ -5333,9 +7126,9 @@
           "h": "ノッティンガム・フォレスト",
           "a": "フラム",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            42.0,
+            31.5,
+            26.5
           ],
           "initial_v": null,
           "v_delta": [
@@ -5345,18 +7138,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "00:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.364,
+          "risk_tags": [
+            "ドロー警戒(36%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月3日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.25,
+          "h_xga": 0.94,
+          "a_xg": 0.94,
+          "a_xga": 1.25,
+          "analysis": "[1月3日(日) 00:00 | 海外統計融合 | ⏳スタメン未発表(00:00KO)] H:ノッティンガム・フォレスト [EPL 13位] 勝点18/4勝6分6敗 / A:フラム [EPL 17位] 勝点13/2勝7分7敗"
         }
       ],
       "actual_results": {}
@@ -5393,6 +7189,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "04:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5425,6 +7222,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "04:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5443,9 +7241,9 @@
           "h": "サンダーランド",
           "a": "リヴァプール",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            21.3,
+            29.6,
+            49.1
           ],
           "initial_v": null,
           "v_delta": [
@@ -5455,18 +7253,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:15",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.295,
+          "risk_tags": [
+            "ドロー警戒(29%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月6日(水) 05:15 | 海外対象試合 | ⏳スタメン未発表(05:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 0.86,
+          "h_xga": 1.43,
+          "a_xg": 1.43,
+          "a_xga": 0.86,
+          "analysis": "[1月6日(水) 05:15 | 海外統計融合 | ⏳スタメン未発表(05:15KO)] H:サンダーランド [EPL 16位] 勝点14/3勝5分8敗 / A:リヴァプール [EPL 4位] 勝点29/8勝5分3敗"
         },
         {
           "f": 4,
@@ -5475,9 +7276,9 @@
           "h": "イプスウィッチ・タウン",
           "a": "コヴェントリー・シティ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            43.1,
+            24.8,
+            32.1
           ],
           "initial_v": null,
           "v_delta": [
@@ -5487,18 +7288,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "04:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.16,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月7日(木) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.76,
+          "h_xga": 1.5,
+          "a_xg": 1.5,
+          "a_xga": 1.76,
+          "analysis": "[1月7日(木) 04:30 | 海外統計融合 | ⏳スタメン未発表(04:30KO)] H:イプスウィッチ・タウン [EPL 19位] 勝点12/3勝3分10敗 / A:コヴェントリー・シティ [EPL 15位] 勝点16/5勝1分10敗"
         },
         {
           "f": 5,
@@ -5507,9 +7309,9 @@
           "h": "リーズ・ユナイテッド",
           "a": "マンチェスター・シティ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            41.8,
+            29.2,
+            29.0
           ],
           "initial_v": null,
           "v_delta": [
@@ -5519,18 +7321,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:15",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.295,
+          "risk_tags": [
+            "ドロー警戒(29%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月7日(木) 05:15 | 海外対象試合 | ⏳スタメン未発表(05:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.4,
+          "h_xga": 1.13,
+          "a_xg": 1.13,
+          "a_xga": 1.4,
+          "analysis": "[1月7日(木) 05:15 | 海外統計融合 | ⏳スタメン未発表(05:15KO)] H:リーズ・ユナイテッド [EPL 5位] 勝点27/7勝6分3敗 / A:マンチェスター・シティ [EPL 2位] 勝点31/9勝4分3敗"
         }
       ],
       "actual_results": {}
@@ -5553,9 +7358,9 @@
           "h": "アイントラハト・フランクフルト",
           "a": "シャルケ04",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            48.5,
+            26.8,
+            24.7
           ],
           "initial_v": null,
           "v_delta": [
@@ -5565,18 +7370,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.3,
+          "risk_tags": [
+            "ドロー警戒(30%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.66,
+          "h_xga": 1.13,
+          "a_xg": 1.13,
+          "a_xga": 1.66,
+          "analysis": "[1月9日(土) 23:30 | 海外統計融合 | ⏳スタメン未発表(23:30KO)] H:アイントラハト・フランクフルト [BUN 8位] 勝点20/5勝5分4敗 / A:シャルケ04 [BUN 16位] 勝点13/3勝4分7敗"
         },
         {
           "f": 2,
@@ -5585,9 +7393,9 @@
           "h": "1.FCケルン",
           "a": "SCフライブルク",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            28.6,
+            26.3,
+            45.1
           ],
           "initial_v": null,
           "v_delta": [
@@ -5597,18 +7405,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.275,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.27,
+          "h_xga": 1.64,
+          "a_xg": 1.64,
+          "a_xga": 1.27,
+          "analysis": "[1月9日(土) 23:30 | 海外統計融合 | ⏳スタメン未発表(23:30KO)] H:1.FCケルン [BUN 11位] 勝点17/4勝5分5敗 / A:SCフライブルク [BUN 2位] 勝点30/9勝3分2敗"
         },
         {
           "f": 3,
@@ -5617,9 +7426,9 @@
           "h": "ホッフェンハイム",
           "a": "エルフェアスベルク",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            45.1,
+            22.3,
+            32.6
           ],
           "initial_v": null,
           "v_delta": [
@@ -5629,18 +7438,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.15,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.09,
+          "h_xga": 1.77,
+          "a_xg": 1.77,
+          "a_xga": 2.09,
+          "analysis": "[1月9日(土) 23:30 | 海外統計融合 | ⏳スタメン未発表(23:30KO)] H:ホッフェンハイム [BUN 9位] 勝点19/6勝1分7敗 / A:エルフェアスベルク [BUN 7位] 勝点20/6勝2分6敗"
         },
         {
           "f": 4,
@@ -5663,6 +7473,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "23:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5695,6 +7506,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "02:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5727,6 +7539,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "23:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5759,6 +7572,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "21:15",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5791,6 +7605,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "00:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5809,9 +7624,9 @@
           "h": "リーズ・ユナイテッド",
           "a": "クリスタル・パレス",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            67.5,
+            20.2,
+            12.3
           ],
           "initial_v": null,
           "v_delta": [
@@ -5821,18 +7636,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "02:45",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.273,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月10日(日) 02:45 | 海外対象試合 | ⏳スタメン未発表(02:45KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.21,
+          "h_xga": 0.85,
+          "a_xg": 0.85,
+          "a_xga": 2.21,
+          "analysis": "[1月10日(日) 02:45 | 海外統計融合 | ⏳スタメン未発表(02:45KO)] H:リーズ・ユナイテッド [EPL 5位] 勝点27/7勝6分3敗 / A:クリスタル・パレス [EPL 18位] 勝点12/3勝3分10敗"
         },
         {
           "f": 10,
@@ -5841,9 +7657,9 @@
           "h": "フラム",
           "a": "ブライトンアンドホーヴアルビオ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            14.0,
+            25.5,
+            60.5
           ],
           "initial_v": null,
           "v_delta": [
@@ -5853,18 +7669,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "00:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.295,
+          "risk_tags": [
+            "ドロー警戒(29%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月10日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 0.72,
+          "h_xga": 1.73,
+          "a_xg": 1.73,
+          "a_xga": 0.72,
+          "analysis": "[1月10日(日) 00:00 | 海外統計融合 | ⏳スタメン未発表(00:00KO)] H:フラム [EPL 17位] 勝点13/2勝7分7敗 / A:ブライトンアンドホーヴアルビオ [EPL 3位] 勝点30/9勝3分4敗"
         },
         {
           "f": 11,
@@ -5873,9 +7692,9 @@
           "h": "ノッティンガム・フォレスト",
           "a": "リヴァプール",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            27.1,
+            31.3,
+            41.6
           ],
           "initial_v": null,
           "v_delta": [
@@ -5885,29 +7704,32 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "02:15",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.318,
+          "risk_tags": [
+            "ドロー警戒(31%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月10日(日) 02:15 | 海外対象試合 | ⏳スタメン未発表(02:15KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 0.97,
+          "h_xga": 1.26,
+          "a_xg": 1.26,
+          "a_xga": 0.97,
+          "analysis": "[1月10日(日) 02:15 | 海外統計融合 | ⏳スタメン未発表(02:15KO)] H:ノッティンガム・フォレスト [EPL 13位] 勝点18/4勝6分6敗 / A:リヴァプール [EPL 4位] 勝点29/8勝5分3敗"
         },
         {
           "f": 12,
           "grp": "C",
           "match_date": "2027-01-10",
           "h": "アストン・ヴィラ",
-          "a": "ブリストル・シティ",
+          "a": "ブリストル・シティー",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            66.0,
+            20.4,
+            13.6
           ],
           "initial_v": null,
           "v_delta": [
@@ -5917,18 +7739,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "02:45",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.291,
+          "risk_tags": [
+            "ドロー警戒(29%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月10日(日) 02:45 | 海外対象試合 | ⏳スタメン未発表(02:45KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.27,
+          "h_xga": 0.96,
+          "a_xg": 0.96,
+          "a_xga": 2.27,
+          "analysis": "[1月10日(日) 02:45 | 海外統計融合 | ⏳スタメン未発表(02:45KO)] H:アストン・ヴィラ [EPL 7位] 勝点25/6勝7分3敗 / A:ブリストル・シティー [EFL 22位] 勝点19/5勝4分13敗"
         },
         {
           "f": 13,
@@ -5951,6 +7776,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "21:15",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -5983,9 +7809,9 @@
           "h": "ボルシア・ドルトムント",
           "a": "SCフライブルク",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            36.8,
+            28.8,
+            34.4
           ],
           "initial_v": null,
           "v_delta": [
@@ -5995,18 +7821,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.225,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月16日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.31,
+          "h_xga": 1.26,
+          "a_xg": 1.26,
+          "a_xga": 1.31,
+          "analysis": "[1月16日(土) 23:30 | 海外統計融合 | ⏳スタメン未発表(23:30KO)] H:ボルシア・ドルトムント [BUN 3位] 勝点30/9勝3分2敗 / A:SCフライブルク [BUN 2位] 勝点30/9勝3分2敗"
         },
         {
           "f": 2,
@@ -6015,9 +7842,9 @@
           "h": "ホッフェンハイム",
           "a": "RBライプツィヒ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            30.5,
+            21.2,
+            48.3
           ],
           "initial_v": null,
           "v_delta": [
@@ -6027,18 +7854,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.125,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月16日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.82,
+          "h_xga": 2.29,
+          "a_xg": 2.29,
+          "a_xga": 1.82,
+          "analysis": "[1月16日(土) 23:30 | 海外統計融合 | ⏳スタメン未発表(23:30KO)] H:ホッフェンハイム [BUN 9位] 勝点19/6勝1分7敗 / A:RBライプツィヒ [BUN 5位] 勝点25/8勝1分5敗"
         },
         {
           "f": 3,
@@ -6061,6 +7889,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "23:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6079,9 +7908,9 @@
           "h": "アイントラハト・フランクフルト",
           "a": "バイエルン・ミュンヘン",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            17.5,
+            20.6,
+            61.9
           ],
           "initial_v": null,
           "v_delta": [
@@ -6091,18 +7920,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "02:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.325,
+          "risk_tags": [
+            "ドロー警戒(32%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月17日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.2,
+          "h_xga": 2.34,
+          "a_xg": 2.34,
+          "a_xga": 1.2,
+          "analysis": "[1月17日(日) 02:30 | 海外統計融合 | ⏳スタメン未発表(02:30KO)] H:アイントラハト・フランクフルト [BUN 8位] 勝点20/5勝5分4敗 / A:バイエルン・ミュンヘン [BUN 4位] 勝点29/8勝5分1敗"
         },
         {
           "f": 5,
@@ -6111,9 +7943,9 @@
           "h": "バイヤー・レヴァークーゼン",
           "a": "シャルケ04",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            68.9,
+            19.3,
+            11.8
           ],
           "initial_v": null,
           "v_delta": [
@@ -6123,24 +7955,25 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "01:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.2,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月18日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.31,
+          "h_xga": 0.87,
+          "a_xg": 0.87,
+          "a_xga": 2.31,
+          "analysis": "[1月18日(月) 01:30 | 海外統計融合 | ⏳スタメン未発表(01:30KO)] H:バイヤー・レヴァークーゼン [BUN 1位] 勝点31/10勝1分3敗 / A:シャルケ04 [BUN 16位] 勝点13/3勝4分7敗"
         },
         {
           "f": 6,
           "grp": "B",
           "match_date": "2027-01-16",
-          "h": "ハンブルガ",
+          "h": "ハンブルガー",
           "a": "FCアウグスブルク",
           "v": [
             39.5,
@@ -6157,6 +7990,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "23:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6189,6 +8023,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "23:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6207,9 +8042,9 @@
           "h": "ヴェルダー・ブレーメン",
           "a": "エルフェアスベルク",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            45.1,
+            22.3,
+            32.6
           ],
           "initial_v": null,
           "v_delta": [
@@ -6219,18 +8054,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.225,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月17日(日) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.09,
+          "h_xga": 1.77,
+          "a_xg": 1.77,
+          "a_xga": 2.09,
+          "analysis": "[1月17日(日) 23:30 | 海外統計融合 | ⏳スタメン未発表(23:30KO)] H:ヴェルダー・ブレーメン [BUN 10位] 勝点19/5勝4分5敗 / A:エルフェアスベルク [BUN 7位] 勝点20/6勝2分6敗"
         },
         {
           "f": 9,
@@ -6239,9 +8075,9 @@
           "h": "リヴァプール",
           "a": "クリスタル・パレス",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            65.3,
+            20.2,
+            14.5
           ],
           "initial_v": null,
           "v_delta": [
@@ -6251,18 +8087,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "00:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月17日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.29,
+          "h_xga": 1.01,
+          "a_xg": 1.01,
+          "a_xga": 2.29,
+          "analysis": "[1月17日(日) 00:00 | 海外統計融合 | ⏳スタメン未発表(00:00KO)] H:リヴァプール [EPL 4位] 勝点29/8勝5分3敗 / A:クリスタル・パレス [EPL 18位] 勝点12/3勝3分10敗"
         },
         {
           "f": 10,
@@ -6285,6 +8122,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "00:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6300,7 +8138,7 @@
           "f": 11,
           "grp": "C",
           "match_date": "2027-01-18",
-          "h": "トテナム・ホットスパ",
+          "h": "トテナム・ホットスパー",
           "a": "リーズ・ユナイテッド",
           "v": [
             39.5,
@@ -6317,6 +8155,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "01:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6335,9 +8174,9 @@
           "h": "アストン・ヴィラ",
           "a": "マンチェスター・ユナイテッド",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            64.6,
+            19.0,
+            16.4
           ],
           "initial_v": null,
           "v_delta": [
@@ -6347,18 +8186,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "02:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.341,
+          "risk_tags": [
+            "ドロー警戒(34%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月17日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.55,
+          "h_xga": 1.26,
+          "a_xg": 1.26,
+          "a_xga": 2.55,
+          "analysis": "[1月17日(日) 02:30 | 海外統計融合 | ⏳スタメン未発表(02:30KO)] H:アストン・ヴィラ [EPL 7位] 勝点25/6勝7分3敗 / A:マンチェスター・ユナイテッド [EPL 20位] 勝点11/2勝5分9敗"
         },
         {
           "f": 13,
@@ -6367,9 +8209,9 @@
           "h": "コヴェントリー・シティ",
           "a": "エヴァートン",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            30.0,
+            27.3,
+            42.7
           ],
           "initial_v": null,
           "v_delta": [
@@ -6379,18 +8221,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "21:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.228,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月16日(土) 21:30 | 海外対象試合 | ⏳スタメン未発表(21:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.25,
+          "h_xga": 1.53,
+          "a_xg": 1.53,
+          "a_xga": 1.25,
+          "analysis": "[1月16日(土) 21:30 | 海外統計融合 | ⏳スタメン未発表(21:30KO)] H:コヴェントリー・シティ [EPL 15位] 勝点16/5勝1分10敗 / A:エヴァートン [EPL 14位] 勝点18/4勝6分6敗"
         }
       ],
       "actual_results": {}
@@ -6413,9 +8256,9 @@
           "h": "インテル・ミラノ",
           "a": "リヴァプール",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            52.6,
+            22.7,
+            24.7
           ],
           "initial_v": null,
           "v_delta": [
@@ -6425,18 +8268,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.272,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月20日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.09,
+          "h_xga": 1.4,
+          "a_xg": 1.4,
+          "a_xga": 2.09,
+          "analysis": "[1月20日(水) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:インテル・ミラノ [SER 2位] 勝点37/11勝4分1敗 / A:リヴァプール [EPL 4位] 勝点29/8勝5分3敗"
         },
         {
           "f": 2,
@@ -6459,6 +8303,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6477,9 +8322,9 @@
           "h": "アストン・ヴィラ",
           "a": "ボルシア・ドルトムント",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            34.8,
+            27.7,
+            37.5
           ],
           "initial_v": null,
           "v_delta": [
@@ -6489,18 +8334,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.305,
+          "risk_tags": [
+            "ドロー警戒(30%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月20日(水) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.37,
+          "h_xga": 1.43,
+          "a_xg": 1.43,
+          "a_xga": 1.37,
+          "analysis": "[1月20日(水) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:アストン・ヴィラ [EPL 7位] 勝点25/6勝7分3敗 / A:ボルシア・ドルトムント [BUN 3位] 勝点30/9勝3分2敗"
         },
         {
           "f": 4,
@@ -6509,9 +8357,9 @@
           "h": "マンチェスター・ユナイテッド",
           "a": "バイエルン・ミュンヘン",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            12.8,
+            17.8,
+            69.4
           ],
           "initial_v": null,
           "v_delta": [
@@ -6521,18 +8369,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.31,
+          "risk_tags": [
+            "ドロー警戒(31%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.08,
+          "h_xga": 2.61,
+          "a_xg": 2.61,
+          "a_xga": 1.08,
+          "analysis": "[1月21日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:マンチェスター・ユナイテッド [EPL 20位] 勝点11/2勝5分9敗 / A:バイエルン・ミュンヘン [BUN 4位] 勝点29/8勝5分1敗"
         },
         {
           "f": 5,
@@ -6555,6 +8406,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6587,6 +8439,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "02:45",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6605,9 +8458,9 @@
           "h": "スポルティングCP",
           "a": "バルセロナ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            25.2,
+            20.2,
+            54.6
           ],
           "initial_v": null,
           "v_delta": [
@@ -6617,18 +8470,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 15,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.138,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.68,
+          "h_xga": 2.47,
+          "a_xg": 2.47,
+          "a_xga": 1.68,
+          "analysis": "[1月21日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:スポルティングCP [POR 3位] 勝点33/10勝3分2敗 / A:バルセロナ [LAL 1位] 勝点51/17勝0分1敗"
         },
         {
           "f": 8,
@@ -6637,9 +8491,9 @@
           "h": "ベティス",
           "a": "アーセナル",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            29.3,
+            27.0,
+            43.7
           ],
           "initial_v": null,
           "v_delta": [
@@ -6649,18 +8503,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.244,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.24,
+          "h_xga": 1.56,
+          "a_xg": 1.56,
+          "a_xga": 1.24,
+          "analysis": "[1月21日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:ベティス [LAL 4位] 勝点31/9勝4分4敗 / A:アーセナル [EPL 1位] 勝点37/11勝4分1敗"
         },
         {
           "f": 9,
@@ -6669,9 +8524,9 @@
           "h": "ランス",
           "a": "マンチェスター・シティ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            37.2,
+            24.4,
+            38.4
           ],
           "initial_v": null,
           "v_delta": [
@@ -6681,18 +8536,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.212,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.68,
+          "h_xga": 1.71,
+          "a_xg": 1.71,
+          "a_xga": 1.68,
+          "analysis": "[1月21日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:ランス [L1 10位] 勝点20/6勝2分6敗 / A:マンチェスター・シティ [EPL 2位] 勝点31/9勝4分3敗"
         },
         {
           "f": 10,
@@ -6715,6 +8571,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6733,9 +8590,9 @@
           "h": "コモ",
           "a": "パリ・サンジェルマン",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            32.4,
+            29.4,
+            38.2
           ],
           "initial_v": null,
           "v_delta": [
@@ -6745,18 +8602,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.19,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月21日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.18,
+          "h_xga": 1.3,
+          "a_xg": 1.3,
+          "a_xga": 1.18,
+          "analysis": "[1月21日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:コモ [SER 5位] 勝点33/10勝3分3敗 / A:パリ・サンジェルマン [L1 1位] 勝点35/11勝2分1敗"
         },
         {
           "f": 12,
@@ -6779,6 +8637,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6811,6 +8670,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6843,9 +8703,9 @@
           "h": "シュツットガルト",
           "a": "バイエルン・ミュンヘン",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            19.7,
+            22.4,
+            57.9
           ],
           "initial_v": null,
           "v_delta": [
@@ -6855,18 +8715,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月23日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.17,
+          "h_xga": 2.1,
+          "a_xg": 2.1,
+          "a_xga": 1.17,
+          "analysis": "[1月23日(土) 23:30 | 海外統計融合 | ⏳スタメン未発表(23:30KO)] H:シュツットガルト [BUN 13位] 勝点17/5勝2分7敗 / A:バイエルン・ミュンヘン [BUN 4位] 勝点29/8勝5分1敗"
         },
         {
           "f": 2,
@@ -6889,6 +8750,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "23:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6921,6 +8783,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "23:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -6939,9 +8802,9 @@
           "h": "アイントラハト・フランクフルト",
           "a": "ウニオン・ベルリン",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            64.1,
+            19.8,
+            16.1
           ],
           "initial_v": null,
           "v_delta": [
@@ -6951,18 +8814,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.3,
+          "risk_tags": [
+            "ドロー警戒(30%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月24日(日) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.43,
+          "h_xga": 1.18,
+          "a_xg": 1.18,
+          "a_xga": 2.43,
+          "analysis": "[1月24日(日) 23:30 | 海外統計融合 | ⏳スタメン未発表(23:30KO)] H:アイントラハト・フランクフルト [BUN 8位] 勝点20/5勝5分4敗 / A:ウニオン・ベルリン [BUN 17位] 勝点7/1勝4分9敗"
         },
         {
           "f": 5,
@@ -6971,9 +8837,9 @@
           "h": "ホッフェンハイム",
           "a": "1.FCケルン",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            40.1,
+            25.3,
+            34.6
           ],
           "initial_v": null,
           "v_delta": [
@@ -6983,18 +8849,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "03:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.225,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月25日(月) 03:30 | 海外対象試合 | ⏳スタメン未発表(03:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.66,
+          "h_xga": 1.53,
+          "a_xg": 1.53,
+          "a_xga": 1.66,
+          "analysis": "[1月25日(月) 03:30 | 海外統計融合 | ⏳スタメン未発表(03:30KO)] H:ホッフェンハイム [BUN 9位] 勝点19/6勝1分7敗 / A:1.FCケルン [BUN 11位] 勝点17/4勝5分5敗"
         },
         {
           "f": 6,
@@ -7017,6 +8884,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "23:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -7032,12 +8900,12 @@
           "f": 7,
           "grp": "B",
           "match_date": "2027-01-24",
-          "h": "ハンブルガ",
+          "h": "ハンブルガー",
           "a": "ボルシア・ドルトムント",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            17.5,
+            25.3,
+            57.2
           ],
           "initial_v": null,
           "v_delta": [
@@ -7047,18 +8915,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "02:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.2,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月24日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 0.88,
+          "h_xga": 1.76,
+          "a_xg": 1.76,
+          "a_xga": 0.88,
+          "analysis": "[1月24日(日) 02:30 | 海外統計融合 | ⏳スタメン未発表(02:30KO)] H:ハンブルガー [BUN 14位] 勝点17/5勝2分7敗 / A:ボルシア・ドルトムント [BUN 3位] 勝点30/9勝3分2敗"
         },
         {
           "f": 8,
@@ -7067,9 +8936,9 @@
           "h": "バイヤー・レヴァークーゼン",
           "a": "エルフェアスベルク",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            62.7,
+            18.2,
+            19.1
           ],
           "initial_v": null,
           "v_delta": [
@@ -7079,18 +8948,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "01:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.15,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月25日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.74,
+          "h_xga": 1.52,
+          "a_xg": 1.52,
+          "a_xga": 2.74,
+          "analysis": "[1月25日(月) 01:30 | 海外統計融合 | ⏳スタメン未発表(01:30KO)] H:バイヤー・レヴァークーゼン [BUN 1位] 勝点31/10勝1分3敗 / A:エルフェアスベルク [BUN 7位] 勝点20/6勝2分6敗"
         },
         {
           "f": 9,
@@ -7113,6 +8983,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "00:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -7131,9 +9002,9 @@
           "h": "ブライトンアンドホーヴアルビオ",
           "a": "マンチェスター・シティ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            55.1,
+            24.4,
+            20.5
           ],
           "initial_v": null,
           "v_delta": [
@@ -7143,18 +9014,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.227,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月24日(日) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.87,
+          "h_xga": 1.07,
+          "a_xg": 1.07,
+          "a_xga": 1.87,
+          "analysis": "[1月24日(日) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:ブライトンアンドホーヴアルビオ [EPL 3位] 勝点30/9勝3分4敗 / A:マンチェスター・シティ [EPL 2位] 勝点31/9勝4分3敗"
         },
         {
           "f": 11,
@@ -7163,9 +9035,9 @@
           "h": "マンチェスター・ユナイテッド",
           "a": "リヴァプール",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            21.8,
+            24.9,
+            53.3
           ],
           "initial_v": null,
           "v_delta": [
@@ -7175,18 +9047,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "01:30",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.295,
+          "risk_tags": [
+            "ドロー警戒(29%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月25日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.13,
+          "h_xga": 1.86,
+          "a_xg": 1.86,
+          "a_xga": 1.13,
+          "analysis": "[1月25日(月) 01:30 | 海外統計融合 | ⏳スタメン未発表(01:30KO)] H:マンチェスター・ユナイテッド [EPL 20位] 勝点11/2勝5分9敗 / A:リヴァプール [EPL 4位] 勝点29/8勝5分3敗"
         },
         {
           "f": 12,
@@ -7195,9 +9070,9 @@
           "h": "フラム",
           "a": "アストン・ヴィラ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            26.4,
+            27.3,
+            46.3
           ],
           "initial_v": null,
           "v_delta": [
@@ -7207,18 +9082,21 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "00:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
-          "risk_tags": [],
+          "pair_draw_rate": 0.386,
+          "risk_tags": [
+            "ドロー警戒(38%)"
+          ],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月24日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.16,
+          "h_xga": 1.6,
+          "a_xg": 1.6,
+          "a_xga": 1.16,
+          "analysis": "[1月24日(日) 00:00 | 海外統計融合 | ⏳スタメン未発表(00:00KO)] H:フラム [EPL 17位] 勝点13/2勝7分7敗 / A:アストン・ヴィラ [EPL 7位] 勝点25/6勝7分3敗"
         },
         {
           "f": 13,
@@ -7227,9 +9105,9 @@
           "h": "サンダーランド",
           "a": "コヴェントリー・シティ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            43.7,
+            27.9,
+            28.4
           ],
           "initial_v": null,
           "v_delta": [
@@ -7239,18 +9117,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "23:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.204,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月24日(日) 23:00 | 海外対象試合 | ⏳スタメン未発表(23:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.49,
+          "h_xga": 1.16,
+          "a_xg": 1.16,
+          "a_xga": 1.49,
+          "analysis": "[1月24日(日) 23:00 | 海外統計融合 | ⏳スタメン未発表(23:00KO)] H:サンダーランド [EPL 16位] 勝点14/3勝5分8敗 / A:コヴェントリー・シティ [EPL 15位] 勝点16/5勝1分10敗"
         }
       ],
       "actual_results": {}
@@ -7273,9 +9152,9 @@
           "h": "バイエルン・ミュンヘン",
           "a": "ベティス",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            60.7,
+            21.6,
+            17.7
           ],
           "initial_v": null,
           "v_delta": [
@@ -7285,18 +9164,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.282,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月28日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.17,
+          "h_xga": 1.11,
+          "a_xg": 1.11,
+          "a_xga": 2.17,
+          "analysis": "[1月28日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:バイエルン・ミュンヘン [BUN 4位] 勝点29/8勝5分1敗 / A:ベティス [LAL 4位] 勝点31/9勝4分4敗"
         },
         {
           "f": 2,
@@ -7305,9 +9185,9 @@
           "h": "リヴァプール",
           "a": "ランス",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            43.4,
+            27.3,
+            29.3
           ],
           "initial_v": null,
           "v_delta": [
@@ -7317,18 +9197,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.235,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
+          "h_xg": 1.53,
           "h_xga": 1.22,
           "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月28日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "a_xga": 1.53,
+          "analysis": "[1月28日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:リヴァプール [EPL 4位] 勝点29/8勝5分3敗 / A:ランス [L1 10位] 勝点20/6勝2分6敗"
         },
         {
           "f": 3,
@@ -7351,6 +9232,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -7369,9 +9251,9 @@
           "h": "ローマ",
           "a": "リール",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            56.7,
+            25.2,
+            18.1
           ],
           "initial_v": null,
           "v_delta": [
@@ -7381,18 +9263,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.24,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月28日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.77,
+          "h_xga": 0.91,
+          "a_xg": 0.91,
+          "a_xga": 1.77,
+          "analysis": "[1月28日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:ローマ [SER 4位] 勝点33/10勝3分3敗 / A:リール [L1 7位] 勝点22/6勝4分4敗"
         },
         {
           "f": 5,
@@ -7401,9 +9284,9 @@
           "h": "PSVアイントホーフェン",
           "a": "シュツットガルト",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            76.3,
+            14.2,
+            9.5
           ],
           "initial_v": null,
           "v_delta": [
@@ -7413,18 +9296,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.163,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月28日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 3.05,
+          "h_xga": 1.07,
+          "a_xg": 1.07,
+          "a_xga": 3.05,
+          "analysis": "[1月28日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:PSVアイントホーフェン [ERE 1位] 勝点41/13勝2分2敗 / A:シュツットガルト [BUN 13位] 勝点17/5勝2分7敗"
         },
         {
           "f": 6,
@@ -7433,9 +9317,9 @@
           "h": "マンチェスター・シティ",
           "a": "スポルティングCP",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            34.6,
+            24.2,
+            41.2
           ],
           "initial_v": null,
           "v_delta": [
@@ -7445,18 +9329,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 15,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.232,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月28日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 1.63,
+          "h_xga": 1.79,
+          "a_xg": 1.79,
+          "a_xga": 1.63,
+          "analysis": "[1月28日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:マンチェスター・シティ [EPL 2位] 勝点31/9勝4分3敗 / A:スポルティングCP [POR 3位] 勝点33/10勝3分2敗"
         },
         {
           "f": 7,
@@ -7465,9 +9350,9 @@
           "h": "バルセロナ",
           "a": "コモ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            66.5,
+            19.0,
+            14.5
           ],
           "initial_v": null,
           "v_delta": [
@@ -7477,18 +9362,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.134,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月28日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.46,
+          "h_xga": 1.1,
+          "a_xg": 1.1,
+          "a_xga": 2.46,
+          "analysis": "[1月28日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:バルセロナ [LAL 1位] 勝点51/17勝0分1敗 / A:コモ [SER 5位] 勝点33/10勝3分3敗"
         },
         {
           "f": 8,
@@ -7497,9 +9383,9 @@
           "h": "フェイエノールト",
           "a": "RBライプツィヒ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            41.6,
+            19.6,
+            38.8
           ],
           "initial_v": null,
           "v_delta": [
@@ -7509,18 +9395,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 14,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.204,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月28日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.44,
+          "h_xga": 2.36,
+          "a_xg": 2.36,
+          "a_xga": 2.44,
+          "analysis": "[1月28日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:フェイエノールト [ERE 6位] 勝点26/7勝5分5敗 / A:RBライプツィヒ [BUN 5位] 勝点25/8勝1分5敗"
         },
         {
           "f": 9,
@@ -7543,6 +9430,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -7561,9 +9449,9 @@
           "h": "ビジャレアル",
           "a": "マンチェスター・ユナイテッド",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            65.0,
+            19.6,
+            15.4
           ],
           "initial_v": null,
           "v_delta": [
@@ -7573,18 +9461,19 @@
           ],
           "v_is_official": false,
           "is_overseas": true,
-          "min_pl": 0,
+          "min_pl": 16,
           "ha_rating_used": false,
+          "ov_stats_used": true,
           "ko": "05:00",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.25,
+          "pair_draw_rate": 0.245,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
-          "analysis": "[1月28日(木) 05:00 | 海外対象試合 | ⏳スタメン未発表(05:00KO)] 2D Dixon-Coles市場逆算モデル適用"
+          "h_xg": 2.39,
+          "h_xga": 1.11,
+          "a_xg": 1.11,
+          "a_xga": 2.39,
+          "analysis": "[1月28日(木) 05:00 | 海外統計融合 | ⏳スタメン未発表(05:00KO)] H:ビジャレアル [LAL 7位] 勝点27/8勝3分6敗 / A:マンチェスター・ユナイテッド [EPL 20位] 勝点11/2勝5分9敗"
         },
         {
           "f": 11,
@@ -7607,6 +9496,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -7639,6 +9529,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
@@ -7671,6 +9562,7 @@
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
+          "ov_stats_used": false,
           "ko": "05:00",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
