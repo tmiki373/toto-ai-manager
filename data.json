@@ -1,6 +1,6 @@
 {
   "current_round": "第1686回 [海外] (開催: 1月2日(土)・1月3日(日) / 2027年01月01日(金) 19:00締切)",
-  "last_updated": "2026-12-31 12:24 JST",
+  "last_updated": "2027-01-01 12:30 JST",
   "model_params": {
     "home_adv": 1.07,
     "version": "v8_4_calibrated"
@@ -7031,9 +7031,9 @@
           "h": "リーズ・ユナイテッド",
           "a": "エヴァートン",
           "v": [
-            57.0,
-            25.0,
-            18.0
+            57.1,
+            26.4,
+            16.5
           ],
           "initial_v": [
             49.0,
@@ -7041,9 +7041,9 @@
             24.9
           ],
           "v_delta": [
-            8.0,
-            -1.2,
-            -6.9
+            8.1,
+            0.2,
+            -8.4
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7055,7 +7055,7 @@
           "pair_draw_rate": 0.333,
           "risk_tags": [
             "ドロー警戒(33%)",
-            "市場急落(A:-7pt)"
+            "市場急落(A:-8pt)"
           ],
           "tailwind_tags": [
             "市場急騰(H:+8pt)"
@@ -7073,8 +7073,8 @@
           "h": "ブライトンアンドホーヴアルビオ",
           "a": "マンチェスター・ユナイテッド",
           "v": [
-            46.8,
-            25.2,
+            46.6,
+            25.4,
             28.0
           ],
           "initial_v": [
@@ -7083,8 +7083,8 @@
             27.7
           ],
           "v_delta": [
-            -1.2,
-            1.0,
+            -1.4,
+            1.2,
             0.3
           ],
           "v_is_official": true,
@@ -7110,9 +7110,9 @@
           "h": "リヴァプール",
           "a": "コヴェントリー・シティ",
           "v": [
-            78.0,
-            13.6,
-            8.4
+            79.6,
+            12.8,
+            7.6
           ],
           "initial_v": [
             70.7,
@@ -7120,9 +7120,9 @@
             13.0
           ],
           "v_delta": [
-            7.3,
-            -2.7,
-            -4.6
+            8.9,
+            -3.5,
+            -5.4
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7134,7 +7134,7 @@
           "pair_draw_rate": 0.208,
           "risk_tags": [],
           "tailwind_tags": [
-            "市場急騰(H:+7pt)"
+            "市場急騰(H:+9pt)"
           ],
           "h_xg": 2.53,
           "h_xga": 0.81,
@@ -7149,9 +7149,9 @@
           "h": "サンダーランド",
           "a": "ハル・シティ",
           "v": [
-            34.3,
-            32.6,
-            33.1
+            34.8,
+            32.5,
+            32.7
           ],
           "initial_v": [
             36.1,
@@ -7159,9 +7159,9 @@
             33.6
           ],
           "v_delta": [
-            -1.8,
-            2.3,
-            -0.5
+            -1.3,
+            2.2,
+            -0.9
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7173,10 +7173,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.02,
+          "h_xg": 1.03,
           "h_xga": 1.0,
           "a_xg": 1.0,
-          "a_xga": 1.02,
+          "a_xga": 1.03,
           "analysis": "[1月3日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7186,9 +7186,9 @@
           "h": "マンチェスター・シティ",
           "a": "トテナム・ホットスパー",
           "v": [
-            62.0,
-            22.7,
-            15.3
+            59.6,
+            24.0,
+            16.3
           ],
           "initial_v": [
             59.1,
@@ -7196,9 +7196,9 @@
             19.7
           ],
           "v_delta": [
-            2.9,
-            1.5,
-            -4.4
+            0.5,
+            2.8,
+            -3.4
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7210,10 +7210,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.82,
-          "h_xga": 0.89,
-          "a_xg": 0.89,
-          "a_xga": 1.82,
+          "h_xg": 1.72,
+          "h_xga": 0.88,
+          "a_xg": 0.88,
+          "a_xga": 1.72,
           "analysis": "[1月4日(月) 01:30 | 海外対象試合 | ⏳スタメン未発表(01:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7223,9 +7223,9 @@
           "h": "アーセナル",
           "a": "イプスウィッチ・タウン",
           "v": [
-            84.6,
-            9.9,
-            5.5
+            84.9,
+            9.8,
+            5.3
           ],
           "initial_v": [
             82.0,
@@ -7233,9 +7233,9 @@
             9.1
           ],
           "v_delta": [
-            2.6,
-            1.0,
-            -3.6
+            2.9,
+            0.9,
+            -3.8
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7260,9 +7260,9 @@
           "h": "ブレントフォード",
           "a": "クリスタル・パレス",
           "v": [
-            42.4,
-            31.8,
-            25.9
+            45.9,
+            33.1,
+            21.0
           ],
           "initial_v": [
             47.2,
@@ -7270,9 +7270,9 @@
             25.1
           ],
           "v_delta": [
-            -4.8,
-            4.0,
-            0.8
+            -1.3,
+            5.3,
+            -4.1
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7299,9 +7299,9 @@
           "h": "AFCボーンマウス",
           "a": "アストン・ヴィラ",
           "v": [
-            17.0,
-            25.8,
-            57.1
+            20.1,
+            27.8,
+            52.1
           ],
           "initial_v": [
             22.8,
@@ -7309,9 +7309,9 @@
             49.0
           ],
           "v_delta": [
-            -5.8,
-            -2.5,
-            8.1
+            -2.7,
+            -0.5,
+            3.1
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7322,13 +7322,11 @@
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
           "risk_tags": [],
-          "tailwind_tags": [
-            "市場急騰(A:+8pt)"
-          ],
-          "h_xg": 0.83,
-          "h_xga": 1.57,
-          "a_xg": 1.57,
-          "a_xga": 0.83,
+          "tailwind_tags": [],
+          "h_xg": 0.87,
+          "h_xga": 1.45,
+          "a_xg": 1.45,
+          "a_xga": 0.87,
           "analysis": "[1月3日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7338,9 +7336,9 @@
           "h": "チェルシー",
           "a": "ニューカッスル・ユナイテッド",
           "v": [
-            54.0,
-            25.3,
-            20.7
+            51.7,
+            26.3,
+            22.1
           ],
           "initial_v": [
             54.0,
@@ -7348,9 +7346,9 @@
             21.8
           ],
           "v_delta": [
-            0.0,
-            1.1,
-            -1.1
+            -2.3,
+            2.1,
+            0.3
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7376,8 +7374,8 @@
           "a": "フラム",
           "v": [
             45.2,
-            34.1,
-            20.6
+            34.3,
+            20.5
           ],
           "initial_v": [
             41.7,
@@ -7386,8 +7384,8 @@
           ],
           "v_delta": [
             3.5,
-            1.2,
-            -4.8
+            1.4,
+            -4.9
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7428,9 +7426,9 @@
           "h": "ブライトンアンドホーヴアルビオ",
           "a": "AFCボーンマウス",
           "v": [
-            68.3,
-            18.7,
-            13.1
+            65.8,
+            19.7,
+            14.4
           ],
           "initial_v": [
             59.6,
@@ -7438,9 +7436,9 @@
             19.3
           ],
           "v_delta": [
-            8.7,
-            -2.4,
-            -6.2
+            6.2,
+            -1.4,
+            -4.9
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7450,16 +7448,14 @@
           "ko": "04:30",
           "lineup_confirmed": false,
           "pair_draw_rate": 0.25,
-          "risk_tags": [
-            "市場急落(A:-6pt)"
-          ],
+          "risk_tags": [],
           "tailwind_tags": [
-            "市場急騰(H:+9pt)"
+            "市場急騰(H:+6pt)"
           ],
-          "h_xg": 2.2,
-          "h_xga": 0.99,
-          "a_xg": 0.99,
-          "a_xga": 2.2,
+          "h_xg": 2.12,
+          "h_xga": 1.01,
+          "a_xg": 1.01,
+          "a_xga": 2.12,
           "analysis": "[1月6日(水) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7470,8 +7466,8 @@
           "a": "ハル・シティ",
           "v": [
             35.9,
-            33.2,
-            30.9
+            33.4,
+            30.7
           ],
           "initial_v": [
             38.1,
@@ -7480,8 +7476,8 @@
           ],
           "v_delta": [
             -2.2,
-            0.7,
-            1.5
+            0.9,
+            1.3
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7493,10 +7489,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.02,
-          "h_xga": 0.94,
-          "a_xg": 0.94,
-          "a_xga": 1.02,
+          "h_xg": 1.01,
+          "h_xga": 0.93,
+          "a_xg": 0.93,
+          "a_xga": 1.01,
           "analysis": "[1月6日(水) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7506,9 +7502,9 @@
           "h": "サンダーランド",
           "a": "リヴァプール",
           "v": [
-            12.9,
-            18.0,
-            69.1
+            13.9,
+            20.1,
+            66.0
           ],
           "initial_v": [
             12.9,
@@ -7516,9 +7512,9 @@
             69.3
           ],
           "v_delta": [
-            0.0,
-            0.2,
-            -0.2
+            1.0,
+            2.3,
+            -3.3
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7545,9 +7541,9 @@
           "h": "イプスウィッチ・タウン",
           "a": "コヴェントリー・シティ",
           "v": [
-            31.7,
-            33.1,
-            35.2
+            32.0,
+            32.9,
+            35.1
           ],
           "initial_v": [
             32.7,
@@ -7555,9 +7551,9 @@
             36.6
           ],
           "v_delta": [
-            -1.0,
-            2.4,
-            -1.4
+            -0.7,
+            2.2,
+            -1.5
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7582,9 +7578,9 @@
           "h": "リーズ・ユナイテッド",
           "a": "マンチェスター・シティ",
           "v": [
-            16.1,
-            24.9,
-            58.9
+            17.8,
+            26.2,
+            56.0
           ],
           "initial_v": [
             14.2,
@@ -7592,9 +7588,9 @@
             59.8
           ],
           "v_delta": [
-            1.9,
-            -1.2,
-            -0.9
+            3.6,
+            0.1,
+            -3.8
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7635,17 +7631,21 @@
           "h": "アイントラハト・フランクフルト",
           "a": "シャルケ04",
           "v": [
-            52.1,
-            25.9,
-            22.0
+            75.8,
+            13.3,
+            10.9
           ],
-          "initial_v": null,
+          "initial_v": [
+            75.8,
+            13.3,
+            10.9
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 14,
           "ha_rating_used": false,
@@ -7670,17 +7670,21 @@
           "h": "1.FCケルン",
           "a": "SCフライブルク",
           "v": [
-            28.0,
-            26.3,
-            45.7
+            19.2,
+            23.7,
+            57.1
           ],
-          "initial_v": null,
+          "initial_v": [
+            19.2,
+            23.7,
+            57.1
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 14,
           "ha_rating_used": false,
@@ -7703,17 +7707,21 @@
           "h": "ホッフェンハイム",
           "a": "エルフェアスベルク",
           "v": [
-            47.1,
-            22.1,
-            30.8
+            69.7,
+            17.7,
+            12.6
           ],
-          "initial_v": null,
+          "initial_v": [
+            69.7,
+            17.7,
+            12.6
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 14,
           "ha_rating_used": false,
@@ -7736,17 +7744,21 @@
           "h": "SCパーダーボルン",
           "a": "RBライプツィヒ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            8.2,
+            9.6,
+            82.2
           ],
-          "initial_v": null,
+          "initial_v": [
+            8.2,
+            9.6,
+            82.2
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
@@ -7756,10 +7768,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
+          "h_xg": 1.45,
+          "h_xga": 3.7,
+          "a_xg": 3.7,
+          "a_xga": 1.45,
           "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7769,17 +7781,21 @@
           "h": "ボルシア・メンヘングラードバッ",
           "a": "バイエルン・ミュンヘン",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            6.8,
+            9.1,
+            84.1
           ],
-          "initial_v": null,
+          "initial_v": [
+            6.8,
+            9.1,
+            84.1
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
@@ -7789,10 +7805,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
+          "h_xg": 1.3,
+          "h_xga": 3.66,
+          "a_xg": 3.66,
+          "a_xga": 1.3,
           "analysis": "[1月10日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7802,17 +7818,21 @@
           "h": "シュツットガルト",
           "a": "FCアウグスブルク",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            52.3,
+            23.9,
+            23.8
           ],
-          "initial_v": null,
+          "initial_v": [
+            52.3,
+            23.9,
+            23.8
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
@@ -7822,10 +7842,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
+          "h_xg": 1.76,
+          "h_xga": 1.19,
+          "a_xg": 1.19,
+          "a_xga": 1.76,
           "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7835,17 +7855,21 @@
           "h": "ボルトン・ワンダラーズ",
           "a": "バーンリーFC",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            57.2,
+            23.5,
+            19.3
           ],
-          "initial_v": null,
+          "initial_v": [
+            57.2,
+            23.5,
+            19.3
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
@@ -7855,10 +7879,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
+          "h_xg": 1.79,
+          "h_xga": 1.03,
+          "a_xg": 1.03,
+          "a_xga": 1.79,
           "analysis": "[1月9日(土) 21:15 | 海外対象試合 | ⏳スタメン未発表(21:15KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7868,17 +7892,21 @@
           "h": "イプスウィッチ・タウン",
           "a": "AFCボーンマウス",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            11.1,
+            19.4,
+            69.6
           ],
-          "initial_v": null,
+          "initial_v": [
+            11.1,
+            19.4,
+            69.6
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
@@ -7888,10 +7916,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
+          "h_xg": 0.82,
+          "h_xga": 2.06,
+          "a_xg": 2.06,
+          "a_xga": 0.82,
           "analysis": "[1月10日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7901,17 +7929,21 @@
           "h": "リーズ・ユナイテッド",
           "a": "クリスタル・パレス",
           "v": [
-            73.7,
-            17.3,
-            9.0
+            53.2,
+            27.3,
+            19.4
           ],
-          "initial_v": null,
+          "initial_v": [
+            53.2,
+            27.3,
+            19.4
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 18,
           "ha_rating_used": false,
@@ -7934,17 +7966,21 @@
           "h": "フラム",
           "a": "ブライトンアンドホーヴアルビオ",
           "v": [
-            9.9,
-            21.6,
-            68.5
+            14.0,
+            15.0,
+            71.0
           ],
-          "initial_v": null,
+          "initial_v": [
+            14.0,
+            15.0,
+            71.0
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 18,
           "ha_rating_used": false,
@@ -7969,17 +8005,21 @@
           "h": "ノッティンガム・フォレスト",
           "a": "リヴァプール",
           "v": [
-            24.2,
-            29.1,
-            46.7
+            8.9,
+            19.8,
+            71.2
           ],
-          "initial_v": null,
+          "initial_v": [
+            8.9,
+            19.8,
+            71.2
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 18,
           "ha_rating_used": false,
@@ -8004,17 +8044,21 @@
           "h": "アストン・ヴィラ",
           "a": "ブリストル・シティー",
           "v": [
-            80.2,
-            13.3,
-            6.5
+            88.3,
+            7.0,
+            4.7
           ],
-          "initial_v": null,
+          "initial_v": [
+            88.3,
+            7.0,
+            4.7
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 18,
           "ha_rating_used": false,
@@ -8037,17 +8081,21 @@
           "h": "サンダーランド",
           "a": "ミドルスブラ",
           "v": [
-            39.5,
-            28.5,
-            32.0
+            52.1,
+            26.7,
+            21.2
           ],
-          "initial_v": null,
+          "initial_v": [
+            52.1,
+            26.7,
+            21.2
+          ],
           "v_delta": [
             0.0,
             0.0,
             0.0
           ],
-          "v_is_official": false,
+          "v_is_official": true,
           "is_overseas": true,
           "min_pl": 0,
           "ha_rating_used": false,
@@ -8057,10 +8105,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.38,
-          "h_xga": 1.22,
-          "a_xg": 1.22,
-          "a_xga": 1.38,
+          "h_xg": 1.52,
+          "h_xga": 0.95,
+          "a_xg": 0.95,
+          "a_xga": 1.52,
           "analysis": "[1月9日(土) 21:15 | 海外対象試合 | ⏳スタメン未発表(21:15KO)] 2D Dixon-Coles市場逆算モデル適用"
         }
       ],
