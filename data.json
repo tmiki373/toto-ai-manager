@@ -1,6 +1,6 @@
 {
   "current_round": "第1687回 [海外] (開催: 1月6日(水)・1月7日(木) / 2027年01月05日(火) 19:00締切)",
-  "last_updated": "2027-01-02 00:32 JST",
+  "last_updated": "2027-01-02 03:46 JST",
   "model_params": {
     "home_adv": 1.07,
     "version": "v8_4_calibrated"
@@ -925,243 +925,243 @@
     },
     "middlesbrough boro": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 1,
-      "atk": 1.796,
-      "def_v": 1.157,
-      "draw_rate": 0.25,
-      "trend": "[EFL 1位] 勝点48/14勝6分4敗"
+      "atk": 1.973,
+      "def_v": 1.15,
+      "draw_rate": 0.242,
+      "trend": "[EFL 1位] 勝点51/15勝6分4敗"
     },
     "wolverhampton wanderers wolves": {
       "div": "EFL",
-      "l_avg": 1.427,
+      "l_avg": 1.431,
       "pl": 25,
-      "rk": 3,
-      "atk": 1.59,
-      "def_v": 1.162,
+      "rk": 4,
+      "atk": 1.591,
+      "def_v": 1.163,
       "draw_rate": 0.306,
-      "trend": "[EFL 3位] 勝点44/12勝8分5敗"
+      "trend": "[EFL 4位] 勝点44/12勝8分5敗"
     },
     "west bromwich albion west brom": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
-      "rk": 4,
-      "atk": 1.442,
-      "def_v": 1.133,
-      "draw_rate": 0.283,
-      "trend": "[EFL 4位] 勝点43/12勝7分5敗"
+      "l_avg": 1.431,
+      "pl": 25,
+      "rk": 2,
+      "atk": 1.432,
+      "def_v": 1.096,
+      "draw_rate": 0.274,
+      "trend": "[EFL 2位] 勝点46/13勝7分5敗"
     },
     "stoke city stoke": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
-      "rk": 2,
-      "atk": 1.515,
-      "def_v": 1.162,
-      "draw_rate": 0.15,
-      "trend": "[EFL 2位] 勝点45/14勝3分7敗"
+      "l_avg": 1.431,
+      "pl": 25,
+      "rk": 3,
+      "atk": 1.462,
+      "def_v": 1.161,
+      "draw_rate": 0.145,
+      "trend": "[EFL 3位] 勝点45/14勝3分8敗"
     },
     "birmingham city birmingham": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 5,
-      "atk": 1.702,
-      "def_v": 1.273,
-      "draw_rate": 0.25,
-      "trend": "[EFL 5位] 勝点39/11勝6分7敗"
+      "atk": 1.717,
+      "def_v": 1.262,
+      "draw_rate": 0.242,
+      "trend": "[EFL 5位] 勝点42/12勝6分7敗"
     },
     "southampton southampton": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
-      "rk": 10,
-      "atk": 1.657,
-      "def_v": 1.348,
-      "draw_rate": 0.25,
-      "trend": "[EFL 10位] 勝点35/11勝6分7敗"
+      "l_avg": 1.431,
+      "pl": 25,
+      "rk": 9,
+      "atk": 1.673,
+      "def_v": 1.334,
+      "draw_rate": 0.242,
+      "trend": "[EFL 9位] 勝点38/12勝6分7敗"
     },
     "swansea city swansea": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 7,
-      "atk": 1.596,
-      "def_v": 1.343,
-      "draw_rate": 0.283,
-      "trend": "[EFL 7位] 勝点37/10勝7分7敗"
+      "atk": 1.646,
+      "def_v": 1.33,
+      "draw_rate": 0.274,
+      "trend": "[EFL 7位] 勝点40/11勝7分7敗"
     },
     "west ham united west ham": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 6,
-      "atk": 1.901,
-      "def_v": 1.242,
-      "draw_rate": 0.317,
-      "trend": "[EFL 6位] 勝点38/10勝8分6敗"
+      "atk": 1.91,
+      "def_v": 1.232,
+      "draw_rate": 0.306,
+      "trend": "[EFL 6位] 勝点41/11勝8分6敗"
     },
     "norwich city norwich city": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 8,
-      "atk": 1.827,
-      "def_v": 1.412,
-      "draw_rate": 0.25,
-      "trend": "[EFL 8位] 勝点36/10勝6分8敗"
+      "atk": 1.871,
+      "def_v": 1.364,
+      "draw_rate": 0.242,
+      "trend": "[EFL 8位] 勝点39/11勝6分8敗"
     },
     "sheffield united sheffield utd": {
       "div": "EFL",
-      "l_avg": 1.427,
+      "l_avg": 1.431,
       "pl": 24,
-      "rk": 9,
+      "rk": 11,
       "atk": 1.493,
-      "def_v": 1.213,
+      "def_v": 1.214,
       "draw_rate": 0.35,
-      "trend": "[EFL 9位] 勝点36/9勝9分6敗"
+      "trend": "[EFL 11位] 勝点36/9勝9分6敗"
     },
     "queens park rangers qpr": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
-      "rk": 12,
-      "atk": 1.421,
-      "def_v": 1.25,
-      "draw_rate": 0.383,
-      "trend": "[EFL 12位] 勝点34/8勝10分6敗"
+      "l_avg": 1.431,
+      "pl": 25,
+      "rk": 10,
+      "atk": 1.412,
+      "def_v": 1.208,
+      "draw_rate": 0.371,
+      "trend": "[EFL 10位] 勝点37/9勝10分6敗"
     },
     "wrexham wrexham": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
-      "rk": 11,
-      "atk": 1.223,
-      "def_v": 1.148,
-      "draw_rate": 0.317,
-      "trend": "[EFL 11位] 勝点35/9勝8分7敗"
+      "l_avg": 1.431,
+      "pl": 25,
+      "rk": 13,
+      "atk": 1.213,
+      "def_v": 1.179,
+      "draw_rate": 0.306,
+      "trend": "[EFL 13位] 勝点35/9勝8分8敗"
     },
     "bolton wanderers bolton": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
-      "rk": 14,
-      "atk": 1.552,
-      "def_v": 1.752,
-      "draw_rate": 0.15,
-      "trend": "[EFL 14位] 勝点33/10勝3分11敗"
+      "l_avg": 1.431,
+      "pl": 25,
+      "rk": 12,
+      "atk": 1.571,
+      "def_v": 1.724,
+      "draw_rate": 0.145,
+      "trend": "[EFL 12位] 勝点36/11勝3分11敗"
     },
     "portsmouth portsmouth": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 17,
-      "atk": 1.246,
-      "def_v": 1.359,
-      "draw_rate": 0.25,
-      "trend": "[EFL 17位] 勝点30/8勝6分10敗"
+      "atk": 1.236,
+      "def_v": 1.384,
+      "draw_rate": 0.242,
+      "trend": "[EFL 17位] 勝点30/8勝6分11敗"
     },
     "blackburn rovers blackburn": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 15,
-      "atk": 1.35,
-      "def_v": 1.488,
-      "draw_rate": 0.217,
-      "trend": "[EFL 15位] 勝点32/9勝5分10敗"
+      "atk": 1.338,
+      "def_v": 1.474,
+      "draw_rate": 0.242,
+      "trend": "[EFL 15位] 勝点33/9勝6分10敗"
     },
     "cardiff city cardiff": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 16,
-      "atk": 1.746,
-      "def_v": 1.792,
-      "draw_rate": 0.283,
-      "trend": "[EFL 16位] 勝点31/8勝7分9敗"
+      "atk": 1.719,
+      "def_v": 1.803,
+      "draw_rate": 0.274,
+      "trend": "[EFL 16位] 勝点31/8勝7分10敗"
     },
     "charlton athletic charlton": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 18,
-      "atk": 1.076,
-      "def_v": 1.397,
-      "draw_rate": 0.283,
-      "trend": "[EFL 18位] 勝点28/7勝7分10敗"
+      "atk": 1.072,
+      "def_v": 1.453,
+      "draw_rate": 0.274,
+      "trend": "[EFL 18位] 勝点28/7勝7分11敗"
     },
     "millwall millwall": {
       "div": "EFL",
-      "l_avg": 1.427,
+      "l_avg": 1.431,
       "pl": 25,
-      "rk": 13,
-      "atk": 1.466,
+      "rk": 14,
+      "atk": 1.467,
       "def_v": 1.506,
       "draw_rate": 0.242,
-      "trend": "[EFL 13位] 勝点33/9勝6分10敗"
+      "trend": "[EFL 14位] 勝点33/9勝6分10敗"
     },
     "lincoln city lincoln city": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
-      "rk": 20,
-      "atk": 1.0,
-      "def_v": 1.581,
-      "draw_rate": 0.283,
-      "trend": "[EFL 20位] 勝点22/5勝7分12敗"
+      "l_avg": 1.431,
+      "pl": 25,
+      "rk": 21,
+      "atk": 0.967,
+      "def_v": 1.632,
+      "draw_rate": 0.274,
+      "trend": "[EFL 21位] 勝点22/5勝7分13敗"
     },
     "watford watford": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 19,
-      "atk": 1.131,
-      "def_v": 1.717,
-      "draw_rate": 0.283,
-      "trend": "[EFL 19位] 勝点22/5勝7分12敗"
+      "atk": 1.093,
+      "def_v": 1.698,
+      "draw_rate": 0.274,
+      "trend": "[EFL 19位] 勝点22/5勝7分13敗"
     },
     "derby county derby": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
-      "rk": 21,
-      "atk": 1.031,
-      "def_v": 1.652,
-      "draw_rate": 0.35,
-      "trend": "[EFL 21位] 勝点21/4勝9分11敗"
+      "l_avg": 1.431,
+      "pl": 25,
+      "rk": 20,
+      "atk": 1.03,
+      "def_v": 1.632,
+      "draw_rate": 0.371,
+      "trend": "[EFL 20位] 勝点22/4勝10分11敗"
     },
     "bristol city bristol city": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 23,
       "atk": 0.964,
-      "def_v": 1.825,
-      "draw_rate": 0.217,
-      "trend": "[EFL 23位] 勝点20/5勝5分14敗"
+      "def_v": 1.836,
+      "draw_rate": 0.21,
+      "trend": "[EFL 23位] 勝点20/5勝5分15敗"
     },
     "burnley burnley": {
       "div": "EFL",
-      "l_avg": 1.427,
+      "l_avg": 1.431,
       "pl": 24,
       "rk": 22,
       "atk": 1.323,
-      "def_v": 1.825,
+      "def_v": 1.826,
       "draw_rate": 0.417,
       "trend": "[EFL 22位] 勝点20/3勝11分10敗"
     },
     "preston north end preston": {
       "div": "EFL",
-      "l_avg": 1.427,
-      "pl": 24,
+      "l_avg": 1.431,
+      "pl": 25,
       "rk": 24,
-      "atk": 1.223,
-      "def_v": 1.624,
-      "draw_rate": 0.283,
-      "trend": "[EFL 24位] 勝点19/4勝7分13敗"
+      "atk": 1.214,
+      "def_v": 1.806,
+      "draw_rate": 0.274,
+      "trend": "[EFL 24位] 勝点19/4勝7分14敗"
     },
     "bayer leverkusen leverkusen": {
       "div": "BUN",
@@ -7426,9 +7426,9 @@
           "h": "ブライトンアンドホーヴアルビオ",
           "a": "AFCボーンマウス",
           "v": [
-            65.9,
-            19.9,
-            14.2
+            65.7,
+            20.0,
+            14.3
           ],
           "initial_v": [
             59.6,
@@ -7436,9 +7436,9 @@
             19.3
           ],
           "v_delta": [
-            6.3,
-            -1.2,
-            -5.1
+            6.1,
+            -1.1,
+            -5.0
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7452,10 +7452,10 @@
           "tailwind_tags": [
             "市場急騰(H:+6pt)"
           ],
-          "h_xg": 2.09,
+          "h_xg": 2.08,
           "h_xga": 0.98,
           "a_xg": 0.98,
-          "a_xga": 2.09,
+          "a_xga": 2.08,
           "analysis": "[1月6日(水) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7465,8 +7465,8 @@
           "h": "ノッティンガム・フォレスト",
           "a": "ハル・シティ",
           "v": [
-            36.4,
-            33.7,
+            36.5,
+            33.6,
             29.9
           ],
           "initial_v": [
@@ -7475,8 +7475,8 @@
             29.4
           ],
           "v_delta": [
-            -1.7,
-            1.2,
+            -1.6,
+            1.1,
             0.5
           ],
           "v_is_official": true,
@@ -7489,10 +7489,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.0,
-          "h_xga": 0.9,
-          "a_xg": 0.9,
-          "a_xga": 1.0,
+          "h_xg": 1.01,
+          "h_xga": 0.91,
+          "a_xg": 0.91,
+          "a_xga": 1.01,
           "analysis": "[1月6日(水) 04:30 | 海外対象試合 | ⏳スタメン未発表(04:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7503,8 +7503,8 @@
           "a": "リヴァプール",
           "v": [
             13.5,
-            19.4,
-            67.1
+            19.8,
+            66.7
           ],
           "initial_v": [
             12.9,
@@ -7513,8 +7513,8 @@
           ],
           "v_delta": [
             0.6,
-            1.6,
-            -2.2
+            2.0,
+            -2.6
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7541,9 +7541,9 @@
           "h": "イプスウィッチ・タウン",
           "a": "コヴェントリー・シティ",
           "v": [
-            32.1,
-            33.3,
-            34.6
+            32.0,
+            33.4,
+            34.5
           ],
           "initial_v": [
             32.7,
@@ -7551,9 +7551,9 @@
             36.6
           ],
           "v_delta": [
-            -0.6,
-            2.6,
-            -2.0
+            -0.7,
+            2.7,
+            -2.1
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7578,9 +7578,9 @@
           "h": "リーズ・ユナイテッド",
           "a": "マンチェスター・シティ",
           "v": [
-            18.6,
-            26.4,
-            55.0
+            18.7,
+            26.6,
+            54.7
           ],
           "initial_v": [
             14.2,
@@ -7588,9 +7588,9 @@
             59.8
           ],
           "v_delta": [
-            4.4,
-            0.3,
-            -4.8
+            4.5,
+            0.5,
+            -5.1
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7631,8 +7631,8 @@
           "h": "アイントラハト・フランクフルト",
           "a": "シャルケ04",
           "v": [
-            73.2,
-            17.2,
+            73.4,
+            16.9,
             9.7
           ],
           "initial_v": [
@@ -7641,8 +7641,8 @@
             10.9
           ],
           "v_delta": [
-            -2.6,
-            3.9,
+            -2.4,
+            3.6,
             -1.2
           ],
           "v_is_official": true,
@@ -7670,9 +7670,9 @@
           "h": "1.FCケルン",
           "a": "SCフライブルク",
           "v": [
-            17.6,
-            25.2,
-            57.2
+            17.1,
+            25.4,
+            57.5
           ],
           "initial_v": [
             19.2,
@@ -7680,9 +7680,9 @@
             57.1
           ],
           "v_delta": [
-            -1.6,
-            1.5,
-            0.1
+            -2.1,
+            1.7,
+            0.4
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7708,8 +7708,8 @@
           "a": "エルフェアスベルク",
           "v": [
             68.6,
-            17.3,
-            14.1
+            17.1,
+            14.3
           ],
           "initial_v": [
             69.7,
@@ -7718,8 +7718,8 @@
           ],
           "v_delta": [
             -1.1,
-            -0.4,
-            1.5
+            -0.6,
+            1.7
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7744,9 +7744,9 @@
           "h": "SCパーダーボルン",
           "a": "RBライプツィヒ",
           "v": [
-            7.0,
-            11.3,
-            81.7
+            7.2,
+            11.6,
+            81.2
           ],
           "initial_v": [
             8.2,
@@ -7754,9 +7754,9 @@
             82.2
           ],
           "v_delta": [
-            -1.2,
-            1.7,
-            -0.5
+            -1.0,
+            2.0,
+            -1.0
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7768,10 +7768,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.03,
-          "h_xga": 3.06,
-          "a_xg": 3.06,
-          "a_xga": 1.03,
+          "h_xg": 1.02,
+          "h_xga": 3.01,
+          "a_xg": 3.01,
+          "a_xga": 1.02,
           "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7782,8 +7782,8 @@
           "a": "バイエルン・ミュンヘン",
           "v": [
             6.4,
-            10.0,
-            83.7
+            9.8,
+            83.8
           ],
           "initial_v": [
             6.8,
@@ -7792,8 +7792,8 @@
           ],
           "v_delta": [
             -0.4,
-            0.9,
-            -0.4
+            0.7,
+            -0.3
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7805,10 +7805,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 1.1,
-          "h_xga": 3.33,
-          "a_xg": 3.33,
-          "a_xga": 1.1,
+          "h_xg": 1.12,
+          "h_xga": 3.36,
+          "a_xg": 3.36,
+          "a_xga": 1.12,
           "analysis": "[1月10日(日) 02:30 | 海外対象試合 | ⏳スタメン未発表(02:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7819,8 +7819,8 @@
           "a": "FCアウグスブルク",
           "v": [
             52.6,
-            21.3,
-            26.1
+            21.6,
+            25.9
           ],
           "initial_v": [
             52.3,
@@ -7829,8 +7829,8 @@
           ],
           "v_delta": [
             0.3,
-            -2.6,
-            2.3
+            -2.3,
+            2.1
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7842,10 +7842,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 2.04,
-          "h_xga": 1.47,
-          "a_xg": 1.47,
-          "a_xga": 2.04,
+          "h_xg": 2.01,
+          "h_xga": 1.44,
+          "a_xg": 1.44,
+          "a_xga": 2.01,
           "analysis": "[1月9日(土) 23:30 | 海外対象試合 | ⏳スタメン未発表(23:30KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7855,9 +7855,9 @@
           "h": "ボルトン・ワンダラーズ",
           "a": "バーンリーFC",
           "v": [
-            61.8,
+            61.6,
             20.7,
-            17.6
+            17.7
           ],
           "initial_v": [
             57.2,
@@ -7865,9 +7865,9 @@
             19.3
           ],
           "v_delta": [
-            4.6,
+            4.4,
             -2.8,
-            -1.7
+            -1.6
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7880,8 +7880,8 @@
           "risk_tags": [],
           "tailwind_tags": [],
           "h_xg": 2.06,
-          "h_xga": 1.12,
-          "a_xg": 1.12,
+          "h_xga": 1.13,
+          "a_xg": 1.13,
           "a_xga": 2.06,
           "analysis": "[1月9日(土) 21:15 | 海外対象試合 | ⏳スタメン未発表(21:15KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
@@ -7893,8 +7893,8 @@
           "a": "AFCボーンマウス",
           "v": [
             10.8,
-            22.3,
-            66.9
+            22.8,
+            66.4
           ],
           "initial_v": [
             11.1,
@@ -7903,8 +7903,8 @@
           ],
           "v_delta": [
             -0.3,
-            2.9,
-            -2.7
+            3.4,
+            -3.2
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7916,10 +7916,10 @@
           "pair_draw_rate": 0.25,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 0.67,
-          "h_xga": 1.77,
-          "a_xg": 1.77,
-          "a_xga": 0.67,
+          "h_xg": 0.65,
+          "h_xga": 1.73,
+          "a_xg": 1.73,
+          "a_xga": 0.65,
           "analysis": "[1月10日(日) 00:00 | 海外対象試合 | ⏳スタメン未発表(00:00KO)] 2D Dixon-Coles市場逆算モデル適用"
         },
         {
@@ -7929,9 +7929,9 @@
           "h": "リーズ・ユナイテッド",
           "a": "クリスタル・パレス",
           "v": [
-            60.5,
+            60.3,
             23.0,
-            16.5
+            16.7
           ],
           "initial_v": [
             53.2,
@@ -7939,9 +7939,9 @@
             19.4
           ],
           "v_delta": [
-            7.3,
+            7.1,
             -4.3,
-            -2.9
+            -2.7
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -7968,9 +7968,9 @@
           "h": "フラム",
           "a": "ブライトンアンドホーヴアルビオ",
           "v": [
-            10.8,
-            15.2,
-            73.9
+            11.0,
+            14.8,
+            74.2
           ],
           "initial_v": [
             14.0,
@@ -7978,9 +7978,9 @@
             71.0
           ],
           "v_delta": [
-            -3.2,
-            0.2,
-            2.9
+            -3.0,
+            -0.2,
+            3.2
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -8007,9 +8007,9 @@
           "h": "ノッティンガム・フォレスト",
           "a": "リヴァプール",
           "v": [
-            9.1,
-            15.9,
-            75.0
+            9.6,
+            15.6,
+            74.9
           ],
           "initial_v": [
             8.9,
@@ -8017,9 +8017,9 @@
             71.2
           ],
           "v_delta": [
-            0.2,
-            -3.9,
-            3.8
+            0.7,
+            -4.2,
+            3.7
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -8046,9 +8046,9 @@
           "h": "アストン・ヴィラ",
           "a": "ブリストル・シティー",
           "v": [
-            87.9,
-            6.9,
-            5.2
+            87.5,
+            7.2,
+            5.3
           ],
           "initial_v": [
             88.3,
@@ -8056,9 +8056,9 @@
             4.7
           ],
           "v_delta": [
-            -0.4,
-            -0.1,
-            0.5
+            -0.8,
+            0.2,
+            0.6
           ],
           "v_is_official": true,
           "is_overseas": true,
@@ -8067,14 +8067,14 @@
           "ov_stats_used": true,
           "ko": "02:45",
           "lineup_confirmed": false,
-          "pair_draw_rate": 0.285,
+          "pair_draw_rate": 0.282,
           "risk_tags": [],
           "tailwind_tags": [],
-          "h_xg": 2.92,
+          "h_xg": 2.93,
           "h_xga": 0.78,
           "a_xg": 0.78,
-          "a_xga": 2.92,
-          "analysis": "[1月10日(日) 02:45 | 海外統計融合 | ⏳スタメン未発表(02:45KO)] H:アストン・ヴィラ [EPL 8位] 勝点28/7勝7分4敗 / A:ブリストル・シティー [EFL 23位] 勝点20/5勝5分14敗"
+          "a_xga": 2.93,
+          "analysis": "[1月10日(日) 02:45 | 海外統計融合 | ⏳スタメン未発表(02:45KO)] H:アストン・ヴィラ [EPL 8位] 勝点28/7勝7分4敗 / A:ブリストル・シティー [EFL 23位] 勝点20/5勝5分15敗"
         },
         {
           "f": 13,
@@ -8083,9 +8083,9 @@
           "h": "サンダーランド",
           "a": "ミドルスブラ",
           "v": [
-            51.8,
+            51.7,
             26.6,
-            21.6
+            21.7
           ],
           "initial_v": [
             52.1,
@@ -8093,9 +8093,9 @@
             21.2
           ],
           "v_delta": [
-            -0.3,
+            -0.4,
             -0.1,
-            0.4
+            0.5
           ],
           "v_is_official": true,
           "is_overseas": true,
